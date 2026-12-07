@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #bar-wrap {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #bar-track {
+      position: absolute;
+      left: 40px;
+      bottom: 26px;
+      width: calc(var(--w) - 80px);
+      height: calc(34px + 2 * var(--stroke));
+      border: var(--stroke) solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    #bar-fill {
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--ink) 22%, var(--surface));
+      transform-origin: 0 50%;
+    }
+    .bar-ch {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .bar-tick {
+      position: absolute;
+      top: 25%;
+      width: 3px;
+      height: 50%;
+      background: var(--line);
+    }
+  </style>
+  <div id="root" data-composition-id="chapter-bar" data-width="1920" data-height="1080">
+    <!-- OPTIONAL chapter progress bar. Copy this file to compositions/chapter-bar.html only if the
+         reference shows progress or chapters; build.mjs then hosts it and fills in the chapters. -->
+    <div id="bar-wrap">
+      <div id="bar-track">
+        <div id="bar-fill"></div>
+        <div id="bar-labels"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"width":1920,"start":0,"end":10,"chapters":[]}/*/T*/;
+    const W = T.width - 80;
+    const span = T.end - T.start;
+    const labels = document.getElementById("bar-labels");
+    T.chapters.forEach((c, i) => {
+      const x = ((c.start - T.start) / span) * W;
+      const d = document.createElement("div");
+      d.className = "bar-ch";
+      d.style.left = x + "px";
+      d.style.width = (c.dur / span) * W + "px";
+      d.textContent = c.name;
+      labels.appendChild(d);
+      if (i) {
+        const k = document.createElement("div");
+        k.className = "bar-tick";
+        k.style.left = x - 1 + "px";
+        labels.appendChild(k);
+      }
+    });
+    tl.set("#bar-wrap", { opacity: 1 }, T.start);
+    tl.fromTo("#bar-fill", { scaleX: 0 }, { scaleX: 1, duration: span, ease: "none" }, T.start);
+    window.__timelines["chapter-bar"] = tl;
+  </script>
+</template>

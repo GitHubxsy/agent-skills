@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .deck-bgl { opacity: 0; }
+    #deck-logo { position: absolute; left: 60px; top: 52px; width: 64px; height: 64px; }
+    #deck-brand { position: absolute; left: 132px; top: 62px; font-size: 32px; font-weight: 600; line-height: 44px; }
+    #deck-count { position: absolute; right: 64px; top: 66px; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 17px; line-height: 34px; letter-spacing: 0.04em; }
+    #deck-tabs { position: absolute; left: 66px; top: 140px; width: 948px; height: 60px; border-radius: 30px; }
+    #deck-pill { position: absolute; left: 3px; top: 4px; width: 235px; height: 48px; border-radius: 24px; background: var(--accent); box-shadow: 0 6px 16px rgba(60, 60, 160, 0.25); }
+    .deck-tab { position: absolute; top: 0; width: 235px; height: 56px; line-height: 56px; text-align: center; font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+    .deck-tab.on { color: #fff; }
+    #deck-title { position: absolute; left: 0; right: 0; top: 236px; text-align: center; font-size: 40px; font-weight: 700; line-height: 54px; }
+    .deck-card { position: absolute; left: 224px; top: 404px; width: 632px; height: 670px; padding: 26px; }
+    .deck-art { position: relative; height: 328px; border-radius: 24px; overflow: hidden; background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 1px rgba(150, 150, 210, 0.2); }
+    .deck-kick { margin: 26px 8px 0; font-size: 20px; font-weight: 700; color: var(--a); white-space: nowrap; }
+    .deck-head { margin: 10px 8px 0; font-size: 34px; font-weight: 800; line-height: 46px; white-space: nowrap; }
+    .deck-body { margin: 8px 8px 0; height: 74px; font-size: 24px; line-height: 37px; color: var(--ink-soft); }
+    .deck-foot { margin: 22px 8px 0; padding-top: 22px; border-top: 2px solid rgba(120, 120, 170, 0.14); font-size: 20px; font-weight: 700; white-space: nowrap; }
+    #deck-cursor { position: absolute; left: 676px; top: 1040px; }
+    #deck-track { position: absolute; left: 262px; top: 1321px; width: 550px; height: 4px; border-radius: 2px; background: var(--track); }
+    #deck-prog { position: absolute; left: 262px; top: 1303px; width: 550px; height: 40px; overflow: visible; }
+    /* card art kit: dark or light panel, bars, chips, nodes */
+    .a-dark { position: absolute; inset: 0; background: linear-gradient(140deg, #201a4a, #121a36); }
+    .a-b { position: absolute; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.28); }
+    .a-n { position: absolute; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 17px; color: #fff; background: var(--a); }
+    .a-n.w { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(120, 120, 180, 0.3); }
+    .a-n.g { background: rgba(255, 255, 255, 0.14); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset; }
+    .a-l { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--a); stroke-width: 3; stroke-dasharray: 5 7; stroke-linecap: round; }
+  </style>
+  <div id="root" data-composition-id="deck" data-width="1080" data-height="1440">
+    <div class="stage">
+      <div id="deck-bgs"></div>
+      <div id="deck-chrome">
+        <div id="deck-logo" class="logo"></div>
+        <div id="deck-brand"></div>
+        <div id="deck-count" class="glass mono"></div>
+        <div id="deck-tabs" class="glass"><div id="deck-pill"></div></div>
+        <div id="deck-title"></div>
+      </div>
+      <div id="deck-cards"></div>
+      <svg id="deck-cursor" width="34" height="48" viewBox="0 0 34 48"><path d="M2 2 L2 36 L11 28 L18 44 L24 41 L17 26 L30 26 Z" fill="#14161f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <div id="deck-track"></div>
+      <svg id="deck-prog" viewBox="0 0 550 40"><path id="deck-wave" fill="none" stroke-width="5" stroke-linecap="round"/><path id="deck-star" /></svg>
+      <div class="handle" id="deck-handle"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":15.4,"c1":{"s":0,"e":2.2},"c2":{"s":2.2,"e":4.4},"c3":{"s":4.4,"e":6.6},"c4":{"s":6.6,"e":8.8},"c5":{"s":8.8,"e":11},"c6":{"s":11,"e":13.2},"c7":{"s":13.2,"e":15.4}}/*/T*/;
+    // the cards are data: script.json -> meta.cards, one line c1..cN per card
+    const M = /*META*/{"brand":"Agent 七讲","title":"七期搞懂 AI Agent","subtitle":"从零开始理解 Agent 全系列","handle":"@从零开始理解Agent","tabs":["基础","扩展","协作","工程"],"cta":["七期视频都在主页，按顺序看","每期三分钟，从零开始彻底搞懂"],"cards":[{"tab":0,"accent":"#3b63e0","art":"loop","kicker":"第一期 · 工具 + 循环","head":"Agent 就是一个循环","body":"模型提出动作，程序执行，结果再回到模型，直到任务完成。","foot":"一百行代码就能跑起来的最小 Agent"},{"tab":0,"accent":"#4f46e5","art":"memory","kicker":"第二期 · Memory","head":"把记忆写进文件","body":"对话结束就忘？把要点存成笔记，下次开场先读一遍。","foot":"跨会话也能接着上次的进度往下做"},{"tab":1,"accent":"#0f9fb3","art":"plug","kicker":"第三期 · Rules / Skills / MCP","head":"三种给 Agent 加能力的办法","body":"规则管行为，技能给流程，MCP 接上外部工具。","foot":"不改一行核心代码，能力按需插拔"},{"tab":2,"accent":"#7c3aed","art":"split","kicker":"第四期 · SubAgent","head":"把大任务分给子智能体","body":"主 Agent 只下任务、收结论，过程留在子 Agent 自己的上下文里。","foot":"主对话保持干净，复杂任务也不乱"},{"tab":2,"accent":"#12936f","art":"team","kicker":"第五期 · Teams","head":"多个 Agent 互相发消息","body":"每个成员一个信箱，各自循环，靠消息协作完成一件事。","foot":"从一个人干活，变成一个团队干活"},{"tab":3,"accent":"#d97706","art":"squeeze","kicker":"第六期 · 上下文压缩","head":"对话太长，就先做摘要","body":"快到上限时，把旧消息压成一段总结，只保留最近几轮原文。","foot":"长任务不再因为上下文爆掉而中断"},{"tab":3,"accent":"#db2777","art":"shield","kicker":"第七期 · 安全与权限","head":"危险命令，先拦下来","body":"黑名单挡住破坏性操作，敏感动作先问人，再执行。","foot":"让 Agent 放手干活，又不闯祸"}]}/*/META*/;
+    const f = window.fx;
+    const $ = (id) => document.getElementById(id);
+    // EDIT PER FILM: one small picture per card, drawn with the art kit above (584 x 328)
+    const ART = {
+      loop: `<div class="a-dark"></div><svg class="a-l" viewBox="0 0 584 328"><path d="M190 110 H394 M440 150 V200 M394 240 H190 M144 200 V150"/></svg>
+        <div class="a-n" style="left:60px;top:76px;width:130px;height:68px">模型</div><div class="a-n g" style="left:394px;top:76px;width:130px;height:68px">工具调用</div>
+        <div class="a-n g" style="left:394px;top:206px;width:130px;height:68px">执行</div><div class="a-n g" style="left:60px;top:206px;width:130px;height:68px">结果</div>`,
+      memory: `<div class="a-dark"></div><div class="a-n g" style="left:40px;top:36px;width:110px;height:34px;border-radius:17px;font-size:14px">notes.md</div>
+        <div class="a-b" style="left:40px;top:100px;width:230px;background:var(--a)"></div><div class="a-b" style="left:40px;top:132px;width:170px"></div><div class="a-b" style="left:40px;top:164px;width:200px"></div><div class="a-b" style="left:40px;top:196px;width:120px"></div>
+        <div class="a-n w" style="left:330px;top:60px;width:214px;height:84px">昨天做到哪了？</div><div class="a-n" style="left:330px;top:180px;width:214px;height:84px">接着第 3 步</div>`,
+      plug: `<svg class="a-l" viewBox="0 0 584 328"><path d="M292 164 L110 80 M292 164 L110 250 M292 164 L474 164"/></svg>
+        <div class="a-n" style="left:232px;top:124px;width:120px;height:80px">Agent</div><div class="a-n w" style="left:40px;top:44px;width:140px;height:64px">Rules</div>
+        <div class="a-n w" style="left:40px;top:220px;width:140px;height:64px">Skills</div><div class="a-n w" style="left:414px;top:132px;width:130px;height:64px">MCP</div>`,
+      split: `<div class="a-dark"></div><svg class="a-l" viewBox="0 0 584 328"><path d="M292 110 L150 210 M292 110 L434 210"/></svg>
+        <div class="a-n" style="left:212px;top:44px;width:160px;height:66px">主 Agent</div><div class="a-n g" style="left:70px;top:210px;width:160px;height:66px">子 Agent</div><div class="a-n g" style="left:354px;top:210px;width:160px;height:66px">子 Agent</div>`,
+      team: `<svg class="a-l" viewBox="0 0 584 328"><path d="M150 100 H434 M150 100 L292 250 M434 100 L292 250"/></svg>
+        <div class="a-n" style="left:60px;top:66px;width:120px;height:68px">甲</div><div class="a-n w" style="left:404px;top:66px;width:120px;height:68px">乙</div><div class="a-n w" style="left:232px;top:220px;width:120px;height:68px">丙</div>
+        <div class="a-n" style="left:262px;top:80px;width:72px;height:40px;border-radius:8px;font-size:18px">消息</div>`,
+      squeeze: `<div class="a-dark"></div><div class="a-b" style="left:40px;top:50px;width:200px"></div><div class="a-b" style="left:40px;top:82px;width:160px"></div><div class="a-b" style="left:40px;top:114px;width:210px"></div><div class="a-b" style="left:40px;top:146px;width:140px"></div><div class="a-b" style="left:40px;top:178px;width:190px"></div><div class="a-b" style="left:40px;top:210px;width:170px"></div><div class="a-b" style="left:40px;top:242px;width:120px"></div>
+        <div class="a-n" style="left:286px;top:140px;width:56px;height:48px;font-size:24px">→</div>
+        <div class="a-n g" style="left:380px;top:104px;width:164px;height:120px">摘要</div>`,
+      shield: `<div class="a-n w" style="left:40px;top:50px;width:320px;height:60px;font-size:20px">rm -rf /</div><div class="a-n" style="left:400px;top:50px;width:144px;height:60px">拦截</div>
+        <div class="a-n w" style="left:40px;top:134px;width:320px;height:60px;font-size:20px">git push</div><div class="a-n g" style="left:400px;top:134px;width:144px;height:60px;color:var(--ink);background:rgba(0,0,0,.06)">先问人</div>
+        <div class="a-n w" style="left:40px;top:218px;width:320px;height:60px;font-size:20px">ls</div><div class="a-n g" style="left:400px;top:218px;width:144px;height:60px;color:var(--ink);background:rgba(0,0,0,.06)">放行</div>`,
+    };
+
+    const N = M.cards.length;
+    const pad = (n) => String(n).padStart(2, "0");
+    $("deck-logo").innerHTML = f.logo(M.glyph);
+    $("deck-brand").textContent = M.brand;
+    $("deck-title").textContent = M.title;
+    $("deck-handle").textContent = M.handle || "";
+    M.tabs.forEach((name, i) => {
+      const d = document.createElement("div");
+      d.className = "deck-tab";
+      d.id = "deck-tab" + i;
+      d.style.left = 3 + i * 235 + "px";
+      d.textContent = name;
+      $("deck-tabs").appendChild(d);
+    });
+    M.cards.forEach((c, i) => {
+      const bg = document.createElement("div");
+      bg.className = "bg deck-bgl";
+      bg.id = "deck-bg" + i;
+      bg.style.setProperty("--a", c.accent);
+      $("deck-bgs").appendChild(bg);
+      const d = document.createElement("div");
+      d.className = "deck-card glass";
+      d.setAttribute("data-layout-allow-overlap", "");
+      d.setAttribute("data-layout-allow-occlusion", "");
+      d.setAttribute("data-layout-allow-overflow", "");
+      d.id = "deck-card" + i;
+      d.style.setProperty("--a", c.accent);
+      d.innerHTML = `<div class="deck-art">${ART[c.art] || ""}</div><div class="deck-kick">${c.kicker}</div><div class="deck-head" id="deck-head${i}">${c.head}</div><div class="deck-body">${c.body}</div><div class="deck-foot">${c.foot}</div>`;
+      $("deck-cards").appendChild(d);
+    });
+
+    // carousel geometry: the neighbour sits 690 px aside, 170 px lower, tilted 12 deg, at 55% opacity
+    const slot = (k) => ({ x: k * 690, y: Math.min(Math.abs(k), 2) * 170, rotation: k * 12, opacity: k === 0 ? 1 : Math.abs(k) === 1 ? 0.6 : 0, scale: 1 });
+    M.cards.forEach((_, i) => gsap.set("#deck-card" + i, slot(i)));
+    gsap.set("#deck-pill", { backgroundColor: M.cards[0].accent, x: M.cards[0].tab * 235 });
+    gsap.set("#deck-bg0", { opacity: 1 });
+    $("deck-tab" + M.cards[0].tab).classList.add("on");
+
+    // progress: a wave that grows one step per card, with a star at its head
+    const step = 550 / N;
+    const wave = (n) => {
+      let d = "M0 20";
+      for (let x = 0; x < n * step - 14; x += 14) d += ` q7 ${(x / 14) % 2 ? 7 : -7} 14 0`;
+      return d;
+    };
+    const star = f.blob(5, 9, 3);
+    $("deck-star").setAttribute("d", star);
+
+    const MOVE = 0.42; // one card change, measured ~0.35-0.45 s
+    M.cards.forEach((c, i) => {
+      const t = T["c" + (i + 1)].s;
+      // counter, tab label, wave are swapped at the moment the card lands
+      tl.call(() => {}, null, t);
+      tl.set("#deck-count", { textContent: `${pad(i + 1)} / ${pad(N)}` }, i ? t + MOVE * 0.5 : 0);
+      tl.set("#deck-wave", { attr: { d: wave(i + 1), stroke: c.accent } }, i ? t + MOVE * 0.5 : 0);
+      tl.set("#deck-star", { attr: { fill: c.accent } }, i ? t + MOVE * 0.5 : 0);
+      tl.to("#deck-star", { x: Math.max(8, (i + 1) * step - 8), y: 20, duration: i ? MOVE : 0.001, ease: "power3.inOut" }, i ? t : 0);
+      if (i) {
+        const prev = M.cards[i - 1];
+        M.cards.forEach((_, j) => tl.to("#deck-card" + j, { ...slot(j - i), duration: MOVE, ease: "power3.inOut" }, t));
+        tl.to("#deck-bg" + i, { opacity: 1, duration: MOVE, ease: "none" }, t);
+        tl.to("#deck-pill", { backgroundColor: c.accent, x: c.tab * 235, duration: MOVE, ease: "power3.inOut" }, t);
+        if (c.tab !== prev.tab) {
+          tl.set("#deck-tab" + prev.tab, { color: "#6e6f7a" }, t + MOVE * 0.4);
+          tl.set("#deck-tab" + c.tab, { color: "#ffffff" }, t + MOVE * 0.4);
+        }
+        // the cursor dips with the swap, then settles back on the card's corner
+        tl.to("#deck-cursor", { x: -24, y: 18, duration: MOVE * 0.5, ease: "power2.in" }, t);
+        tl.to("#deck-cursor", { x: 0, y: 0, duration: 0.5, ease: "power3.out" }, t + MOVE * 0.5);
+      }
+      // the heading types in once the card has landed; the card then drifts up in scale very slightly
+      f.type(tl, $("deck-head" + i), t + (i ? MOVE * 0.85 : 0.45));
+      tl.fromTo("#deck-card" + i, { scale: 1 }, { scale: 1.02, duration: T["c" + (i + 1)].e - t - MOVE - 0.05, ease: "none", immediateRender: false }, t + MOVE + 0.02);
+      if (i < N - 1) tl.set("#deck-card" + i, { scale: 1.02 }, T["c" + (i + 1)].e - 0.01);
+    });
+
+    // entrance: chrome and first card rise out of blur; the title types in
+    f.enter(tl, "#deck-chrome > *:not(#deck-title)", 0, { y: -16, d: 0.4 });
+    f.type(tl, "#deck-title", 0.1);
+    tl.fromTo("#deck-cards", { opacity: 0, y: 90, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0.05);
+    f.enter(tl, "#deck-track, #deck-prog", 0.2, { y: 0 });
+    tl.fromTo("#deck-cursor", { opacity: 0, x: 120, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+    // exit: everything but the colour field dissolves into the closer
+    f.out(tl, "#deck-chrome, #deck-cards, #deck-cursor, #deck-track, #deck-prog", T.dur - 0.3, { d: 0.28 });
+    window.__timelines["deck"] = tl;
+  </script>
+</template>

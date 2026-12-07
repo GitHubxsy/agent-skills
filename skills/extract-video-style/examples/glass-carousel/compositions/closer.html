@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #closer-logo { position: absolute; left: 380px; top: 320px; }
+    #closer-name { position: absolute; left: 0; right: 0; top: 628px; text-align: center; font-size: 56px; font-weight: 600; }
+    #closer-sub { position: absolute; left: 0; right: 0; top: 706px; text-align: center; font-size: 30px; font-weight: 700; color: var(--a); }
+    #closer-cta { position: absolute; left: 140px; top: 810px; width: 800px; padding: 30px 20px; text-align: center; border-radius: 28px; }
+    #closer-cta1 { font-size: 26px; font-weight: 600; color: var(--ink-soft); }
+    #closer-cta2 { margin-top: 12px; font-size: 22px; font-weight: 700; color: var(--a); }
+    .closer-cf { position: absolute; width: 0; height: 0; }
+    .closer-cf svg { position: absolute; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="closer" data-width="1080" data-height="1440">
+    <div class="stage" id="closer-stage">
+      <div class="bg"></div>
+      <div id="closer-conf"></div>
+      <div id="closer-logo" class="logo"></div>
+      <div id="closer-name"></div>
+      <div id="closer-sub"></div>
+      <div id="closer-cta" class="glass"><div id="closer-cta1"></div><div id="closer-cta2"></div></div>
+      <div class="handle" id="closer-handle"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":4.6,"e1":{"s":0,"e":4.6}}/*/T*/;
+    const M = /*META*/{"brand":"Agent 七讲","title":"七期搞懂 AI Agent","subtitle":"从零开始理解 Agent 全系列","handle":"@从零开始理解Agent","tabs":["基础","扩展","协作","工程"],"cta":["七期视频都在主页，按顺序看","每期三分钟，从零开始彻底搞懂"],"cards":[{"tab":0,"accent":"#3b63e0","art":"loop","kicker":"第一期 · 工具 + 循环","head":"Agent 就是一个循环","body":"模型提出动作，程序执行，结果再回到模型，直到任务完成。","foot":"一百行代码就能跑起来的最小 Agent"},{"tab":0,"accent":"#4f46e5","art":"memory","kicker":"第二期 · Memory","head":"把记忆写进文件","body":"对话结束就忘？把要点存成笔记，下次开场先读一遍。","foot":"跨会话也能接着上次的进度往下做"},{"tab":1,"accent":"#0f9fb3","art":"plug","kicker":"第三期 · Rules / Skills / MCP","head":"三种给 Agent 加能力的办法","body":"规则管行为，技能给流程，MCP 接上外部工具。","foot":"不改一行核心代码，能力按需插拔"},{"tab":2,"accent":"#7c3aed","art":"split","kicker":"第四期 · SubAgent","head":"把大任务分给子智能体","body":"主 Agent 只下任务、收结论，过程留在子 Agent 自己的上下文里。","foot":"主对话保持干净，复杂任务也不乱"},{"tab":2,"accent":"#12936f","art":"team","kicker":"第五期 · Teams","head":"多个 Agent 互相发消息","body":"每个成员一个信箱，各自循环，靠消息协作完成一件事。","foot":"从一个人干活，变成一个团队干活"},{"tab":3,"accent":"#d97706","art":"squeeze","kicker":"第六期 · 上下文压缩","head":"对话太长，就先做摘要","body":"快到上限时，把旧消息压成一段总结，只保留最近几轮原文。","foot":"长任务不再因为上下文爆掉而中断"},{"tab":3,"accent":"#db2777","art":"shield","kicker":"第七期 · 安全与权限","head":"危险命令，先拦下来","body":"黑名单挡住破坏性操作，敏感动作先问人，再执行。","foot":"让 Agent 放手干活，又不闯祸"}]}/*/META*/;
+    const f = window.fx;
+    document.getElementById("closer-stage").style.setProperty("--a", M.cards.at(-1).accent);
+    document.getElementById("closer-logo").innerHTML = f.logo(M.glyph);
+    document.getElementById("closer-name").textContent = M.brand;
+    document.getElementById("closer-sub").textContent = M.title;
+    document.getElementById("closer-cta1").textContent = (M.cta || [])[0] || "";
+    document.getElementById("closer-cta2").textContent = (M.cta || [])[1] || "";
+    document.getElementById("closer-handle").textContent = M.handle || "";
+    // confetti: pills and soft stars around the edge, never over the centre column
+    const conf = [
+      ["pill", 150, 218, "#62d4ec", -16, 150, 78], ["star", 910, 245, "#cc9bf9", 10, 8], ["pill", 930, 636, "#e288c6", 80, 150, 80],
+      ["star", 126, 664, "#9fa7f2", -12, 5], ["star", 140, 1124, "#f48da9", 0, 5, 1.5], ["dot", 258, 1258, "#f6d264"],
+      ["pill", 920, 1102, "#6eecb6", -8, 170, 88], ["pill", 822, 1250, "#8dbdf7", 10, 106, 74],
+    ];
+    const box = document.getElementById("closer-conf");
+    conf.forEach(([kind, x, y, c, rot = 0, a = 0, b = 1], i) => {
+      const d = document.createElement("div");
+      d.className = "closer-cf";
+      d.id = "closer-cf" + i;
+      d.style.left = x + "px";
+      d.style.top = y + "px";
+      const shape = kind === "pill" ? `<rect x="${-a / 2}" y="${-b / 2}" width="${a}" height="${b}" rx="${b / 2}" fill="${c}"/>`
+        : kind === "dot" ? `<circle r="47" fill="${c}"/>`
+        : `<path d="${f.blob(a, 52 * (b || 1), 13 * (b || 1))}" fill="${c}"/>`;
+      d.innerHTML = `<svg width="1" height="1"><g transform="rotate(${rot})">${shape}</g></svg>`;
+      box.appendChild(d);
+      tl.fromTo("#closer-cf" + i + " svg", { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.8)" }, 0.15 + i * 0.05);
+      // slow float: a few px, different phase each
+      tl.fromTo("#closer-cf" + i, { y: 0 }, { y: i % 2 ? 14 : -14, duration: T.dur - 0.7, ease: "sine.inOut" }, 0.7);
+    });
+    f.pop(tl, "#closer-logo", 0.05, { from: 0.6, d: 0.6 });
+    f.type(tl, "#closer-name", 0.3);
+    f.type(tl, "#closer-sub", 0.65);
+    f.enter(tl, "#closer-cta", 1.1, { y: 30, d: 0.6 });
+    // the last frame holds
+    window.__timelines["closer"] = tl;
+  </script>
+</template>

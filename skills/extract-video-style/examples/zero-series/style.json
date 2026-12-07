@@ -1,0 +1,63 @@
+{
+  "name": "zero-series",
+  "source": "「从零开始理解大模型」第一期（昇腾社区），238.8 s，1920×1080 @ 25 fps",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25
+  },
+  "tokens": {
+    "--ground": "#ecf2f6",
+    "--surface": "#ffffff",
+    "--ink": "#000000",
+    "--ink-soft": "#7c7b7c",
+    "--line": "#000000",
+    "--accent": "#6c73ee",
+    "--accent-soft": "#c2cbf6",
+    "--card-grad": "linear-gradient(135deg, #6f9ff0 0%, #7b6ff0 100%)",
+    "--board": "#010202",
+    "--board-blue": "#1c5a9b",
+    "--chalk": "#f5f4f5",
+    "--font": "\"Noto Sans SC\", sans-serif",
+    "--mono": "\"JetBrains Mono\", monospace",
+    "--radius": "30px",
+    "--stroke": "8px"
+  },
+  "captions": {
+    "show": true,
+    "top": 0.863,
+    "size": 0.037,
+    "weight": 500,
+    "color": "var(--ink)",
+    "plate": "transparent",
+    "width": 0.86
+  },
+  "voice": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "speed": 1.15,
+    "lufs": -16,
+    "peak": -1.5,
+    "gap": 0.28
+  },
+  "pacing": {
+    "sceneLead": 0.6,
+    "sceneTail": 0.5
+  },
+  "music": {
+    "intro": "assets/music/intro.mp3",
+    "introVol": 0.6,
+    "bed": "assets/music/bed.mp3",
+    "bedVol": 0.35
+  },
+  "sfx": {
+    "transition": [
+      "whoosh-short",
+      "whoosh"
+    ],
+    "transitionVol": 0.3,
+    "lead": 0.18,
+    "pop": "pop",
+    "popVol": 0.4
+  }
+}

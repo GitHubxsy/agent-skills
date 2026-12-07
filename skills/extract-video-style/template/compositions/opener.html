@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #opener-col {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    #opener-kicker {
+      letter-spacing: 0.12em;
+    }
+    #opener-title {
+      font-size: 128px;
+      line-height: 1.15;
+    }
+    #opener-rule {
+      width: 160px;
+      height: 10px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="opener" data-width="1920" data-height="1080">
+    <!-- STARTER OPENER. Replace with the reference's opening: its ground, its title treatment, its signature move. -->
+    <div class="stage">
+      <div id="opener-col">
+        <div id="opener-kicker" class="lbl soft"></div>
+        <div id="opener-title" class="h1"></div>
+        <div id="opener-rule"></div>
+        <div id="opener-sub" class="h2 soft"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":7,"o1":{"s":0.8,"e":2.4},"o2":{"s":2.8,"e":5.6}}/*/T*/;
+    // script.json "meta" is stamped here, so the same opener serves every film in the style
+    const M = /*META*/{"kicker":"系列名 · 第一期","title":"这里是标题","subtitle":"一句话说清这支视频讲什么"}/*/META*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+    document.getElementById("opener-kicker").textContent = M.kicker || "";
+    document.getElementById("opener-title").textContent = M.title || "";
+    document.getElementById("opener-sub").textContent = M.subtitle || "";
+
+    // frame 0 is the thumbnail: the title is already there; only the rule and the subtitle arrive
+    gsap.set("#opener-sub", { opacity: 0 });
+    gsap.set("#opener-rule", { scaleX: 0 });
+    tl.to("#opener-rule", { scaleX: 1, duration: 0.5, ease: "power3.out" }, A("o1", 0.5));
+    f.enter(tl, "#opener-sub", A("o2") - 0.1, { y: 20 });
+
+    f.out(tl, "#opener-col > *", T.dur - 0.25);
+    window.__timelines["opener"] = tl;
+  </script>
+</template>

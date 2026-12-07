@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* Prefix every id and class with the scene id: all scenes share one page. */
+    #demo-col {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 6%;
+      bottom: 20%; /* captions and the chapter bar own the bottom of the frame */
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    #demo-head {
+      text-align: center;
+    }
+    #demo-cards {
+      flex: 1;
+      display: flex;
+      gap: 56px;
+    }
+    @media (orientation: portrait) {
+      #demo-cards {
+        flex-direction: column;
+      }
+    }
+    .demo-c {
+      flex: 1;
+      padding: 48px;
+    }
+    .demo-row {
+      padding: 26px 0;
+      border-top: 2px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+    .demo-c .h2 {
+      margin-bottom: 26px;
+    }
+    #demo-c2 {
+      background: var(--accent) border-box;
+      border-color: transparent;
+      color: #fff;
+    }
+    #demo-c2 .demo-row {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+    <!-- STARTER BODY SCENE: copy it for each scene, then rebuild the picture in the style's components. -->
+    <div class="stage">
+      <div id="demo-col">
+        <div id="demo-head" class="h1">一句<span class="acc">结论</span>，先说出来</div>
+        <div id="demo-cards">
+          <div id="demo-c1" class="card demo-c">
+            <div class="h2">旧的理解</div>
+            <div class="lbl demo-row demo-r1">每行一个短语</div>
+            <div class="lbl demo-row demo-r1">说到时才出现</div>
+          </div>
+          <div id="demo-c2" class="card demo-c">
+            <div class="h2">新的理解</div>
+            <div class="lbl demo-row demo-r2">强调色只给“答案”</div>
+            <div class="lbl demo-row demo-r2">一个画面一个重点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // build.mjs stamps this scene's line times here: T.<lineId> = { s, e } in seconds from the scene start
+    const T = /*T*/{"dur":14,"d1":{"s":0.6,"e":3},"d2":{"s":3.4,"e":7},"d3":{"s":7.4,"e":12}}/*/T*/;
+    const f = window.fx;
+    // A("d2", 0.5) = halfway through line d2: cue each element on the word that names it
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    // hide everything that enters later (never animate with from(); use fromTo or the fx helpers)
+    gsap.set("#demo-head, .demo-c, .demo-row", { opacity: 0 });
+
+    f.enter(tl, "#demo-head", A("d1", 0.1));
+    f.enter(tl, "#demo-c1", A("d2") - 0.1, { x: -80, y: 0 });
+    f.enter(tl, ".demo-r1", A("d2", 0.4), { y: 16, d: 0.3, stagger: 0.5 });
+    f.enter(tl, "#demo-c2", A("d3") - 0.1, { x: 80, y: 0 });
+    f.enter(tl, ".demo-r2", A("d3", 0.4), { y: 16, d: 0.3, stagger: 0.5 });
+
+    // every scene clears itself in its last quarter second (or cut hard: delete this line)
+    f.out(tl, "#demo-col > *", T.dur - 0.25);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

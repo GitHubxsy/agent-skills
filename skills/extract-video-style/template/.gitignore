@@ -1,0 +1,7 @@
+ref/
+renders/
+node_modules/
+.hyperframes/
+assets/voice/
+assets/narration.wav
+assets/timing.json

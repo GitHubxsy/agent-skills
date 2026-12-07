@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #closer-col {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 6%;
+      bottom: 20%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+    }
+    .closer-pt {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .closer-n {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--ground);
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 800;
+      flex: none;
+    }
+    #closer-end {
+      position: absolute;
+      inset: 0 0 14% 0;
+      display: grid;
+      place-items: center;
+      font-size: 120px;
+    }
+  </style>
+  <div id="root" data-composition-id="closer" data-width="1920" data-height="1080">
+    <!-- STARTER CLOSER. Replace with how the reference ends: recap, call to action, sign-off card. -->
+    <div class="stage">
+      <div id="closer-col">
+        <div id="closer-head" class="h1">总结一下</div>
+        <!-- EDIT PER FILM: the three points, cued in `cues` below -->
+        <div class="closer-pt" id="closer-p1"><div class="closer-n">1</div><div class="h2">要点一</div></div>
+        <div class="closer-pt" id="closer-p2"><div class="closer-n">2</div><div class="h2">要点二</div></div>
+        <div class="closer-pt" id="closer-p3"><div class="closer-n">3</div><div class="h2">要点三</div></div>
+      </div>
+      <div id="closer-end" class="h1"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":9,"c1":{"s":0.6,"e":1.6},"c2":{"s":1.7,"e":4.6},"c3":{"s":5,"e":6}}/*/T*/;
+    const M = /*META*/{"signoff":"下期见"}/*/META*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+    document.getElementById("closer-end").textContent = M.signoff || "";
+
+    gsap.set("#closer-head, .closer-pt, #closer-end", { opacity: 0 });
+    f.enter(tl, "#closer-head", A("c1"));
+    // where in line c2 each point is spoken (0..1)
+    const cues = [0.0, 0.36, 0.7];
+    cues.forEach((k, i) => f.enter(tl, "#closer-p" + (i + 1), A("c2", k), { x: -40, y: 0, d: 0.35 }));
+    f.out(tl, "#closer-col", A("c3") - 0.3);
+    f.pop(tl, "#closer-end", A("c3") - 0.05, { from: 0.85 });
+    // the last frame holds: no exit
+    window.__timelines["closer"] = tl;
+  </script>
+</template>

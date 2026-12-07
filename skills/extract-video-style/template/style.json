@@ -1,0 +1,22 @@
+{
+  "name": "neutral",
+  "source": "",
+  "canvas": { "width": 1920, "height": 1080, "fps": 30 },
+  "tokens": {
+    "--ground": "#f3f1ec",
+    "--surface": "#ffffff",
+    "--ink": "#16181d",
+    "--ink-soft": "#6b7078",
+    "--line": "#16181d",
+    "--accent": "#3b5bdb",
+    "--font": "\"Noto Sans SC\", sans-serif",
+    "--mono": "\"JetBrains Mono\", monospace",
+    "--radius": "24px",
+    "--stroke": "3px"
+  },
+  "captions": { "show": true, "top": 0.87, "size": 0.037, "weight": 500, "color": "var(--ink)", "plate": "transparent", "width": 0.86 },
+  "voice": { "voice": "zh-CN-YunxiNeural", "rate": "+0%", "speed": 1, "lufs": -16, "peak": -1.5, "gap": 0.28 },
+  "pacing": { "sceneLead": 0.6, "sceneTail": 0.5 },
+  "music": { "intro": "assets/music/intro.mp3", "introVol": 0.6, "bed": "assets/music/bed.mp3", "bedVol": 0.35 },
+  "sfx": { "transition": ["whoosh-short", "whoosh"], "transitionVol": 0.3, "lead": 0.18, "pop": "pop", "popVol": 0.4 }
+}

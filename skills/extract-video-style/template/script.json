@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "kicker": "系列名 · 第一期",
+    "title": "这里是标题",
+    "subtitle": "一句话说清这支视频讲什么",
+    "signoff": "下期见"
+  },
+  "scenes": [
+    {
+      "id": "opener",
+      "chapter": null,
+      "captions": false,
+      "lead": 0.8,
+      "lines": [
+        { "id": "o1", "cap": "这里是标题", "say": "这里是标题。", "beat": true },
+        { "id": "o2", "cap": "一句话说清这支视频讲什么", "say": "一句话说清这支视频讲什么。", "beat": true }
+      ]
+    },
+    {
+      "id": "demo",
+      "chapter": "结论",
+      "lines": [
+        { "id": "d1", "cap": "先把结论说出来", "say": "先把结论说出来。", "beat": true },
+        { "id": "d2", "cap": "左边，是大家原来的理解", "say": "左边，是大家原来的理解。", "beat": true },
+        { "id": "d3", "cap": "右边，是这支视频要建立的新理解", "say": "右边，是这支视频要建立的新理解。", "pop": 0.1, "pad": 0.5 }
+      ]
+    },
+    {
+      "id": "closer",
+      "chapter": "总结",
+      "lines": [
+        { "id": "c1", "cap": "总结一下", "say": "总结一下。", "beat": true },
+        { "id": "c2", "cap": "要点一，要点二，要点三", "say": "要点一，要点二，要点三。" },
+        { "id": "c3", "cap": "下期见", "say": "下期见。", "beat": true, "pad": 1.5 }
+      ]
+    }
+  ]
+}

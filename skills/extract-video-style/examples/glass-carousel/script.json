@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "brand": "Agent 七讲",
+    "title": "七期搞懂 AI Agent",
+    "subtitle": "从零开始理解 Agent 全系列",
+    "handle": "@从零开始理解Agent",
+    "tabs": ["基础", "扩展", "协作", "工程"],
+    "cta": ["七期视频都在主页，按顺序看", "每期三分钟，从零开始彻底搞懂"],
+    "cards": [
+      { "tab": 0, "accent": "#3b63e0", "art": "loop", "kicker": "第一期 · 工具 + 循环", "head": "Agent 就是一个循环", "body": "模型提出动作，程序执行，结果再回到模型，直到任务完成。", "foot": "一百行代码就能跑起来的最小 Agent" },
+      { "tab": 0, "accent": "#4f46e5", "art": "memory", "kicker": "第二期 · Memory", "head": "把记忆写进文件", "body": "对话结束就忘？把要点存成笔记，下次开场先读一遍。", "foot": "跨会话也能接着上次的进度往下做" },
+      { "tab": 1, "accent": "#0f9fb3", "art": "plug", "kicker": "第三期 · Rules / Skills / MCP", "head": "三种给 Agent 加能力的办法", "body": "规则管行为，技能给流程，MCP 接上外部工具。", "foot": "不改一行核心代码，能力按需插拔" },
+      { "tab": 2, "accent": "#7c3aed", "art": "split", "kicker": "第四期 · SubAgent", "head": "把大任务分给子智能体", "body": "主 Agent 只下任务、收结论，过程留在子 Agent 自己的上下文里。", "foot": "主对话保持干净，复杂任务也不乱" },
+      { "tab": 2, "accent": "#12936f", "art": "team", "kicker": "第五期 · Teams", "head": "多个 Agent 互相发消息", "body": "每个成员一个信箱，各自循环，靠消息协作完成一件事。", "foot": "从一个人干活，变成一个团队干活" },
+      { "tab": 3, "accent": "#d97706", "art": "squeeze", "kicker": "第六期 · 上下文压缩", "head": "对话太长，就先做摘要", "body": "快到上限时，把旧消息压成一段总结，只保留最近几轮原文。", "foot": "长任务不再因为上下文爆掉而中断" },
+      { "tab": 3, "accent": "#db2777", "art": "shield", "kicker": "第七期 · 安全与权限", "head": "危险命令，先拦下来", "body": "黑名单挡住破坏性操作，敏感动作先问人，再执行。", "foot": "让 Agent 放手干活，又不闯祸" }
+    ]
+  },
+  "scenes": [
+    { "id": "opener", "lines": [{ "id": "o1", "cap": "开场", "dur": 1.62 }] },
+    {
+      "id": "deck",
+      "lines": [
+        { "id": "c1", "cap": "卡片 1" }, { "id": "c2", "cap": "卡片 2" }, { "id": "c3", "cap": "卡片 3" }, { "id": "c4", "cap": "卡片 4" },
+        { "id": "c5", "cap": "卡片 5" }, { "id": "c6", "cap": "卡片 6" }, { "id": "c7", "cap": "卡片 7" }
+      ]
+    },
+    { "id": "closer", "lines": [{ "id": "e1", "cap": "收尾", "dur": 4.6 }] }
+  ]
+}

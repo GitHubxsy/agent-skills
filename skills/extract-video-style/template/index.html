@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      /* Written by scripts/build.mjs from style.json: edit style.json, not this block. */
+      :root {
+        /*TOKENS*/
+        --w: 1920px;
+        --h: 1080px;
+        /*/TOKENS*/
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: var(--w);
+        height: var(--h);
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      /* ---- the style's shared kit: every scene uses these. Restyle them to match the reference. ---- */
+      .stage {
+        position: absolute;
+        inset: 0;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .abs {
+        position: absolute;
+      }
+      .card {
+        background: var(--surface);
+        border: var(--stroke) solid var(--line);
+        border-radius: var(--radius);
+      }
+      .h1 {
+        font-weight: 800;
+        font-size: 84px;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+      }
+      .h2 {
+        font-weight: 800;
+        font-size: 56px;
+        line-height: 1.25;
+      }
+      .lbl {
+        font-weight: 600;
+        font-size: 36px;
+        line-height: 1.4;
+      }
+      .soft {
+        color: var(--ink-soft);
+      }
+      .mono {
+        font-family: var(--mono);
+        font-weight: 700;
+      }
+      .acc {
+        color: var(--accent);
+      }
+    </style>
+    <script>
+      // Seek-safe motion helpers shared by every scene. Set their defaults (duration, ease, travel)
+      // to the reference's measured motion, so scenes inherit the style without repeating numbers.
+      window.fx = {
+        // the style's standard entrance
+        enter(tl, sel, t, o = {}) {
+          tl.fromTo(
+            sel,
+            { opacity: 0, x: o.x ?? 0, y: o.y ?? 24, scale: o.from ?? 1 },
+            { opacity: 1, x: 0, y: 0, scale: 1, duration: o.d ?? 0.45, ease: o.ease ?? "power3.out", stagger: o.stagger ?? 0 },
+            t,
+          );
+        },
+        // a small emphatic arrival for tags, badges, stamps
+        pop(tl, sel, t, o = {}) {
+          tl.fromTo(
+            sel,
+            { opacity: 0, scale: o.from ?? 0.6 },
+            { opacity: 1, scale: 1, duration: o.d ?? 0.4, ease: o.ease ?? "back.out(1.7)", stagger: o.stagger ?? 0 },
+            t,
+          );
+        },
+        // the style's standard exit
+        out(tl, sel, t, o = {}) {
+          tl.to(sel, { opacity: 0, duration: o.d ?? 0.2, ease: o.ease ?? "power2.in", ...(o.to || {}) }, t);
+        },
+        // draw an svg stroke
+        draw(tl, sel, t, o = {}) {
+          document.querySelectorAll(sel).forEach((p) => {
+            const n = p.getTotalLength();
+            gsap.set(p, { strokeDasharray: n, strokeDashoffset: n, opacity: 0 });
+            tl.set(p, { opacity: 1 }, t);
+            tl.to(p, { strokeDashoffset: 0, duration: o.d ?? 0.5, ease: o.ease ?? "power2.inOut" }, t);
+          });
+        },
+        // type text one character at a time
+        type(tl, sel, t, o = {}) {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          const chars = [...el.textContent];
+          el.textContent = "";
+          const spans = chars.map((c) => {
+            const s = document.createElement("span");
+            s.textContent = c;
+            s.style.opacity = 0;
+            el.appendChild(s);
+            return s;
+          });
+          const per = o.per ?? Math.min(0.06, (o.d ?? 1) / chars.length);
+          tl.set(spans, { opacity: 1, stagger: per }, t);
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10" data-total-dur
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!--HOSTS--><!--/HOSTS-->
+      <!--OVERLAYS--><!--/OVERLAYS-->
+      <!--VO--><!--/VO-->
+      <!--MUSIC--><!--/MUSIC-->
+      <!--SFX--><!--/SFX-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

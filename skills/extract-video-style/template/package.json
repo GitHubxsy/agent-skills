@@ -1,0 +1,12 @@
+{
+  "name": "styled-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}

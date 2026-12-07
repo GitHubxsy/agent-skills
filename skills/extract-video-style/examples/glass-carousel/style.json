@@ -1,0 +1,26 @@
+{
+  "name": "glass-carousel",
+  "source": "https://x.com/67bruh67/status/2128790162385895889 (Nathan @67bruh67), 29.25 s, 1080×1440 @ 59.94 fps",
+  "canvas": { "width": 1080, "height": 1440, "fps": 60 },
+  "tokens": {
+    "--ground": "#fdfcfd",
+    "--surface": "rgba(255, 255, 255, 0.62)",
+    "--ink": "#14161f",
+    "--ink-soft": "#6e6f7a",
+    "--ink-faint": "#6c6e78",
+    "--line": "rgba(255, 255, 255, 0.9)",
+    "--track": "#dfe3ea",
+    "--accent": "#4f46e5",
+    "--blob-pink": "#ecd3f1",
+    "--art-dark": "#1c1640",
+    "--font": "\"Inter\", \"Noto Sans SC\", sans-serif",
+    "--mono": "\"JetBrains Mono\", monospace",
+    "--radius": "40px",
+    "--stroke": "2px"
+  },
+  "captions": { "show": false },
+  "voice": { "voice": null },
+  "pacing": { "sceneLead": 0, "sceneTail": 0, "gap": 0, "lineDur": 2.2 },
+  "music": { "intro": "", "bed": "assets/music/bed.mp3", "bedVol": 0.9 },
+  "sfx": { "transition": [], "pop": null }
+}

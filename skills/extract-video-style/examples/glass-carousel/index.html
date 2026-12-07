@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      /* Written by scripts/build.mjs from style.json: edit style.json, not this block. */
+      :root {
+        /*TOKENS*/
+        --w: 1080px;
+        --h: 1440px;
+        --ground: #fdfcfd;
+        --surface: rgba(255, 255, 255, 0.62);
+        --ink: #14161f;
+        --ink-soft: #6e6f7a;
+        --ink-faint: #6c6e78;
+        --line: rgba(255, 255, 255, 0.9);
+        --track: #dfe3ea;
+        --accent: #4f46e5;
+        --blob-pink: #ecd3f1;
+        --art-dark: #1c1640;
+        --font: "Inter", "Noto Sans SC", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+        --radius: 40px;
+        --stroke: 2px;
+        --cap-top: 1238px;
+        --cap-size: 53px;
+        --cap-weight: 500;
+        --cap-color: var(--ink);
+        --cap-plate: transparent;
+        --cap-width: 929px;
+        /*/TOKENS*/
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: var(--w);
+        height: var(--h);
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      /* ---- the style's shared kit ---- */
+      .stage { position: absolute; inset: 0; background: var(--ground); font-family: var(--font); color: var(--ink); overflow: hidden; }
+      /* soft colour field: one layer per accent, cross-faded */
+      .bg { position: absolute; inset: -6%; background:
+          radial-gradient(circle at 16% 22%, color-mix(in srgb, var(--a) 34%, white) 0, transparent 46%),
+          radial-gradient(circle at 92% 52%, var(--blob-pink) 0, transparent 42%),
+          radial-gradient(circle at 34% 84%, color-mix(in srgb, var(--a) 12%, white) 0, transparent 44%),
+          var(--ground); }
+      .glass { background: var(--surface); border: var(--stroke) solid var(--line); border-radius: var(--radius);
+        box-shadow: 0 30px 80px rgba(80, 70, 160, 0.14), 0 2px 0 rgba(255, 255, 255, 0.8) inset, 0 0 0 1px rgba(150, 150, 210, 0.22); }
+      .handle { position: absolute; left: 0; right: 0; top: 95.1%; text-align: center; font-family: var(--mono); font-size: 20px; letter-spacing: 0.08em; color: var(--ink-faint); }
+      .mono { font-family: var(--mono); font-weight: 700; }
+      .ch { display: inline-block; white-space: pre; }
+      /* logo: scalloped translucent badge + white app tile + gradient glyph */
+      .logo { position: relative; width: 320px; height: 320px; }
+      .logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .logo .tile { position: absolute; left: 23.5%; top: 23.5%; width: 53%; height: 53%; border-radius: 26%; background: #fff; box-shadow: 0 10px 30px rgba(60, 80, 160, 0.18); }
+    </style>
+    <script>
+      // Seek-safe motion helpers shared by every scene. Set their defaults (duration, ease, travel)
+      // to the reference's measured motion, so scenes inherit the style without repeating numbers.
+      window.fx = {
+        // standard entrance: short rise out of blur
+        enter(tl, sel, t, o = {}) {
+          tl.fromTo(sel, { opacity: 0, y: o.y ?? 24, filter: "blur(8px)" },
+            { opacity: o.to ?? 1, y: 0, filter: "blur(0px)", duration: o.d ?? 0.45, ease: o.ease ?? "power3.out", stagger: o.stagger ?? 0 }, t);
+        },
+        pop(tl, sel, t, o = {}) {
+          tl.fromTo(sel, { opacity: 0, scale: o.from ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.5, ease: o.ease ?? "back.out(1.8)", stagger: o.stagger ?? 0 }, t);
+        },
+        out(tl, sel, t, o = {}) {
+          tl.to(sel, { opacity: 0, filter: "blur(12px)", duration: o.d ?? 0.3, ease: o.ease ?? "power2.in" }, t);
+        },
+        // the signature text move: characters rise out of blur one after another (0.03 s apart)
+        type(tl, el, t, o = {}) {
+          if (typeof el === "string") el = document.querySelector(el);
+          if (!el) return;
+          const chars = [...el.textContent];
+          el.textContent = "";
+          const spans = chars.map((c) => {
+            const s = document.createElement("span");
+            s.className = "ch";
+            s.textContent = c;
+            el.appendChild(s);
+            return s;
+          });
+          tl.fromTo(spans, { opacity: 0, y: 16, filter: "blur(6px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", stagger: o.per ?? 0.03, immediateRender: true }, t);
+        },
+        // scalloped blob outline (badge, confetti): n lobes
+        blob(n, R = 100, a = 12) {
+          let d = "";
+          for (let i = 0; i <= 96; i++) {
+            const th = (i / 96) * Math.PI * 2;
+            const r = R + a * Math.cos(n * th);
+            d += (i ? "L" : "M") + (r * Math.sin(th)).toFixed(1) + " " + (-r * Math.cos(th)).toFixed(1);
+          }
+          return d + "Z";
+        },
+        // logo markup; the glyph is a slot (default: a gradient loop)
+        logo(glyph) {
+          return `<svg viewBox="-160 -160 320 320"><path d="${this.blob(8, 138, 20)}" fill="color-mix(in srgb, var(--a, var(--accent)) 26%, white)" fill-opacity="0.7" stroke="color-mix(in srgb, var(--a, var(--accent)) 40%, white)" stroke-width="2"/></svg>
+            <div class="tile"></div>
+            <svg viewBox="-160 -160 320 320"><defs><linearGradient id="lg-${(this._n = (this._n || 0) + 1)}" x1="0" y1="-50" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f25c54"/><stop offset="0.3" stop-color="#f7b731"/><stop offset="0.55" stop-color="#34c98a"/><stop offset="0.8" stop-color="#3b82f6"/><stop offset="1" stop-color="#6d5ef5"/></linearGradient></defs>
+              <g fill="none" stroke="url(#lg-${this._n})" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">${glyph || '<path d="M34 -34 A48 48 0 1 0 48 0"/><path d="M12 -40 L36 -35 L40 -58"/>'}</g></svg>`;
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21.63" data-total-dur
+      data-width="1080"
+      data-height="1440"
+      data-fps="60"
+    >
+      <!--HOSTS-->
+      <div id="opener" data-composition-id="opener" data-composition-src="compositions/opener.html"
+        data-start="0" data-duration="1.63" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1440" style="z-index:1"></div>
+      <div id="deck" data-composition-id="deck" data-composition-src="compositions/deck.html"
+        data-start="1.63" data-duration="15.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1440" style="z-index:2"></div>
+      <div id="closer" data-composition-id="closer" data-composition-src="compositions/closer.html"
+        data-start="17.03" data-duration="4.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1440" style="z-index:3"></div>
+      <!--/HOSTS-->
+      <!--OVERLAYS-->
+      <!--/OVERLAYS-->
+      <!--VO--><!--/VO-->
+      <!--MUSIC-->
+      <audio id="music-bed" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="21.63"
+        data-track-index="8" data-volume="0.9" data-fade-in="0.5" data-fade-out="2"></audio>
+      <!--/MUSIC-->
+      <!--SFX-->
+      <!--/SFX-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

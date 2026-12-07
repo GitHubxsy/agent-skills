@@ -40,6 +40,17 @@
 - 随 Skill 附带 HyperFrames 文档，无需另装其他 Skill
 - 依赖：Node.js 22+、FFmpeg、uv，以及联网（Edge TTS 配音、首次下载 HyperFrames 命令行）
 
+### extract-video-style
+
+给一个参考视频，抽取它的风格（配色与字体、版式、开场与收尾、节奏、动效、字幕、配音语速、音乐），沉淀成可复用的风格包，再用这套风格制作其他内容的视频。
+
+- [查看 Skill 定义](skills/extract-video-style/SKILL.md)
+- 自带参考片测量脚本：拼图、切点、调色板、响度、旁白语速、密帧、取色、切音乐
+- 风格包 = 带时间码证据的风格指南 + 可渲染的 HyperFrames 工程；横屏、竖屏均可
+- 支持有旁白的讲解片，也支持无旁白、踩音乐节拍的片子；附两个示例
+- 随 Skill 附带 HyperFrames 文档，无需另装其他 Skill
+- 依赖：Node.js 22+、FFmpeg、uv，以及联网（Edge TTS 配音、首次下载 HyperFrames 命令行）
+
 ## 目录规范
 
 ```text
@@ -62,6 +73,7 @@ skills/
 skills/explain-diff-for-human-review/SKILL.md
 skills/commit-mr/SKILL.md
 skills/extract-zero-series-style/SKILL.md
+skills/extract-video-style/SKILL.md
 ```
 
 ## 新增 Skill
