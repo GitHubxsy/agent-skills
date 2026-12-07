@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #limits-head {
+      left: 0;
+      top: 50px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .limits-c {
+      top: 180px;
+      width: 520px;
+      height: 440px;
+    }
+    .limits-c svg.ln {
+      left: 50px;
+      top: 0;
+      width: 420px;
+      height: 300px;
+      stroke-width: 6;
+    }
+    .limits-t {
+      position: absolute;
+      left: 0;
+      top: 322px;
+      width: 520px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    #limits-chain {
+      position: absolute;
+      left: 60px;
+      top: 700px;
+      width: 1800px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .limits-k {
+      height: 80px;
+      line-height: 72px;
+      padding: 0 16px;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      white-space: nowrap;
+    }
+    .limits-k.cn {
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 32px;
+    }
+    .limits-k.hl {
+      background: var(--accent);
+      color: #fff;
+    }
+    .limits-ar {
+      font-weight: 900;
+      font-size: 34px;
+      color: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="limits" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="limits-head" class="h1">最小版本的<span class="acc">边界</span></div>
+
+      <!-- the window may miss the line that matters -->
+      <div class="abs limits-c" id="limits-c1" style="left: 130px">
+        <svg class="ln" viewBox="0 0 420 300">
+          <rect class="w" x="90" y="10" width="240" height="280" rx="18" />
+          <path d="M120 50 h180 M120 122 h180 M120 158 h150 M120 206 h180 M120 242 h130" stroke="#bdbdbd" />
+          <g id="limits-star">
+            <path class="a" d="M120 86 h150" />
+            <path d="M52 62 l8 17 l19 2 l-14 13 l4 19 l-17 -10 l-17 10 l4 -19 l-14 -13 l19 -2 z" fill="#ffd84d" />
+          </g>
+          <rect id="limits-win" x="76" y="182" width="268" height="94" rx="14" stroke="#6c73ee" stroke-width="7" />
+        </svg>
+        <div class="limits-t">最相关的，可能在窗口外</div>
+      </div>
+
+      <!-- a wrong result is remembered too -->
+      <div class="abs limits-c" id="limits-c2" style="left: 700px">
+        <svg class="ln" viewBox="0 0 420 300">
+          <rect class="w" x="90" y="10" width="240" height="280" rx="18" />
+          <path d="M120 50 h180 M120 86 h150 M120 122 h180" stroke="#bdbdbd" />
+          <g id="limits-bad">
+            <rect x="106" y="150" width="208" height="52" rx="10" fill="#fde3e4" stroke="#e5484d" />
+            <path d="M126 164 l24 24 M150 164 l-24 24" stroke="#e5484d" stroke-width="8" />
+            <path d="M172 176 h120" stroke="#e5484d" />
+          </g>
+          <g id="limits-bad2">
+            <path d="M210 208 v22" stroke="#e5484d" />
+            <rect x="106" y="234" width="208" height="46" rx="10" fill="#fde3e4" stroke="#e5484d" />
+            <path d="M126 246 l22 22 M148 246 l-22 22" stroke="#e5484d" stroke-width="8" />
+            <path d="M172 257 h120" stroke="#e5484d" />
+          </g>
+        </svg>
+        <div class="limits-t">错误，也会被记住</div>
+      </div>
+
+      <!-- longer file, bigger prompt -->
+      <div class="abs limits-c" id="limits-c3" style="left: 1270px">
+        <svg class="ln" viewBox="0 0 420 300">
+          <rect class="w limits-bar" x="60" y="200" width="76" height="90" rx="12" />
+          <rect class="w limits-bar" x="172" y="130" width="76" height="160" rx="12" />
+          <rect class="limits-bar" x="284" y="30" width="76" height="260" rx="12" fill="#c9cdfb" />
+          <path class="a limits-bar" d="M60 170 L190 96 L300 8" stroke-width="8" />
+          <path class="af limits-bar" d="M318 -6 l-34 4 l20 28 z" />
+        </svg>
+        <div class="limits-t">文件越长，成本越高</div>
+      </div>
+
+      <div id="limits-chain">
+        <div class="limits-k cn">本轮任务</div><div class="limits-ar">→</div>
+        <div class="limits-k hl">save_memory()</div><div class="limits-ar">→</div>
+        <div class="limits-k">agent_memory.md</div><div class="limits-ar">→</div>
+        <div class="limits-k hl">load_memory()</div><div class="limits-ar">→</div>
+        <div class="limits-k">Previous context</div><div class="limits-ar">→</div>
+        <div class="limits-k cn">回答</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":19.67,"g1":{"s":0.6,"e":3.59},"g2":{"s":3.97,"e":7.05},"g3":{"s":7.48,"e":10.71},"g4":{"s":11.16,"e":14.2},"g5":{"s":14.59,"e":17.44}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#limits-head, .limits-c, #limits-star, #limits-win, #limits-bad, #limits-bad2, .limits-bar, #limits-chain > *", { opacity: 0 });
+    f.blur(tl, "#limits-head", A("g1", 0.3), { d: 0.25 });
+
+    // g2 last 50 lines: the starred line sits above the window
+    f.slide(tl, "#limits-c1", A("g2") - 0.1, { y: 60 });
+    tl.fromTo("#limits-win", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("g2", 0.25));
+    f.pop(tl, "#limits-star", A("g2", 0.62), { d: 0.35 });
+
+    // g3 a wrong result gets written, and comes back
+    f.slide(tl, "#limits-c2", A("g3") - 0.1, { y: 60 });
+    f.pop(tl, "#limits-bad", A("g3", 0.2), { d: 0.3 });
+    f.pop(tl, "#limits-bad2", A("g3", 0.68), { d: 0.3 });
+
+    // g4 the file grows, so does the prompt
+    f.slide(tl, "#limits-c3", A("g4") - 0.1, { y: 60 });
+    tl.set(".limits-bar", { opacity: 1, stagger: 0.3 }, A("g4", 0.1));
+
+    // g5 the whole chain in one line
+    tl.to(".limits-c", { opacity: 0.4, duration: 0.3 }, A("g5") - 0.1);
+    tl.fromTo("#limits-chain > *", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out", stagger: 0.13 }, A("g5", 0.2));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["limits"] = tl;
+  </script>
+</template>

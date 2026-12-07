@@ -1,0 +1,203 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .run-pane {
+      top: 50px;
+      width: 830px;
+      height: 520px;
+      overflow: hidden;
+      background: #15171c;
+    }
+    #run-p1 {
+      left: 110px;
+    }
+    #run-p2 {
+      left: 980px;
+    }
+    .run-bar {
+      height: 70px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      padding: 0 28px;
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 66px;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+    .run-l {
+      position: absolute;
+      left: 30px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 48px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .run-l span {
+      font-family: var(--font);
+    }
+    .run-l.mem {
+      color: #aab0ff;
+    }
+    .run-l.ok {
+      color: #6fdc9a;
+    }
+    .run-l.ans {
+      left: 24px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 8px 18px;
+      font-family: var(--font);
+      font-size: 32px;
+    }
+    #run-file {
+      left: 520px;
+      top: 650px;
+      width: 880px;
+      height: 216px;
+      overflow: hidden;
+    }
+    #run-fh {
+      height: 66px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 62px;
+      padding: 0 26px;
+    }
+    #run-entry {
+      position: absolute;
+      left: 26px;
+      top: 78px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 42px;
+      white-space: nowrap;
+    }
+    #run-entry span {
+      font-family: var(--font);
+    }
+    #run-flow {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    .run-rw {
+      font-weight: 900;
+      font-size: 44px;
+      color: var(--accent);
+    }
+    #run-noread {
+      left: 1440px;
+      top: 20px;
+      height: 76px;
+      line-height: 68px;
+      padding: 0 24px;
+      border: 4px solid var(--ink);
+      border-radius: 38px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #run-noread b {
+      color: #e5484d;
+    }
+    #run-glow {
+      left: 508px;
+      top: 638px;
+      width: 904px;
+      height: 240px;
+      border: 8px solid var(--accent);
+      border-radius: 40px;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-p1" class="card run-pane">
+        <div class="run-bar">第 1 轮</div>
+        <div class="run-l" id="run-a1" style="top: 92px"><span class="acc">$</span> python agent-memory.py \</div>
+        <div class="run-l" id="run-a2" style="top: 140px">&nbsp;&nbsp;"<span>创建 launch-note.txt</span>"</div>
+        <div class="run-l" id="run-a3" style="top: 220px">[Tool] write_file("launch-note.txt", …)</div>
+        <div class="run-l ok" id="run-a4" style="top: 268px">✓ <span>已创建 launch-note.txt</span></div>
+        <div class="run-l mem" id="run-a5" style="top: 348px">[Memory] Saved to agent_memory.md</div>
+      </div>
+      <div id="run-p2" class="card run-pane">
+        <div class="run-bar">第 2 轮</div>
+        <div class="run-l" id="run-b1" style="top: 92px"><span class="acc">$</span> python agent-memory.py \</div>
+        <div class="run-l" id="run-b2" style="top: 140px">&nbsp;&nbsp;"<span>不读文件，你上一次做了什么？</span>"</div>
+        <div class="run-l mem" id="run-b3" style="top: 220px">[Memory] Loaded agent_memory.md</div>
+        <div class="run-l ans" id="run-b4" style="top: 300px">上一次，我创建了 launch-note.txt ✓</div>
+        <div class="run-l mem" id="run-b5" style="top: 400px">[Memory] Saved to agent_memory.md</div>
+      </div>
+
+      <svg id="run-flow" class="ln" viewBox="0 0 1920 1080">
+        <g id="run-w"><path class="a" d="M330 578 V740 a20 20 0 0 0 20 20 H498" /><path class="af" d="M512 760 l-22 -13 v26 z" /></g>
+        <g id="run-r"><path class="a" d="M1404 760 H1580 a20 20 0 0 0 20 -20 V592" /><path class="af" d="M1600 578 l-13 22 h26 z" /></g>
+      </svg>
+      <div class="abs run-rw" id="run-wl" style="left: 350px; top: 660px">写</div>
+      <div class="abs run-rw" id="run-rl" style="left: 1530px; top: 690px">读</div>
+
+      <div id="run-glow" class="abs"></div>
+      <div id="run-file" class="card">
+        <div id="run-fh">agent_memory.md</div>
+        <div id="run-entry">## 12-07 10:02<br />**Task:** <span>创建 launch-note.txt</span><br />**Result:** <span>已创建</span></div>
+      </div>
+      <div id="run-noread" class="abs"><b>✗</b> 没有调用 read_file</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":29.23,"r1":{"s":0.6,"e":5.35},"r2":{"s":5.73,"e":7.79},"r3":{"s":8.25,"e":12.18},"r4":{"s":12.56,"e":17.24},"r5":{"s":17.62,"e":19.61},"r6":{"s":20.07,"e":24.22},"r7":{"s":24.6,"e":28.01}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#run-p2", { opacity: 0.3 });
+    gsap.set(".run-l, #run-flow g, .run-rw, #run-entry, #run-noread, #run-glow", { opacity: 0 });
+    const on = (sel, t) => tl.set(sel, { opacity: 1 }, t);
+
+    // r1 run one: make a file
+    tl.fromTo("#run-p1", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo("#run-file", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.2);
+    on("#run-a1", A("r1", 0.35));
+    on("#run-a2", A("r1", 0.6));
+    // r2 the tool call
+    on("#run-a3", A("r2", 0.2));
+    on("#run-a4", A("r2", 0.75));
+    // r3 one extra step: save
+    on("#run-a5", A("r3", 0.3));
+    tl.fromTo("#run-w", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("r3", 0.5));
+    f.pop(tl, "#run-wl", A("r3", 0.5), { d: 0.3 });
+    tl.fromTo("#run-entry", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, A("r3", 0.7));
+
+    // r4 run two: do not read the file, just answer
+    tl.to("#run-p1", { opacity: 0.45, duration: 0.3 }, A("r4") - 0.1);
+    tl.to("#run-p2", { opacity: 1, duration: 0.3 }, A("r4") - 0.1);
+    on("#run-b1", A("r4", 0.12));
+    on("#run-b2", A("r4", 0.5));
+    // r5 memory is loaded first
+    on("#run-b3", A("r5", 0.35));
+    tl.fromTo("#run-r", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("r5", 0.35));
+    f.pop(tl, "#run-rl", A("r5", 0.35), { d: 0.3 });
+    // r6 so it can answer
+    tl.fromTo("#run-b4", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, A("r6", 0.4));
+    on("#run-b5", A("r6", 1) + 0.1);
+    // r7 the answer came from the notebook
+    tl.fromTo("#run-noread", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2)" }, A("r7", 0.2));
+    tl.fromTo("#run-glow", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, A("r7", 0.72));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

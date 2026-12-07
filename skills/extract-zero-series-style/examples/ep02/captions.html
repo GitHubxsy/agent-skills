@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS-->
+    <div class="cap" id="cap-t1"><span>从零开始理解 Agent · 第二期</span></div>
+    <div class="cap" id="cap-t2"><span>Memory：记住上一次</span></div>
+    <div class="cap" id="cap-h1"><span>上一期，我们让 Agent 把结果写进了文件</span></div>
+    <div class="cap" id="cap-h2"><span>现在，把程序关掉，再打开</span></div>
+    <div class="cap" id="cap-h3"><span>它还记得刚才做了什么吗？</span></div>
+    <div class="cap" id="cap-h4"><span>不记得。消息历史只活在这一次运行里</span></div>
+    <div class="cap" id="cap-h5"><span>程序一退出，就清空了</span></div>
+    <div class="cap" id="cap-h6"><span>想让下一次也能看到，就得先把它存下来</span></div>
+    <div class="cap" id="cap-h7"><span>这一期只做一件事：给 Agent 加一个记事本</span></div>
+    <div class="cap" id="cap-a1"><span>工具没变，循环也没变</span></div>
+    <div class="cap" id="cap-a2"><span>只在上一期的代码上，加了三处</span></div>
+    <div class="cap" id="cap-a3"><span>第一，启动时，读取记忆文件</span></div>
+    <div class="cap" id="cap-a4"><span>第二，把读到的历史，放进系统提示词</span></div>
+    <div class="cap" id="cap-a5"><span>第三，任务结束后，把这一轮的任务和结果写回文件</span></div>
+    <div class="cap" id="cap-a6"><span>记忆文件就叫 agent_memory.md</span></div>
+    <div class="cap" id="cap-a7"><span>没有数据库，没有向量检索，就是一个 Markdown 文件</span></div>
+    <div class="cap" id="cap-c1"><span>先看写入：save_memory 做的事很简单</span></div>
+    <div class="cap" id="cap-c2"><span>把时间、任务和结果，追加到文件末尾</span></div>
+    <div class="cap" id="cap-c3"><span>再看读取：load_memory 在启动时，读出最近的 50 行</span></div>
+    <div class="cap" id="cap-c4"><span>为什么只读 50 行？文件会越写越长，不能全塞进提示词</span></div>
+    <div class="cap" id="cap-c5"><span>但要注意：文件本身，不会让模型记住任何东西</span></div>
+    <div class="cap" id="cap-c6"><span>真正起作用的，是下一次运行时，脚本把历史搬进了系统提示词</span></div>
+    <div class="cap" id="cap-c7"><span>记忆不是模型自己长出来的</span></div>
+    <div class="cap" id="cap-c8"><span>而是外部的历史，被重新放回了上下文</span></div>
+    <div class="cap" id="cap-r1"><span>来跑两轮。第一轮，让它创建一个文件 launch-note.txt</span></div>
+    <div class="cap" id="cap-r2"><span>它调用 write_file，完成任务</span></div>
+    <div class="cap" id="cap-r3"><span>结束前多了一步：把任务和结果，存进记忆文件</span></div>
+    <div class="cap" id="cap-r4"><span>第二轮，我们故意不让它读文件，只问：你上一次做了什么？</span></div>
+    <div class="cap" id="cap-r5"><span>启动时，它先加载了记忆</span></div>
+    <div class="cap" id="cap-r6"><span>于是它答得出来：上一次，我创建了 launch-note.txt</span></div>
+    <div class="cap" id="cap-r7"><span>它没有重新读那个文件。答案，来自记事本</span></div>
+    <div class="cap" id="cap-g1"><span>当然，这个最小版本，边界也很明显</span></div>
+    <div class="cap" id="cap-g2"><span>只取最近 50 行，不一定是最相关的那几行</span></div>
+    <div class="cap" id="cap-g3"><span>错误的结果也会被记下来，下一轮接着被带偏</span></div>
+    <div class="cap" id="cap-g4"><span>文件越长，每次塞进提示词的成本就越高</span></div>
+    <div class="cap" id="cap-g5"><span>但正因为简单，整条链路一眼就能看清</span></div>
+    <div class="cap" id="cap-e1"><span>总结一下</span></div>
+    <div class="cap" id="cap-e2"><span>Agent 怎么记住上一次？三步</span></div>
+    <div class="cap" id="cap-e3"><span>结束时写入文件，启动时读取文件，再把历史放进提示词</span></div>
+    <div class="cap" id="cap-e4"><span>循环没有变，只是开始前多读一次，结束后多写一次</span></div>
+    <div class="cap" id="cap-e5"><span>下一期，我们把能力从代码里拿出来：Rules、Skills 和 MCP</span></div>
+    <div class="cap" id="cap-e6"><span>关注我，从零开始，彻底搞懂 Agent！</span></div>
+    <!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[["t1",1.6,3.99],["t2",4.38,6.82],["h1",8.43,11.5],["h2",11.96,14.34],["h3",14.78,16.44],["h4",17.13,20.6],["h5",20.74,22.65],["h6",23.03,25.77],["h7",26.22,29.24],["a1",31.07,32.91],["a2",33.36,35.71],["a3",36.09,38.77],["a4",39.22,42.27],["a5",42.71,46.92],["a6",47.3,50.05],["a7",50.5,53.86],["c1",55.57,58.63],["c2",58.91,61.6],["c3",61.98,66.61],["c4",67.05,72.07],["c5",72.45,76.09],["c6",76.54,81.17],["c7",81.56,84.06],["c8",84.38,86.97],["r1",89,93.75],["r2",94.13,96.19],["r3",96.65,100.58],["r4",100.96,105.64],["r5",106.02,108.01],["r6",108.47,112.62],["r7",113,116.41],["g1",118.23,121.22],["g2",121.61,124.68],["g3",125.12,128.35],["g4",128.79,131.84],["g5",132.22,135.08],["e1",137.9,138.75],["e2",139.13,141.58],["e3",141.82,146.16],["e4",146.55,150.44],["e5",150.82,155.72],["e6",157,160.17]]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      if (id[0] === "t") return; // the title card carries its own words
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

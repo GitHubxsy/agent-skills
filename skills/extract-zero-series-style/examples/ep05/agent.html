@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #agent-head {
+      left: 130px;
+      top: 36px;
+      font-size: 68px;
+    }
+    .agent-c {
+      top: 150px;
+      width: 790px;
+      height: 440px;
+      overflow: hidden;
+    }
+    .agent-fh {
+      height: 74px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 70px;
+      padding: 0 26px;
+      white-space: nowrap;
+    }
+    .agent-code {
+      padding: 14px 28px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 54px;
+      white-space: pre;
+    }
+    .agent-code u {
+      text-decoration: none;
+      background: #dfe1fc;
+      border-radius: 8px;
+      padding: 4px 6px;
+    }
+    .agent-tag {
+      position: absolute;
+      right: 22px;
+      height: 62px;
+      line-height: 54px;
+      padding: 0 20px;
+      border: 4px solid var(--ink);
+      border-radius: 31px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 32px;
+      white-space: nowrap;
+    }
+    .agent-bars {
+      position: absolute;
+      left: 30px;
+      bottom: 26px;
+      display: flex;
+      gap: 12px;
+    }
+    .agent-bars i {
+      display: block;
+      width: 110px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent);
+    }
+    .agent-v {
+      position: absolute;
+      right: 26px;
+      bottom: 18px;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #agent-strip {
+      left: 130px;
+      top: 630px;
+      width: 1660px;
+      height: 240px;
+      padding: 22px 30px;
+    }
+    .agent-line {
+      position: absolute;
+      left: 30px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 900;
+      font-size: 38px;
+      white-space: nowrap;
+    }
+    .agent-line code {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      width: 290px;
+    }
+    .agent-b {
+      height: 70px;
+      line-height: 62px;
+      padding: 0 18px;
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      background: #fff;
+      font-size: 32px;
+    }
+    .agent-b.x {
+      background: var(--accent);
+      color: #fff;
+    }
+    .agent-b.m {
+      background: var(--sky);
+    }
+    .agent-note {
+      color: var(--accent);
+      margin-left: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="agent" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="agent-head" class="h1"><span class="acc">Agent</span> 类：变化只有一处</div>
+
+      <div class="card agent-c" id="agent-c1" style="left: 130px">
+        <div class="agent-fh">上一期 · 一个函数</div>
+        <div class="agent-code">def subagent(role, task):
+    <u>sub_messages</u> = [...]
+    ...
+    <span id="agent-ret">return result</span></div>
+        <div class="agent-tag" id="agent-g1" style="top: 148px">局部变量</div>
+        <div class="agent-bars" id="agent-bars1"><i></i><i></i><i></i></div>
+        <div class="agent-v" id="agent-v1" style="color: #e5484d">函数返回 → 没了</div>
+      </div>
+      <div class="card agent-c" id="agent-c2" style="left: 1000px">
+        <div class="agent-fh">这一期 · 一个类</div>
+        <div class="agent-code">class Agent:
+  def __init__(self, name, role):
+    <u>self.messages</u> = [...]
+    self.inbox = []</div>
+        <div class="agent-tag" id="agent-g2" style="top: 202px">对象的属性</div>
+        <div class="agent-bars"><i></i><i></i><i></i></div>
+        <div class="agent-v acc" id="agent-v2">对象还在 → 它就在</div>
+      </div>
+
+      <div id="agent-strip" class="card">
+        <div class="agent-line" id="agent-l1" style="top: 22px">
+          <code>alice.messages</code>
+          <div class="agent-b">system</div>
+          <div class="agent-b x agent-first">第 1 次 chat</div>
+          <div class="agent-b x agent-first">回答 1</div>
+          <div class="agent-b x agent-second">第 2 次 chat</div>
+          <div class="agent-b x agent-second">回答 2</div>
+          <span class="agent-note agent-second">← 第 1 次还在</span>
+        </div>
+        <div class="agent-line" id="agent-l2" style="top: 128px">
+          <code>alice.inbox</code>
+          <div class="agent-b m agent-mail">✉ 来自 bob</div>
+          <div class="agent-b m agent-mail">✉ 来自 chris</div>
+          <span class="agent-note" id="agent-read">→ 开工前，先读完</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":26.53,"b1":{"s":0.6,"e":5.34},"b2":{"s":5.61,"e":9.32},"b3":{"s":9.7,"e":12.11},"b4":{"s":12.36,"e":15.32},"b5":{"s":15.71,"e":19.89},"b6":{"s":20.27,"e":25.3}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#agent-head, .agent-c, .agent-tag, .agent-v, #agent-strip, #agent-l1, #agent-l2, .agent-first, .agent-second, .agent-mail, #agent-read", { opacity: 0 });
+
+    // b1 one change
+    f.blur(tl, "#agent-head", A("b1", 0.1), { d: 0.25 });
+    tl.fromTo("#agent-c1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("b1", 0.45));
+    // b2 the list moves from a local variable to an attribute
+    f.pop(tl, "#agent-g1", A("b2", 0.38), { d: 0.3 });
+    tl.fromTo("#agent-c2", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("b2", 0.6));
+    f.pop(tl, "#agent-g2", A("b2", 0.82), { d: 0.3 });
+
+    // b3 a local variable dies with the call
+    tl.to("#agent-ret", { backgroundColor: "#fde3e4", duration: 0.2 }, A("b3", 0.45));
+    tl.to("#agent-bars1 i", { opacity: 0, y: -24, scale: 0.6, duration: 0.3, ease: "power2.in", stagger: 0.08 }, A("b3", 0.62));
+    f.blur(tl, "#agent-v1", A("b3", 0.8));
+    // b4 an attribute lives as long as the object
+    f.blur(tl, "#agent-v2", A("b4", 0.5));
+    tl.to("#agent-c1", { opacity: 0.4, duration: 0.3 }, A("b4", 0.5));
+
+    // b5 second call: the first call's history is still there
+    tl.fromTo("#agent-strip", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("b5") - 0.1);
+    tl.set("#agent-l1", { opacity: 1 }, A("b5") - 0.1);
+    tl.set(".agent-first", { opacity: 1, stagger: 0.12 }, A("b5", 0.1));
+    tl.fromTo(".agent-second", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out", stagger: 0.14 }, A("b5", 0.35));
+
+    // b6 and an inbox, read before each job
+    tl.set("#agent-l2", { opacity: 1 }, A("b6", 0.2));
+    f.pop(tl, ".agent-mail", A("b6", 0.28), { d: 0.3, stagger: 0.2 });
+    f.blur(tl, "#agent-read", A("b6", 0.68));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["agent"] = tl;
+  </script>
+</template>

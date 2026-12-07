@@ -1,0 +1,231 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* last episode's run, in a terminal window */
+    #hook-win {
+      left: 460px;
+      top: 80px;
+      width: 1000px;
+      height: 760px;
+      overflow: hidden;
+    }
+    .hook-bar {
+      height: 70px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      font-weight: 900;
+      font-size: 32px;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .hook-m {
+      position: absolute;
+      left: 40px;
+      width: 912px;
+      height: 84px;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 18px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      white-space: nowrap;
+    }
+    .hook-m b {
+      flex: none;
+      width: 172px;
+      text-align: center;
+      border-radius: 12px;
+      padding: 5px 0;
+      background: #e4e7ec;
+    }
+    .hook-m.as b {
+      background: var(--accent);
+      color: #fff;
+    }
+    .hook-m.tl b {
+      background: var(--sky);
+    }
+    .hook-m span {
+      font-family: var(--font);
+      font-size: 32px;
+    }
+    #hook-mt {
+      position: absolute;
+      left: 44px;
+      top: 96px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+    }
+    #hook-off {
+      position: absolute;
+      left: 0;
+      top: 70px;
+      width: 100%;
+      height: 690px;
+      background: #15171c;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 44px;
+    }
+    #hook-empty {
+      position: absolute;
+      left: 40px;
+      top: 160px;
+      width: 912px;
+      height: 520px;
+      border: 4px dashed var(--grey);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 64px;
+      color: var(--grey);
+    }
+    #hook-q {
+      left: 1090px;
+      top: 300px;
+      font-size: 300px;
+      line-height: 300px;
+      color: var(--accent);
+    }
+    #hook-life {
+      left: 0;
+      top: 110px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    /* the notebook */
+    #hook-plus {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 70px;
+    }
+    .hook-ft {
+      font-weight: 900;
+      font-size: 128px;
+      line-height: 160px;
+      white-space: nowrap;
+    }
+    .hook-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #hook-plus svg.ln {
+      position: static;
+      width: 260px;
+      height: 260px;
+      stroke-width: 6;
+    }
+    .hook-item .lbl {
+      position: static;
+      margin-top: 16px;
+      font-size: 44px;
+      font-weight: 900;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hook-winwrap" class="abs" style="left: 0; top: 0">
+        <div id="hook-win" class="card">
+          <div class="hook-bar">Agent · 第一期</div>
+          <div id="hook-mt">messages</div>
+          <div id="hook-rows">
+            <div class="hook-m" style="top: 160px"><b>user</b><span>统计 Python 文件数 → count.txt</span></div>
+            <div class="hook-m as" style="top: 262px"><b>assistant</b>execute_bash("find … | wc -l")</div>
+            <div class="hook-m tl" style="top: 364px"><b>tool</b>42</div>
+            <div class="hook-m as" style="top: 466px"><b>assistant</b>write_file("count.txt", …)</div>
+            <div class="hook-m as" style="top: 568px"><b>assistant</b><span>已写入 count.txt ✓</span></div>
+          </div>
+          <div id="hook-empty">空的</div>
+          <div id="hook-off">$ exit</div>
+        </div>
+      </div>
+      <div id="hook-q" class="h1">？</div>
+      <div id="hook-life" class="h1">消息历史，只活在<span class="acc">一次运行</span>里</div>
+
+      <div id="hook-plus">
+        <div class="hook-item" id="hook-p0">
+          <svg class="ln" viewBox="0 0 260 260">
+            <path d="M184 96 A62 62 0 0 0 76 78" stroke-width="12" />
+            <path d="M76 164 A62 62 0 0 0 184 182" stroke-width="12" />
+            <path class="k" d="M52 44 L60 100 L106 74 Z" />
+            <path class="k" d="M208 216 L200 160 L154 186 Z" />
+          </svg>
+          <div class="lbl">Agent（工具 + 循环）</div>
+        </div>
+        <div class="hook-ft" id="hook-p1">+</div>
+        <div class="hook-item" id="hook-p2">
+          <svg class="ln" viewBox="0 0 260 260">
+            <rect class="w" x="62" y="30" width="150" height="200" rx="16" />
+            <path d="M62 30 v200" stroke-width="14" />
+            <path d="M40 70 h34 M40 110 h34 M40 150 h34 M40 190 h34" />
+            <path class="a" d="M104 84 h80 M104 118 h80 M104 152 h56" />
+          </svg>
+          <div class="lbl acc">记事本 Memory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":22.63,"h1":{"s":0.6,"e":3.67},"h2":{"s":4.12,"e":6.5},"h3":{"s":6.95,"e":8.61},"h4":{"s":9.3,"e":12.76},"h5":{"s":12.9,"e":14.82},"h6":{"s":15.2,"e":17.94},"h7":{"s":18.39,"e":21.41}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".hook-m, #hook-off, #hook-empty, #hook-q, #hook-life, #hook-plus > *", { opacity: 0 });
+
+    // h1 last time: the run and its messages
+    tl.fromTo("#hook-win", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+    tl.fromTo(".hook-m", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out", stagger: 0.32 }, A("h1", 0.1));
+
+    // h2 close it, open it again: the list is empty
+    tl.set("#hook-off", { opacity: 1 }, A("h2", 0.35));
+    tl.set(".hook-m", { opacity: 0 }, A("h2", 0.4));
+    tl.set("#hook-empty", { opacity: 1 }, A("h2", 0.4));
+    tl.fromTo("#hook-winwrap", { scaleY: 1 }, { keyframes: [{ scaleY: 0.04, duration: 0.18, ease: "power3.in" }, { scaleY: 1, duration: 0.3, ease: "back.out(1.6)" }], transformOrigin: "960px 460px" }, A("h2", 0.62));
+    tl.set("#hook-off", { opacity: 0 }, A("h2", 0.62) + 0.18);
+
+    // h3 does it remember?
+    tl.to("#hook-winwrap", { x: -330, duration: 0.5, ease: "power2.inOut" }, A("h3") - 0.1);
+    tl.fromTo("#hook-q", { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.45, ease: "back.out(2)" }, A("h3", 0.45));
+
+    // h4, h5 no: the history lives inside one run
+    f.out(tl, "#hook-q", A("h4") - 0.05, { d: 0.2 });
+    tl.to("#hook-winwrap", { x: 0, y: 130, scale: 0.8, transformOrigin: "960px 460px", duration: 0.5, ease: "power2.inOut" }, A("h4", 0.1));
+    f.blur(tl, "#hook-life", A("h4", 0.35), { d: 0.25 });
+    tl.fromTo("#hook-empty", { scale: 1 }, { scale: 1.06, duration: 0.3, ease: "back.out(3)" }, A("h5", 0.5));
+
+    // h6, h7 so write it down: the agent gets a notebook
+    f.out(tl, "#hook-winwrap, #hook-life", A("h6") - 0.1, { d: 0.22 });
+    f.pop(tl, "#hook-p0", A("h6", 0.3), { d: 0.4 });
+    f.pop(tl, "#hook-p1", A("h7", 0.55), { d: 0.3 });
+    tl.fromTo("#hook-p2", { opacity: 0, scale: 0.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, A("h7", 0.75));
+
+    f.out(tl, "#hook-plus", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,312 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* chat window */
+    #hook-chat {
+      left: 560px;
+      top: 90px;
+      width: 800px;
+      height: 760px;
+      overflow: hidden;
+    }
+    .hook-bar {
+      height: 70px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      font-weight: 900;
+      font-size: 32px;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .hook-u,
+    .hook-a {
+      position: absolute;
+      height: 76px;
+      border: 4px solid var(--ink);
+      border-radius: 38px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 68px;
+      padding: 0 34px;
+      white-space: nowrap;
+    }
+    .hook-u {
+      right: 36px;
+      background: var(--accent-soft);
+      border-bottom-right-radius: 8px;
+    }
+    .hook-a {
+      left: 36px;
+      background: #fff;
+      border-bottom-left-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hook-a i {
+      display: block;
+      height: 14px;
+      border-radius: 7px;
+      background: var(--grey);
+    }
+    /* terminal */
+    #hook-term {
+      left: 800px;
+      top: 130px;
+      width: 960px;
+      height: 660px;
+      overflow: hidden;
+    }
+    .hook-tl {
+      position: absolute;
+      left: 44px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    .hook-tag {
+      position: absolute;
+      right: 40px;
+      height: 64px;
+      line-height: 56px;
+      padding: 0 26px;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      background: var(--sky);
+      font-weight: 900;
+      font-size: 36px;
+    }
+    .hook-ok {
+      color: #1e9e57;
+    }
+    /* question + formula */
+    #hook-q {
+      left: 0;
+      top: 330px;
+      width: 1920px;
+      text-align: center;
+      font-size: 104px;
+    }
+    #hook-f {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 44px;
+    }
+    .hook-ft {
+      font-weight: 900;
+      font-size: 128px;
+      line-height: 160px;
+      white-space: nowrap;
+    }
+    .hook-term3 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #hook-f .hook-term3 svg.ln {
+      position: static;
+      width: 150px;
+      height: 150px;
+      margin-top: 26px;
+    }
+    .hook-term3 .lbl {
+      position: static;
+      margin-top: 18px;
+      font-size: 36px;
+    }
+    /* compare cards */
+    .hook-cmp {
+      top: 70px;
+      width: 640px;
+      height: 790px;
+      padding: 54px 50px;
+    }
+    #hook-c1 {
+      left: 290px;
+    }
+    #hook-c2 {
+      left: 990px;
+    }
+    .hook-cmp .t {
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 84px;
+      letter-spacing: 0.04em;
+    }
+    .hook-cmp .s {
+      font-weight: 700;
+      font-size: 34px;
+      opacity: 0.75;
+      margin-top: 6px;
+      margin-bottom: 56px;
+    }
+    .hook-row {
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 56px;
+      padding: 30px 0;
+      border-top: 3px solid rgba(17, 17, 17, 0.12);
+    }
+    .grad .hook-row {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+    .hook-cmp svg {
+      right: 44px;
+      top: 44px;
+      width: 150px;
+      height: 150px;
+    }
+    .grad svg.ln {
+      stroke: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <!-- 1. everyday chat -->
+      <div id="hook-chatwrap" class="abs" style="left: 0; top: 0">
+        <div id="hook-chat" class="card">
+          <div class="hook-bar">AI 聊天</div>
+          <div class="hook-u" id="hook-u1" style="top: 110px">问个问题</div>
+          <div class="hook-a" id="hook-a1" style="top: 206px"><i style="width: 220px"></i><i style="width: 120px"></i></div>
+          <div class="hook-u" id="hook-u2" style="top: 322px">写段文案</div>
+          <div class="hook-a" id="hook-a2" style="top: 418px"><i style="width: 300px"></i><i style="width: 90px"></i></div>
+          <div class="hook-u" id="hook-u3" style="top: 534px">翻译这篇文章</div>
+          <div class="hook-a" id="hook-a3" style="top: 630px"><i style="width: 160px"></i><i style="width: 200px"></i></div>
+        </div>
+      </div>
+
+      <!-- 2. an agent at work -->
+      <div id="hook-term" class="card">
+        <div class="hook-bar">AI Agent</div>
+        <div class="hook-tl" id="hook-t1" style="top: 130px"><span class="acc">›</span> grep "def " agent.py</div>
+        <div class="hook-tag" id="hook-g1" style="top: 200px">读代码</div>
+        <div class="hook-tl" id="hook-t2" style="top: 300px"><span class="acc">›</span> edit agent.py</div>
+        <div class="hook-tag" id="hook-g2" style="top: 370px">改代码</div>
+        <div class="hook-tl" id="hook-t3" style="top: 470px"><span class="acc">›</span> pytest <span class="hook-ok" id="hook-pass">✓ passed</span></div>
+        <div class="hook-tag" id="hook-g3" style="top: 540px">跑测试</div>
+      </div>
+
+      <!-- 3. the question, which stays as the heading of the answer -->
+      <div id="hook-qwrap" class="abs" style="left: 0; top: 0; width: 1920px; height: 0">
+        <div id="hook-q" class="h1">
+          <span>Agent</span> <span>和普通对话，</span><span class="acc">差在哪？</span>
+        </div>
+      </div>
+
+      <!-- 4. the formula -->
+      <div id="hook-f">
+        <div class="hook-ft" id="hook-f0">Agent</div>
+        <div class="hook-ft" id="hook-f1">=</div>
+        <div class="hook-term3" id="hook-f2">
+          <div class="hook-ft">LLM</div>
+          <svg class="ln" viewBox="0 0 150 150">
+            <path class="w" d="M75 28 C52 10 22 28 30 54 C10 62 12 96 34 100 C36 128 66 132 75 116 C84 132 114 128 116 100 C138 96 140 62 120 54 C128 28 98 10 75 28 Z" />
+            <path d="M75 28 V116 M52 52 q12 6 23 0 M98 52 q-12 6 -23 0 M48 86 q14 -8 27 0 M102 86 q-14 -8 -27 0" />
+          </svg>
+          <div class="lbl">大模型 · 思考</div>
+        </div>
+        <div class="hook-ft" id="hook-f3">+</div>
+        <div class="hook-term3" id="hook-f4">
+          <div class="hook-ft acc">工具</div>
+          <svg class="ln" viewBox="0 0 150 150">
+            <path class="w" d="M96 20 a34 34 0 0 0 -32 46 L22 108 a14 14 0 0 0 20 20 L84 86 a34 34 0 0 0 46 -32 l-22 20 l-22 -8 l-8 -22 z" />
+          </svg>
+          <div class="lbl">作用于真实世界</div>
+        </div>
+        <div class="hook-ft" id="hook-f5">+</div>
+        <div class="hook-term3" id="hook-f6">
+          <div class="hook-ft acc">循环</div>
+          <svg class="ln" viewBox="0 0 150 150" style="stroke-width: 8">
+            <path d="M118 62 A46 46 0 0 0 36 50" />
+            <path d="M32 88 A46 46 0 0 0 114 100" />
+            <path class="k" d="M22 30 L26 66 L58 50 Z" />
+            <path class="k" d="M128 120 L124 84 L92 100 Z" />
+          </svg>
+          <div class="lbl">一步步做完任务</div>
+        </div>
+      </div>
+
+      <!-- 5. side by side -->
+      <div id="hook-c1" class="card hook-cmp">
+        <svg class="ln" viewBox="0 0 150 150">
+          <path class="w" d="M20 30 h90 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-50 l-24 22 v-22 h-16 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" />
+          <path d="M36 56 h62 M36 76 h40" />
+        </svg>
+        <div class="t">普通对话</div>
+        <div class="s">Chat</div>
+        <div class="hook-row hook-r1">你问，我答</div>
+        <div class="hook-row hook-r1">只能生成文本</div>
+        <div class="hook-row hook-r1">用户驱动，一问一答</div>
+      </div>
+      <div id="hook-c2" class="card grad hook-cmp">
+        <svg class="ln" viewBox="0 0 150 150" style="stroke-width: 8">
+          <path d="M118 62 A46 46 0 0 0 36 50" />
+          <path d="M32 88 A46 46 0 0 0 114 100" />
+          <path d="M22 30 L26 66 L58 50 Z" fill="#fff" stroke="none" />
+          <path d="M128 120 L124 84 L92 100 Z" fill="#fff" stroke="none" />
+        </svg>
+        <div class="t">Agent</div>
+        <div class="s">智能体</div>
+        <div class="hook-row hook-r2">你给目标，它自己完成</div>
+        <div class="hook-row hook-r2">能调用工具，作用于真实世界</div>
+        <div class="hook-row hook-r2">自主循环，直到任务完成</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":29.87,"h1":{"s":0.6,"e":5.12},"h2":{"s":5.58,"e":9.82},"h3":{"s":10.26,"e":13.11},"h4":{"s":13.5,"e":16.09},"h5":{"s":16.78,"e":17.96},"h6":{"s":18.42,"e":21.71},"h7":{"s":22.8,"e":25.22},"h8":{"s":25.67,"e":28.84}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#hook-term, #hook-q span, #hook-f > *, #hook-c1, #hook-c2, .hook-u, .hook-a, .hook-tl, .hook-tag, .hook-row", {
+      opacity: 0,
+    });
+
+    // h1 chat: each ask lands on its phrase
+    tl.fromTo("#hook-chat", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+    [["#hook-u1", "#hook-a1", 0.5], ["#hook-u2", "#hook-a2", 0.68], ["#hook-u3", "#hook-a3", 0.85]].forEach(([u, a, k]) => {
+      f.pop(tl, u, A("h1", k), { d: 0.3 });
+      f.slide(tl, a, A("h1", k) + 0.22, { x: -30, d: 0.3 });
+    });
+
+    // h2 the chat steps aside for the agent
+    tl.to("#hook-chatwrap", { x: -470, scale: 0.72, transformOrigin: "960px 470px", duration: 0.6, ease: "power2.inOut" }, A("h2") - 0.1);
+    tl.fromTo("#hook-term", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, A("h2") + 0.25);
+    [["#hook-t1", "#hook-g1", 0.3], ["#hook-t2", "#hook-g2", 0.55], ["#hook-t3", "#hook-g3", 0.78]].forEach(([l, g, k]) => {
+      f.slide(tl, l, A("h3", k) - 0.25, { x: -24, d: 0.25 });
+      f.pop(tl, g, A("h3", k), { d: 0.3 });
+    });
+    tl.fromTo("#hook-pass", { opacity: 0 }, { opacity: 1, duration: 0.1 }, A("h3", 0.95));
+
+    // h4 the question
+    f.out(tl, "#hook-chatwrap, #hook-term", A("h4") - 0.3, { d: 0.22 });
+    f.blur(tl, "#hook-q span", A("h4"), { stagger: 0.35, d: 0.2 });
+
+    // h5 the question shrinks into a heading; h6 the answer assembles under it
+    tl.to("#hook-qwrap", { y: -250, scale: 0.5, transformOrigin: "960px 395px", duration: 0.55, ease: "power2.inOut" }, A("h5"));
+    [0, 0.2, 0.3, 0.55, 0.62, 0.8, 0.86].forEach((k, i) => f.pop(tl, "#hook-f" + i, A("h6", k), { d: 0.35, from: 0.4 }));
+
+    // h7 / h8 the two cards
+    f.out(tl, "#hook-qwrap, #hook-f", A("h7") - 0.35, { d: 0.22 });
+    tl.fromTo("#hook-c1", { opacity: 0, x: -120, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("h7") - 0.1);
+    f.slide(tl, ".hook-r1", A("h7", 0.45), { y: 20, d: 0.3, stagger: 0.35 });
+    tl.fromTo("#hook-c2", { opacity: 0, x: 120, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("h8") - 0.1);
+    f.slide(tl, ".hook-r2", A("h8", 0.3), { y: 20, d: 0.3, stagger: 0.75 });
+
+    f.out(tl, "#hook-c1, #hook-c2", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

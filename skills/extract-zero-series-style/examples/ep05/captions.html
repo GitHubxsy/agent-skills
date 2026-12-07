@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS-->
+    <div class="cap" id="cap-t1"><span>从零开始理解 Agent · 第五期</span></div>
+    <div class="cap" id="cap-t2"><span>Teams：从一次性帮手，到持久团队</span></div>
+    <div class="cap" id="cap-h1"><span>上一期的 SubAgent 是一次性的：干完活，交回摘要，就消失了</span></div>
+    <div class="cap" id="cap-h2"><span>可真实的协作不是这样。后端写完接口，前端得知道接口长什么样</span></div>
+    <div class="cap" id="cap-h3"><span>测试发现了 bug，得告诉开发去修；修完，还要再验一遍</span></div>
+    <div class="cap" id="cap-h4"><span>同一个角色会被反复找到，而且得记得之前的事</span></div>
+    <div class="cap" id="cap-a1"><span>从一次性委派升级到团队，要补齐三样东西</span></div>
+    <div class="cap" id="cap-a2"><span>第一，记忆：被多次叫到，还记得之前做过什么</span></div>
+    <div class="cap" id="cap-a3"><span>第二，身份：有名字，有角色，被创建，持续存活，最后解散</span></div>
+    <div class="cap" id="cap-a4"><span>第三，通信：成员之间能互相发消息</span></div>
+    <div class="cap" id="cap-a5"><span>实现它们，只需要两个类：Agent 和 Team</span></div>
+    <div class="cap" id="cap-b1"><span>先看 Agent 类。和上一期的函数比，关键的变化只有一处</span></div>
+    <div class="cap" id="cap-b2"><span>消息列表，从函数里的局部变量，变成了对象的属性</span></div>
+    <div class="cap" id="cap-b3"><span>局部变量，函数一返回就没了</span></div>
+    <div class="cap" id="cap-b4"><span>对象的属性，只要对象还在，它就在</span></div>
+    <div class="cap" id="cap-b5"><span>所以同一个成员第二次被叫到时，第一次的历史还在</span></div>
+    <div class="cap" id="cap-b6"><span>另外，每个成员多了一个收件箱：每次开工前，先读完队友发来的消息</span></div>
+    <div class="cap" id="cap-c1"><span>再看 Team 类。四个方法，对应团队的四个动作</span></div>
+    <div class="cap" id="cap-c2"><span>hire，招人：创建一个成员</span></div>
+    <div class="cap" id="cap-c3"><span>send，给某一个人发消息</span></div>
+    <div class="cap" id="cap-c4"><span>broadcast，给所有人群发</span></div>
+    <div class="cap" id="cap-c5"><span>disband，解散：所有成员一起消失</span></div>
+    <div class="cap" id="cap-r1"><span>来跑一遍：三个人，评审一个登录接口的发布</span></div>
+    <div class="cap" id="cap-r2"><span>Alice 先交付接口，干完，把摘要广播给全队</span></div>
+    <div class="cap" id="cap-r3"><span>Bob 开工前，先读收件箱里 Alice 的消息，再给出安全建议，也广播出去</span></div>
+    <div class="cap" id="cap-r4"><span>Chris 读到两条消息，定下三条验收标准</span></div>
+    <div class="cap" id="cap-r5"><span>最关键的在最后：Chris 被第二次叫到，做最终审查</span></div>
+    <div class="cap" id="cap-r6"><span>这次没有任何新消息，但他引用了自己第一次定的标准</span></div>
+    <div class="cap" id="cap-r7"><span>这就是记忆在起作用</span></div>
+    <div class="cap" id="cap-g1"><span>什么时候用团队，什么时候用 SubAgent？</span></div>
+    <div class="cap" id="cap-g2"><span>子任务互不相关，SubAgent 就够了，简单直接</span></div>
+    <div class="cap" id="cap-g3"><span>后面的任务依赖前面的结果，或者需要同一个人反复返工，就用团队</span></div>
+    <div class="cap" id="cap-g4"><span>说到底，区别只在一处：数据放在哪里，决定了它能活多久</span></div>
+    <div class="cap" id="cap-e1"><span>总结一下</span></div>
+    <div class="cap" id="cap-e2"><span>从 SubAgent 到团队，补了三样：记忆、身份、通信</span></div>
+    <div class="cap" id="cap-e3"><span>两个类就够了：Agent 管记忆和收件箱，Team 管招人、发消息和解散</span></div>
+    <div class="cap" id="cap-e4"><span>但成员干得越多，消息就越长，迟早撑爆上下文</span></div>
+    <div class="cap" id="cap-e5"><span>下一期，我们来解决它：上下文压缩</span></div>
+    <div class="cap" id="cap-e6"><span>关注我，从零开始，彻底搞懂 Agent！</span></div>
+    <!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[["t1",1.6,4.01],["t2",4.4,7.48],["h1",9.1,13.84],["h2",14.22,19.08],["h3",19.32,23.05],["h4",23.43,27.33],["a1",29.23,32.82],["a2",33.2,36.82],["a3",37.28,42.93],["a4",43.39,46.92],["a5",47.31,50.5],["b1",52.33,57.07],["b2",57.34,61.05],["b3",61.44,63.85],["b4",64.1,67.05],["b5",67.44,71.62],["b6",72.01,77.03],["c1",78.87,82.68],["c2",83.07,85.37],["c3",85.75,87.48],["c4",87.87,89.65],["c5",90.03,92.71],["r1",94.53,97.75],["r2",98.14,101.66],["r3",102.04,107.53],["r4",107.91,110.83],["r5",111.21,114.98],["r6",115.44,118.83],["r7",119.28,121.1],["g1",123.13,125.88],["g2",126.27,129.67],["g3",130.13,134.65],["g4",135.03,139.98],["e1",142,142.85],["e2",143.23,147.42],["e3",147.86,152.79],["e4",153.17,156.9],["e5",157.28,160.28],["e6",161.57,164.74]]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      if (id[0] === "t") return; // the title card carries its own words
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,195 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #rules-head {
+      left: 130px;
+      top: 40px;
+      font-size: 68px;
+    }
+    #rules-file {
+      left: 130px;
+      top: 160px;
+      width: 780px;
+      height: 500px;
+      overflow: hidden;
+    }
+    .rules-fh {
+      height: 76px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 72px;
+      padding: 0 28px;
+    }
+    .rules-l {
+      position: absolute;
+      left: 22px;
+      width: 728px;
+      height: 76px;
+      line-height: 76px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 36px;
+      white-space: nowrap;
+    }
+    .rules-l.t {
+      font-family: var(--mono);
+      font-size: 38px;
+    }
+    #rules-no {
+      left: 130px;
+      top: 700px;
+      height: 96px;
+      line-height: 86px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 42px;
+      white-space: nowrap;
+    }
+    #rules-no b {
+      color: #e5484d;
+    }
+    #rules-sp {
+      left: 1030px;
+      top: 160px;
+      width: 760px;
+      height: 440px;
+      padding: 26px 34px;
+    }
+    #rules-sp b {
+      display: block;
+      font-weight: 900;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    #rules-sp p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 50px;
+      white-space: nowrap;
+    }
+    #rules-sp i {
+      display: block;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      margin-top: 14px;
+    }
+    #rules-sp .ghost {
+      color: #b4b9c2;
+      margin-top: 22px;
+    }
+    #rules-fly {
+      left: 152px;
+      top: 316px;
+      width: 728px;
+      height: 252px;
+      border-radius: 16px;
+      background: var(--accent);
+    }
+    #rules-llm {
+      left: 1300px;
+      top: 620px;
+      width: 220px;
+      height: 248px;
+      stroke-width: 7;
+    }
+    #rules-see {
+      left: 1540px;
+      top: 700px;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 56px;
+      white-space: nowrap;
+    }
+    #rules-arr {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+  </style>
+  <div id="root" data-composition-id="rules" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="rules-head" class="h1"><span class="acc">Rules</span>：项目级的规矩</div>
+
+      <div id="rules-left" class="abs" style="left: 0; top: 0">
+      <div id="rules-file" class="card">
+        <div class="rules-fh">.agent/rules/demo-style.md</div>
+        <div class="rules-l t" style="top: 92px"># Demo Style</div>
+        <div class="rules-l" id="rules-l1" style="top: 172px">- 最终回答固定输出 3 行</div>
+        <div class="rules-l" style="top: 252px">- 不输出表格，不展开长解释</div>
+        <div class="rules-l" style="top: 332px">- 每行控制在 60 个字以内</div>
+      </div>
+      <div id="rules-no" class="abs"><b>✗</b> 不是工具，模型不会“调用”它</div>
+      </div>
+
+      <div id="rules-sp" class="card">
+        <b>system prompt</b>
+        <p>You are a helpful assistant…</p>
+        <p class="acc" id="rules-sec"># Rules</p>
+        <i class="rules-bar" style="width: 70%"></i><i class="rules-bar" style="width: 84%"></i><i class="rules-bar" style="width: 76%"></i>
+        <p class="ghost"># Skills …</p>
+      </div>
+      <div id="rules-fly" class="abs"></div>
+
+      <svg id="rules-arr" class="ln" viewBox="0 0 1920 1080">
+        <g id="rules-a1"><path class="a" d="M1410 606 V640" /><path class="af" d="M1410 654 l-13 -22 h26 z" /></g>
+      </svg>
+      <svg id="rules-llm" class="ln" viewBox="0 0 320 360">
+        <path d="M160 40 v-20" />
+        <circle class="k" cx="160" cy="14" r="9" />
+        <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+        <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+        <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+        <circle class="k" cx="125" cy="128" r="11" />
+        <circle class="k" cx="195" cy="128" r="11" />
+        <path d="M135 164 q25 22 50 0" />
+        <path d="M140 240 v30 M180 240 v30" />
+        <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+      </svg>
+      <div id="rules-see" class="abs">大模型<br /><span class="acc">一开始就看到</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":21.97,"a1":{"s":0.6,"e":3.19},"a2":{"s":3.28,"e":5.74},"a3":{"s":6.13,"e":9.44},"a4":{"s":9.83,"e":13.01},"a5":{"s":13.46,"e":17.71},"a6":{"s":18.14,"e":20.84}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#rules-head, #rules-file, #rules-no, #rules-sp, #rules-sec, .rules-bar, #rules-fly, #rules-a1, #rules-llm, #rules-see", { opacity: 0 });
+
+    // a1, a2 a rule is a markdown file in the rules folder
+    f.blur(tl, "#rules-head", A("a1", 0.1), { d: 0.25 });
+    tl.fromTo("#rules-file", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("a2", 0.05));
+    // a3 for example: answer in three lines
+    tl.to("#rules-l1", { backgroundColor: "#dfe1fc", duration: 0.25 }, A("a3", 0.35));
+    // a4 it is not a tool
+    tl.fromTo("#rules-no", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2)" }, A("a4", 0.3));
+    // a5 at start-up it is pasted into the system prompt
+    tl.fromTo("#rules-left", { x: 440 }, { x: 0, duration: 0.55, ease: "power2.inOut" }, A("a5") - 0.15);
+    tl.fromTo("#rules-sp", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("a5", 0.25));
+    tl.fromTo("#rules-fly", { opacity: 0.5, x: 0, y: 0, scaleX: 1, scaleY: 1 }, { opacity: 0.5, x: 860, y: -10, scaleX: 0.8, scaleY: 0.5, duration: 0.55, ease: "power2.inOut", immediateRender: false }, A("a5", 0.6));
+    tl.to("#rules-fly", { opacity: 0, duration: 0.15 }, A("a5", 0.6) + 0.55);
+    tl.set("#rules-sec", { opacity: 1 }, A("a5", 0.6) + 0.5);
+    tl.set(".rules-bar", { opacity: 1, stagger: 0.07 }, A("a5", 0.6) + 0.55);
+    // a6 so the model sees it from the first word
+    tl.fromTo("#rules-a1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("a6", 0.1));
+    f.pop(tl, "#rules-llm", A("a6", 0.15), { d: 0.4 });
+    f.blur(tl, "#rules-see", A("a6", 0.45));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["rules"] = tl;
+  </script>
+</template>

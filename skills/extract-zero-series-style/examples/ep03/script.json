@@ -1,0 +1,98 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+0%",
+  "gap": 0.28,
+  "sceneLead": 0.6,
+  "sceneTail": 0.5,
+  "speed": 1.15,
+  "lufs": -16,
+  "peak": -1.5,
+  "scenes": [
+    {
+      "id": "title",
+      "chapter": null,
+      "lead": 1.6,
+      "tail": 0.9,
+      "lines": [
+        { "id": "t1", "cap": "从零开始理解 Agent · 第三期", "say": "从零开始理解 Agent，第三期。", "beat": true },
+        { "id": "t2", "cap": "Rules、Skills 与 MCP", "say": "Rules、Skills，与 M C P。", "beat": true }
+      ]
+    },
+    {
+      "id": "hook",
+      "chapter": "问题",
+      "lines": [
+        { "id": "h1", "cap": "前两期，Agent 学会了动手，也学会了记住", "say": "前两期，Agent 学会了动手，也学会了记住。", "beat": true },
+        { "id": "h2", "cap": "但它的规矩、做事的方法、能用的工具，全都写死在代码里", "say": "但它的规矩、做事的方法、能用的工具，全都写死在代码里。" },
+        { "id": "h3", "cap": "换个项目，规范不一样，怎么办？改代码", "say": "换个项目，规范不一样，怎么办？改代码。", "beat": true },
+        { "id": "h4", "cap": "换种任务，做法不一样？还是改代码", "say": "换种任务，做法不一样？还是改代码。" },
+        { "id": "h5", "cap": "想接一个新工具？继续改代码", "say": "想接一个新工具？继续改代码。", "pad": 0.2 },
+        { "id": "h6", "cap": "这一期，我们把这三样东西，从代码里拿出来", "say": "这一期，我们把这三样东西，从代码里拿出来，", "beat": true },
+        { "id": "h7", "cap": "变成三类配置文件：Rules、Skills 和 MCP", "say": "变成三类配置文件：Rules、Skills，和 M C P。", "pad": 0.7 }
+      ]
+    },
+    {
+      "id": "rules",
+      "chapter": "Rules",
+      "lines": [
+        { "id": "a1", "cap": "先看 Rules。它是项目级的规矩", "say": "先看 Rules。它是项目级的规矩，", "beat": true },
+        { "id": "a2", "cap": "写成 Markdown 文件，放在 rules 目录里", "say": "写成 Markdown 文件，放在 rules 目录里。" },
+        { "id": "a3", "cap": "比如这一条：最终回答，固定输出三行", "say": "比如这一条：最终回答，固定输出三行。", "beat": true },
+        { "id": "a4", "cap": "注意，Rule 不是工具，模型不会去“调用”它", "say": "注意，Rule 不是工具，模型不会去调用它。", "beat": true },
+        { "id": "a5", "cap": "它生效的方式更直接：启动时，整段拼进系统提示词", "say": "它生效的方式更直接：启动时，整段拼进系统提示词。" },
+        { "id": "a6", "cap": "模型从第一句话开始，就看到了这些约束", "say": "模型从第一句话开始，就看到了这些约束。", "pad": 0.5 }
+      ]
+    },
+    {
+      "id": "skills",
+      "chapter": "Skills",
+      "lines": [
+        { "id": "b1", "cap": "再看 Skills。它更像一本做事手册", "say": "再看 Skills。它更像一本做事手册。", "beat": true },
+        { "id": "b2", "cap": "也是 Markdown：开头写名字、说明、什么时候用", "say": "也是 Markdown：开头写名字、说明、什么时候用，", "beat": true },
+        { "id": "b3", "cap": "正文写具体怎么做", "say": "正文写具体怎么做。" },
+        { "id": "b4", "cap": "比如这个 release_triage：发布前的问题，先修哪个？", "say": "比如这个 release triage：发布前的问题，先修哪个？", "beat": true },
+        { "id": "b5", "cap": "数据安全第一，无法启动第二，界面文案最后", "say": "数据安全第一，无法启动第二，界面文案最后。" },
+        { "id": "b6", "cap": "它同样在启动时进入系统提示词", "say": "它同样在启动时进入系统提示词，", "beat": true },
+        { "id": "b7", "cap": "不给模型加函数，只改变它做事的方式", "say": "不给模型加函数，只改变它做事的方式。", "pad": 0.6 }
+      ]
+    },
+    {
+      "id": "mcp",
+      "chapter": "MCP",
+      "lines": [
+        { "id": "c1", "cap": "最后是 MCP。它管的是工具", "say": "最后是 M C P。它管的是工具。", "beat": true },
+        { "id": "c2", "cap": "外部工具的定义，写在配置文件 mcp.json 里", "say": "外部工具的定义，写在配置文件 M C P 点 json 里。", "beat": true },
+        { "id": "c3", "cap": "启动时，这些工具被追加到工具列表后面", "say": "启动时，这些工具被追加到工具列表后面。" },
+        { "id": "c4", "cap": "对模型来说，它和内置的读、写、执行命令没有区别", "say": "对模型来说，它和内置的读、写、执行命令没有区别，", "beat": true },
+        { "id": "c5", "cap": "都是可以选择调用的工具", "say": "都是可以选择调用的工具。" },
+        { "id": "c6", "cap": "记住这个区别：Rules 和 Skills，进的是提示词", "say": "记住这个区别：Rules 和 Skills，进的是提示词；", "beat": true },
+        { "id": "c7", "cap": "MCP，进的是工具列表", "say": "M C P，进的是工具列表。", "pad": 0.9 }
+      ]
+    },
+    {
+      "id": "run",
+      "chapter": "跑一遍",
+      "lines": [
+        { "id": "r1", "cap": "来跑一遍。任务是：给三个发布前的问题排序", "say": "来跑一遍。任务是：给三个发布前的问题排序。", "beat": true },
+        { "id": "r2", "cap": "A 应用启动报错；B 删除数据没有二次确认；C 按钮颜色不统一", "say": "A，应用启动报错；B，删除数据没有二次确认；C，按钮颜色不统一。", "beat": true },
+        { "id": "r3", "cap": "启动时，三类配置先被加载", "say": "启动时，三类配置先被加载。", "beat": true },
+        { "id": "r4", "cap": "接着，模型调用了 MCP 带来的工具，拿到发布策略", "say": "接着，模型调用了 M C P 带来的工具，拿到发布策略。" },
+        { "id": "r5", "cap": "最后的回答，正好三行——这是 Rule 在起作用", "say": "最后的回答，正好三行。这是 Rule 在起作用。", "beat": true },
+        { "id": "r6", "cap": "排序是 B、A、C，先保数据安全——这是 Skill 在起作用", "say": "排序是 B、A、C，先保数据安全。这是 Skill 在起作用。" },
+        { "id": "r7", "cap": "一行 Python 都没改，Agent 的约束、做法和工具，全变了", "say": "一行 Python 都没改，Agent 的约束、做法和工具，全变了。", "beat": true, "pad": 0.8 }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "预告",
+      "lines": [
+        { "id": "e1", "cap": "总结一下", "say": "总结一下。", "beat": true },
+        { "id": "e2", "cap": "不改代码，怎么改变 Agent？三类外置能力", "say": "不改代码，怎么改变 Agent？三类外置能力：", "beat": true },
+        { "id": "e3", "cap": "Rule 改变约束，Skill 改变做法，MCP 改变能调用的工具", "say": "Rule 改变约束，Skill 改变做法，M C P 改变能调用的工具。" },
+        { "id": "e4", "cap": "前两样进提示词，后一样进工具列表", "say": "前两样进提示词，后一样进工具列表。", "beat": true },
+        { "id": "e5", "cap": "下一期，我们让 Agent 学会分身：SubAgent，子智能体", "say": "下一期，我们让 Agent 学会分身：Sub Agent，子智能体。", "beat": true, "pad": 0.9 },
+        { "id": "e6", "cap": "关注我，从零开始，彻底搞懂 Agent！", "say": "关注我，从零开始，彻底搞懂 Agent！", "beat": true, "pad": 2.2 }
+      ]
+    }
+  ]
+}

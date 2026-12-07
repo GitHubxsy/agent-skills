@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* Prefix every id and class with the scene id: all scenes share one page. */
+    #demo-head {
+      left: 0;
+      top: 60px;
+      width: 1920px;
+      text-align: center;
+      font-size: 84px;
+    }
+    .demo-c {
+      top: 250px;
+      width: 640px;
+      height: 520px;
+      padding: 54px 50px;
+    }
+    .demo-c .t {
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 84px;
+    }
+    .demo-row {
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 56px;
+      padding: 30px 0;
+      border-top: 3px solid rgba(17, 17, 17, 0.12);
+    }
+    .grad .demo-row {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+    <!-- .stage is the light ground. Keep content inside y 40..880: captions sit at 928, the chapter bar at 1014. -->
+    <div class="stage">
+      <div id="demo-head" class="h1">一句<span class="acc">结论</span>，先说出来</div>
+      <div id="demo-c1" class="card demo-c" style="left: 290px">
+        <div class="t">旧的理解</div>
+        <div class="demo-row demo-r1">每行一个短语</div>
+        <div class="demo-row demo-r1">说到时才出现</div>
+      </div>
+      <div id="demo-c2" class="card grad demo-c" style="left: 990px">
+        <div class="t">新的理解</div>
+        <div class="demo-row demo-r2">渐变卡只给“答案”</div>
+        <div class="demo-row demo-r2">一个画面一个重点</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // build.mjs stamps this scene's line times here: T.<lineId> = { s, e } in seconds from the scene start
+    const T = /*T*/{"dur":14,"d1":{"s":0.6,"e":3},"d2":{"s":3.4,"e":7},"d3":{"s":7.4,"e":12}}/*/T*/;
+    const f = window.fx;
+    // A("d2", 0.5) = halfway through line d2: cue each element on the word that names it
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    // hide everything that enters later (never animate with from(); use fromTo or the fx helpers)
+    gsap.set("#demo-head, .demo-c, .demo-row", { opacity: 0 });
+
+    // d1 the headline
+    f.blur(tl, "#demo-head", A("d1", 0.1), { d: 0.25 });
+    // d2 the old idea
+    tl.fromTo("#demo-c1", { opacity: 0, x: -120, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("d2") - 0.1);
+    f.slide(tl, ".demo-r1", A("d2", 0.4), { y: 20, d: 0.3, stagger: 0.5 });
+    // d3 the new idea
+    tl.fromTo("#demo-c2", { opacity: 0, x: 120, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("d3") - 0.1);
+    f.slide(tl, ".demo-r2", A("d3", 0.4), { y: 20, d: 0.3, stagger: 0.5 });
+
+    // every scene clears itself in its last quarter second
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

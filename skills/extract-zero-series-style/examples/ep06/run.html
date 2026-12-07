@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-head {
+      left: 130px;
+      top: 36px;
+      font-size: 64px;
+    }
+    #run-chart {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    .run-n {
+      width: 80px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 46px;
+    }
+    .run-tag {
+      height: 66px;
+      line-height: 58px;
+      padding: 0 22px;
+      border: 4px solid var(--ink);
+      border-radius: 33px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #run-thr {
+      left: 330px;
+      top: 258px;
+      font-weight: 900;
+      font-size: 40px;
+      color: #e5484d;
+      white-space: nowrap;
+    }
+    #run-axis {
+      left: 150px;
+      top: 150px;
+      font-weight: 700;
+      font-size: 32px;
+      color: #555;
+    }
+    #run-saw {
+      left: 1340px;
+      top: 500px;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 90px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-head" class="h1">messages 的条数，<span class="acc">一轮一轮</span>看</div>
+      <div id="run-axis" class="abs">条数</div>
+      <svg id="run-chart" class="ln" viewBox="0 0 1920 1080">
+        <path d="M300 200 V800 H1760" />
+        <path id="run-line8" d="M300 320 H1760" stroke="#e5484d" stroke-dasharray="14 12" stroke-width="5" />
+        <path class="run-seg" id="run-s1" d="M420 680 L560 560" />
+        <path class="run-seg" id="run-s2" d="M560 560 L700 440" />
+        <path class="run-seg" id="run-s3" d="M700 440 L840 320" />
+        <path class="run-seg" id="run-s4" d="M840 320 L980 200" />
+        <path class="run-seg a" id="run-s5" d="M980 200 V380" />
+        <path class="run-seg" id="run-s6" d="M980 380 L1120 260" />
+        <path class="run-seg a" id="run-s7" d="M1120 260 V380" />
+        <path class="run-seg" id="run-s8" d="M1120 380 L1260 380" />
+        <path id="run-ghost" d="M1260 380 L1400 260 V380 L1540 260 V380 L1680 260 V380" stroke="#9aa0aa" stroke-dasharray="10 12" stroke-width="5" />
+        <circle class="k run-dot" id="run-d1" cx="420" cy="680" r="12" />
+        <circle class="k run-dot" id="run-d2" cx="560" cy="560" r="12" />
+        <circle class="k run-dot" id="run-d3" cx="700" cy="440" r="12" />
+        <circle class="k run-dot" id="run-d4" cx="840" cy="320" r="12" />
+        <circle class="k run-dot" id="run-d5" cx="980" cy="200" r="12" />
+        <circle class="af run-dot" id="run-d6" cx="980" cy="380" r="14" />
+        <circle class="k run-dot" id="run-d7" cx="1120" cy="260" r="12" />
+        <circle class="af run-dot" id="run-d8" cx="1120" cy="380" r="14" />
+      </svg>
+      <div class="abs run-n" id="run-n1" style="left: 380px; top: 700px">2</div>
+      <div class="abs run-n" id="run-n2" style="left: 520px; top: 580px">4</div>
+      <div class="abs run-n" id="run-n3" style="left: 660px; top: 460px">6</div>
+      <div class="abs run-n" id="run-n4" style="left: 760px; top: 250px">8</div>
+      <div class="abs run-n" id="run-n5" style="left: 900px; top: 140px">10</div>
+      <div class="abs run-n acc" id="run-n6" style="left: 900px; top: 400px">7</div>
+      <div class="abs run-n" id="run-n7" style="left: 1080px; top: 190px">9</div>
+      <div class="abs run-n acc" id="run-n8" style="left: 1080px; top: 400px">7</div>
+      <div class="abs run-tag" id="run-t1" style="left: 1000px; top: 262px">压缩</div>
+      <div class="abs run-tag" id="run-t2" style="left: 1140px; top: 300px">压缩</div>
+      <div id="run-thr" class="abs">阈值 8</div>
+      <div id="run-saw" class="abs">涨上去<br /><span class="acc">压回来</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":19.8,"r1":{"s":0.6,"e":3.38},"r2":{"s":3.77,"e":7.19},"r3":{"s":7.32,"e":9.03},"r4":{"s":9.41,"e":11.87},"r5":{"s":12.25,"e":18.48}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#run-head, #run-axis, #run-chart > *, .run-n, .run-tag, #run-thr, #run-saw", { opacity: 0 });
+    const pt = (n, t) => {
+      tl.set("#run-d" + n, { opacity: 1 }, t);
+      f.pop(tl, "#run-n" + n, t, { d: 0.25 });
+    };
+    const seg = (n, t, d = 0.25) => f.draw(tl, "#run-s" + n, t - d, { d, ease: "power1.in" });
+
+    // r1 the axes and the threshold
+    f.blur(tl, "#run-head", A("r1", 0.05), { d: 0.25 });
+    tl.set("#run-chart > path:first-child, #run-axis", { opacity: 1 }, A("r1", 0.3));
+    tl.fromTo("#run-line8", { opacity: 0 }, { opacity: 1, duration: 0.25 }, A("r1", 0.62));
+    f.blur(tl, "#run-thr", A("r1", 0.62));
+    // r2 two, four, six, eight, ten
+    [0.22, 0.48, 0.62, 0.76, 0.9].forEach((k, i) => {
+      if (i) seg(i, A("r2", k));
+      pt(i + 1, A("r2", k));
+    });
+    // r3 compaction: back to seven
+    seg(5, A("r3", 0.3) + 0.2, 0.2);
+    f.pop(tl, "#run-t1", A("r3", 0.1), { d: 0.3 });
+    pt(6, A("r3", 0.3) + 0.2);
+    // r4 up to nine, compacted again
+    seg(6, A("r4", 0.3));
+    pt(7, A("r4", 0.3));
+    f.pop(tl, "#run-t2", A("r4", 0.5), { d: 0.3 });
+    seg(7, A("r4", 0.78), 0.2);
+    pt(8, A("r4", 0.78));
+    // r5 a sawtooth that never runs away
+    seg(8, A("r5", 0.1));
+    tl.fromTo("#run-ghost", { opacity: 0 }, { opacity: 1, duration: 0.4 }, A("r5", 0.2));
+    f.blur(tl, "#run-saw", A("r5", 0.22), { d: 0.25 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

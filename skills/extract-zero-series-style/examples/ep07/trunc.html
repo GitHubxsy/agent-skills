@@ -1,0 +1,177 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #trunc-head {
+      left: 0;
+      top: 30px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .trunc-c {
+      top: 150px;
+      width: 600px;
+      height: 570px;
+      overflow: hidden;
+    }
+    .trunc-h {
+      height: 74px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 70px;
+      padding: 0 24px;
+      white-space: nowrap;
+    }
+    .trunc-h span {
+      font-family: var(--font);
+      font-weight: 900;
+    }
+    .trunc-b {
+      padding: 18px 26px 0;
+    }
+    .trunc-b i {
+      display: block;
+      height: 14px;
+      border-radius: 7px;
+      background: #b9bec8;
+      margin-bottom: 12px;
+    }
+    .trunc-b i.mid {
+      background: #f2b8ba;
+    }
+    #trunc-boom {
+      left: 250px;
+      top: 400px;
+      height: 96px;
+      line-height: 88px;
+      padding: 0 30px;
+      border: 5px solid #e5484d;
+      border-radius: 22px;
+      background: #fff;
+      color: #e5484d;
+      font-weight: 900;
+      font-size: 42px;
+      white-space: nowrap;
+    }
+    #trunc-arrow {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 8;
+    }
+    #trunc-al {
+      left: 860px;
+      top: 330px;
+      width: 220px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 54px;
+      color: var(--accent);
+    }
+    .trunc-tag {
+      position: absolute;
+      right: 20px;
+      height: 60px;
+      line-height: 54px;
+      padding: 0 18px;
+      border-radius: 30px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 30px;
+      white-space: nowrap;
+    }
+    #trunc-cut {
+      margin: 6px 26px 18px;
+      height: 70px;
+      border: 4px dashed #e5484d;
+      border-radius: 14px;
+      color: #e5484d;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 62px;
+      text-align: center;
+    }
+    .trunc-k {
+      top: 752px;
+      height: 104px;
+      line-height: 96px;
+      padding: 0 36px;
+      border: 4px solid var(--ink);
+      border-radius: 52px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="trunc" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="trunc-head" class="h1">第三道：管的是<span class="acc">结果太大</span></div>
+
+      <div class="card trunc-c" id="trunc-c1" style="left: 220px">
+        <div class="trunc-h">$ cat syslog <span>· 10 MB</span></div>
+        <div class="trunc-b">
+          <i style="width: 90%"></i><i style="width: 72%"></i><i style="width: 84%"></i><i style="width: 60%"></i>
+          <i class="mid" style="width: 88%"></i><i class="mid" style="width: 70%"></i><i class="mid" style="width: 94%"></i><i class="mid" style="width: 66%"></i><i class="mid" style="width: 80%"></i><i class="mid" style="width: 74%"></i><i class="mid" style="width: 90%"></i><i class="mid" style="width: 58%"></i><i class="mid" style="width: 86%"></i><i class="mid" style="width: 76%"></i>
+          <i style="width: 82%"></i><i style="width: 64%"></i><i style="width: 92%"></i><i style="width: 70%"></i>
+        </div>
+      </div>
+      <div id="trunc-boom" class="abs">全塞进 messages → 上下文爆掉</div>
+
+      <svg id="trunc-arrow" class="ln" viewBox="0 0 1920 1080">
+        <path class="a" d="M850 440 H1040" /><path class="af" d="M1066 440 l-30 -18 v36 z" />
+      </svg>
+      <div id="trunc-al" class="abs">超过 5000 字符<br />就截断</div>
+
+      <div class="card trunc-c" id="trunc-c2" style="left: 1100px">
+        <div class="trunc-h"><span>返回给模型的</span></div>
+        <div class="trunc-b">
+          <i style="width: 90%"></i><i style="width: 72%"></i><i style="width: 84%"></i><i style="width: 60%"></i>
+        </div>
+        <div id="trunc-cut">… 中间已截断 …</div>
+        <div class="trunc-b" style="padding-top: 0">
+          <i style="width: 82%"></i><i style="width: 64%"></i><i style="width: 92%"></i><i style="width: 70%"></i>
+        </div>
+        <div class="trunc-tag" style="top: 110px">开头 2500</div>
+        <div class="trunc-tag" style="top: 322px">结尾 2500</div>
+      </div>
+
+      <div class="abs trunc-k" id="trunc-k1" style="left: 300px">上下文压缩：事后补救</div>
+      <div class="abs trunc-k" id="trunc-k2" style="left: 1010px; background: #6c73ee; color: #fff">输出截断：源头控制</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":20.7,"d1":{"s":0.6,"e":4.64},"d2":{"s":5.03,"e":9.47},"d3":{"s":9.86,"e":15.21},"d4":{"s":15.59,"e":19.48}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#trunc-head, .trunc-c, #trunc-boom, #trunc-arrow, #trunc-al, .trunc-k", { opacity: 0 });
+    gsap.set("#trunc-c1 i.mid", { backgroundColor: "#b9bec8" });
+
+    f.blur(tl, "#trunc-head", A("d1", 0.35), { d: 0.25 });
+    // d2 a huge output, poured straight into the history
+    tl.fromTo("#trunc-c1", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("d2", 0.05));
+    tl.fromTo("#trunc-boom", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2)" }, A("d2", 0.7));
+    // d3 keep the head and the tail, drop the middle
+    tl.to("#trunc-boom", { opacity: 0, duration: 0.2 }, A("d3", 0.05));
+    tl.fromTo("#trunc-arrow, #trunc-al", { opacity: 0 }, { opacity: 1, duration: 0.25 }, A("d3", 0.1));
+    tl.to("#trunc-c1 i.mid", { backgroundColor: "#f2b8ba", duration: 0.3, stagger: 0.03 }, A("d3", 0.75));
+    tl.fromTo("#trunc-c2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("d3", 0.42));
+    // d4 compaction repairs afterwards, truncation controls at the source
+    f.pop(tl, "#trunc-k1", A("d4", 0.12), { d: 0.35 });
+    f.pop(tl, "#trunc-k2", A("d4", 0.62), { d: 0.35 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["trunc"] = tl;
+  </script>
+</template>

@@ -1,0 +1,220 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-task {
+      left: 110px;
+      top: 30px;
+      width: 1700px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 26px;
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #run-task b {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+    .run-c {
+      top: 140px;
+      width: 540px;
+      height: 750px;
+      overflow: hidden;
+    }
+    .run-h {
+      height: 112px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      padding: 8px 24px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 52px;
+    }
+    .run-h small {
+      display: block;
+      font-size: 28px;
+      line-height: 38px;
+      color: #444;
+    }
+    .run-tray {
+      position: absolute;
+      left: 20px;
+      top: 130px;
+      width: 492px;
+      height: 84px;
+      border: 4px dashed #9aa0aa;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      color: #666;
+    }
+    .run-mail {
+      height: 56px;
+      line-height: 50px;
+      padding: 0 14px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 28px;
+      white-space: nowrap;
+    }
+    .run-out {
+      position: absolute;
+      left: 20px;
+      width: 492px;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      background: #fff;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 50px;
+      white-space: nowrap;
+    }
+    .run-out b {
+      display: block;
+      font-weight: 900;
+      font-size: 30px;
+      color: var(--accent);
+    }
+    #run-o4 {
+      border-color: var(--accent);
+      background: #eceefe;
+    }
+    #run-again {
+      left: 1300px;
+      top: 606px;
+      height: 70px;
+      line-height: 62px;
+      padding: 0 22px;
+      border: 4px solid var(--ink);
+      border-radius: 35px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #run-mem {
+      left: 130px;
+      top: 770px;
+      height: 96px;
+      line-height: 88px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    .run-fly {
+      left: -40px;
+      top: -28px;
+      width: 80px;
+      height: 56px;
+      stroke-width: 5;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-task" class="card"><b>任务</b>三人团队：登录接口发布前评审</div>
+
+      <div class="card run-c" id="run-c1" style="left: 110px">
+        <div class="run-h">alice<small>api developer</small></div>
+        <div class="run-tray">inbox<div class="run-mail" id="run-i1b">✉ bob</div></div>
+        <div class="run-out" id="run-o1" style="top: 236px"><b>第 1 次 chat</b>登录接口已交付<br />支持账号密码验证<br />返回 Token 令牌</div>
+      </div>
+      <div class="card run-c" id="run-c2" style="left: 690px">
+        <div class="run-h">bob<small>security reviewer</small></div>
+        <div class="run-tray">inbox<div class="run-mail" id="run-i2a">✉ alice</div></div>
+        <div class="run-out" id="run-o2" style="top: 236px"><b>第 1 次 chat</b>密码必须加盐哈希<br />Token 要设有效期</div>
+      </div>
+      <div class="card run-c" id="run-c3" style="left: 1270px">
+        <div class="run-h">chris<small>release reviewer</small></div>
+        <div class="run-tray">inbox<div class="run-mail" id="run-i3a">✉ alice</div><div class="run-mail" id="run-i3b">✉ bob</div></div>
+        <div class="run-out" id="run-o3" style="top: 236px"><b>第 1 次 chat</b>G1 登录接口可用<br /><span id="run-g2">G2 密码加盐哈希</span><br /><span id="run-g3">G3 Token 安全有效期</span></div>
+        <div class="run-out" id="run-o4" style="top: 554px"><b>最终审查</b>结论：不通过<br />依据：G2、G3 缺证据</div>
+      </div>
+      <div id="run-again" class="abs">第 2 次 chat · 新消息 0 条</div>
+      <div id="run-mem" class="abs">没有新消息，却记得 G2、G3：<span class="acc">记忆</span></div>
+
+      <div id="run-f1" class="abs" style="left: 0; top: 0"><svg class="ln run-fly" viewBox="0 0 80 56"><rect class="w" x="3" y="3" width="74" height="50" rx="8" /><path d="M6 8 L40 32 L74 8" /></svg></div>
+      <div id="run-f2" class="abs" style="left: 0; top: 0"><svg class="ln run-fly" viewBox="0 0 80 56"><rect class="w" x="3" y="3" width="74" height="50" rx="8" /><path d="M6 8 L40 32 L74 8" /></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":28.6,"r1":{"s":0.6,"e":3.82},"r2":{"s":4.2,"e":7.72},"r3":{"s":8.11,"e":13.6},"r4":{"s":13.98,"e":16.89},"r5":{"s":17.28,"e":21.05},"r6":{"s":21.51,"e":24.9},"r7":{"s":25.34,"e":27.17}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".run-c, .run-mail, .run-out, #run-again, #run-mem, #run-f1, #run-f2", { opacity: 0 });
+    const active = (sel, t) => tl.to(sel, { borderColor: "#6c73ee", duration: 0.2 }, t);
+    const idle = (sel, t) => tl.to(sel, { borderColor: "#111111", duration: 0.2 }, t);
+    const out = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, t);
+    // a letter flies from one card to another, then shows up in that inbox
+    const send = (fly, from, to, mail, t) => {
+      tl.set(fly, { opacity: 1, x: from, y: 300, scale: 1 }, t);
+      tl.to(fly, { x: to, y: 322, duration: 0.5, ease: "power2.inOut" }, t);
+      tl.set(fly, { opacity: 0 }, t + 0.5);
+      tl.fromTo(mail, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t + 0.5);
+    };
+    const X = [380, 960, 1540];
+
+    // r1 three members are created
+    tl.fromTo("#run-task", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.1));
+    tl.fromTo(".run-c", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)", stagger: 0.18 }, A("r1", 0.3));
+
+    // r2 alice delivers, then tells everyone
+    active("#run-c1", A("r2"));
+    out("#run-o1", A("r2", 0.2));
+    send("#run-f1", X[0], X[1], "#run-i2a", A("r2", 0.62));
+    send("#run-f2", X[0], X[2], "#run-i3a", A("r2", 0.62));
+
+    // r3 bob reads his inbox first, then works, then tells everyone
+    idle("#run-c1", A("r3") - 0.1);
+    active("#run-c2", A("r3"));
+    tl.fromTo("#run-i2a", { scale: 1 }, { keyframes: [{ scale: 1.2, duration: 0.15 }, { scale: 1, duration: 0.2 }] }, A("r3", 0.22));
+    tl.to("#run-i2a", { opacity: 0.35, duration: 0.3 }, A("r3", 0.4));
+    out("#run-o2", A("r3", 0.52));
+    send("#run-f1", X[1], X[0], "#run-i1b", A("r3", 0.8));
+    send("#run-f2", X[1], X[2], "#run-i3b", A("r3", 0.8));
+
+    // r4 chris reads two messages and sets the criteria
+    idle("#run-c2", A("r4") - 0.1);
+    active("#run-c3", A("r4"));
+    tl.to("#run-i3a, #run-i3b", { opacity: 0.35, duration: 0.3, stagger: 0.15 }, A("r4", 0.25));
+    out("#run-o3", A("r4", 0.55));
+
+    // r5 chris is called a second time
+    tl.to("#run-c1, #run-c2", { opacity: 0.45, duration: 0.3 }, A("r5", 0.3));
+    tl.fromTo("#run-again", { opacity: 0, scale: 0.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.4, ease: "back.out(2)" }, A("r5", 0.45));
+    // r6 no new mail, yet he cites his own earlier criteria
+    out("#run-o4", A("r6", 0.4));
+    tl.to("#run-g2, #run-g3", { backgroundColor: "#dfe1fc", duration: 0.25, stagger: 0.12 }, A("r6", 0.6));
+    // r7 that is memory
+    tl.fromTo("#run-mem", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, A("r7", 0.1));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-head {
+      left: 130px;
+      top: 60px;
+      font-size: 64px;
+      line-height: 86px;
+      white-space: normal;
+      width: 720px;
+    }
+    #hook-ring {
+      left: 190px;
+      top: 330px;
+      width: 300px;
+      height: 300px;
+      stroke-width: 9;
+    }
+    #hook-plus {
+      left: 520px;
+      top: 400px;
+      font-weight: 900;
+      font-size: 60px;
+      line-height: 80px;
+      white-space: nowrap;
+    }
+    #hook-plus b {
+      font-size: 120px;
+      line-height: 130px;
+      color: var(--accent);
+    }
+    #hook-count {
+      left: 130px;
+      top: 700px;
+      width: 720px;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 70px;
+      white-space: nowrap;
+    }
+    #hook-win {
+      left: 960px;
+      top: 50px;
+      width: 760px;
+      height: 760px;
+      border: 6px dashed var(--ink);
+      border-radius: 30px;
+    }
+    #hook-wl {
+      left: 960px;
+      top: 850px;
+      width: 760px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 42px;
+    }
+    .hook-r {
+      position: absolute;
+      left: 990px;
+      width: 700px;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 36px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .hook-r.s {
+      background: #e4e7ec;
+    }
+    .hook-r.a {
+      background: var(--accent);
+      color: #fff;
+    }
+    .hook-r.t {
+      background: var(--sky);
+    }
+    .hook-r.over {
+      background: #e5484d;
+      color: #fff;
+    }
+    #hook-err {
+      left: 900px;
+      top: 330px;
+      width: 880px;
+      height: 170px;
+      border: 6px solid #e5484d;
+      border-radius: 24px;
+      background: #fff;
+      color: #e5484d;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 158px;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hook-head" class="h1">能力越多，<span class="acc">消息越长</span></div>
+      <svg id="hook-ring" class="ln" viewBox="0 0 150 150">
+        <path d="M118 62 A46 46 0 0 0 36 50" /><path d="M32 88 A46 46 0 0 0 114 100" />
+        <path class="k" d="M22 30 L26 66 L58 50 Z" /><path class="k" d="M128 120 L124 84 L92 100 Z" />
+      </svg>
+      <div id="hook-plus" class="abs">每循环一轮<br /><b>+2</b> 条</div>
+      <div id="hook-count" class="abs">15 次工具调用 → <span class="acc">30 多条</span>消息</div>
+
+      <div id="hook-win" class="abs"></div>
+      <div id="hook-wl" class="abs">模型的上下文窗口（有限）</div>
+      <div id="hook-rows"></div>
+      <div id="hook-err" class="abs" data-layout-allow-overlap data-layout-allow-occlusion>context_length_exceeded</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":24.97,"h1":{"s":0.6,"e":5.89},"h2":{"s":6.28,"e":11},"h3":{"s":11.45,"e":17.08},"h4":{"s":17.47,"e":23.63}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    // the message list: system, user, then an assistant/tool pair per round; some tool results are long
+    const spec = [["s", "system", 36], ["s", "user: 任务", 36]];
+    [36, 90, 36, 120, 36].forEach((h, i) => {
+      spec.push(["a", "assistant: tool_call", 36]);
+      spec.push(["t", h > 40 ? "tool: （几百行输出）" : "tool: 结果", h]);
+    });
+    spec.push(["a over", "assistant: tool_call", 36], ["t over", "tool: …", 60]);
+    const box = document.getElementById("hook-rows");
+    let y = 70;
+    spec.forEach(([cls, text, h], i) => {
+      const d = document.createElement("div");
+      d.className = "hook-r " + cls;
+      d.id = "hook-r" + i;
+      d.style.top = y + "px";
+      d.style.height = h + "px";
+      d.textContent = text;
+      d.style.opacity = 0;
+      box.appendChild(d);
+      y += h + 8;
+    });
+
+    gsap.set("#hook-head, #hook-ring, #hook-plus, #hook-count, #hook-win, #hook-wl, #hook-err", { opacity: 0 });
+    const row = (i, t) => tl.fromTo("#hook-r" + i, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, t);
+
+    // h1 more capability, longer history
+    f.blur(tl, "#hook-head", A("h1", 0.55), { d: 0.25 });
+    // h2 every round adds two messages
+    f.pop(tl, "#hook-ring", A("h1", 0.1), { d: 0.4 });
+    tl.fromTo("#hook-ring", { rotation: 0 }, { rotation: -900, duration: T.dur - A("h1", 0.1), ease: "none" }, A("h1", 0.1));
+    f.blur(tl, "#hook-plus", A("h2", 0.3));
+    row(0, A("h2", 0.1));
+    row(1, A("h2", 0.2));
+    row(2, A("h2", 0.55));
+    row(3, A("h2", 0.85));
+    // h3 fifteen tool calls, thirty-odd messages, some of them huge
+    f.blur(tl, "#hook-count", A("h3", 0.3));
+    for (let i = 4; i < 12; i++) row(i, A("h3", 0.05 + (i - 4) * 0.11));
+    // h4 the window is finite: one more and the call fails
+    tl.fromTo("#hook-win", { opacity: 0 }, { opacity: 1, duration: 0.3 }, A("h4", 0.02));
+    f.blur(tl, "#hook-wl", A("h4", 0.1));
+    row(12, A("h4", 0.42));
+    row(13, A("h4", 0.5));
+    tl.to("#hook-win", { borderColor: "#e5484d", duration: 0.2 }, A("h4", 0.5));
+    tl.fromTo("#hook-err", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2)" }, A("h4", 0.6));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

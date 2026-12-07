@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #confirm-head {
+      left: 0;
+      top: 30px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    #confirm-box {
+      left: 360px;
+      top: 150px;
+      width: 1200px;
+      height: 370px;
+      background: #15171c;
+      overflow: hidden;
+    }
+    .confirm-bar {
+      height: 76px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      padding: 0 28px;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 72px;
+      color: #fff;
+    }
+    .confirm-l {
+      position: absolute;
+      left: 40px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 60px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .confirm-l span {
+      font-family: var(--font);
+      color: #9aa0aa;
+    }
+    .confirm-l u {
+      text-decoration: none;
+      color: #aab0ff;
+    }
+    .confirm-k {
+      top: 570px;
+      width: 370px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 58px;
+    }
+    .confirm-k i {
+      flex: none;
+      width: 120px;
+      height: 120px;
+      border: 5px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 10px 0 var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-style: normal;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 80px;
+      line-height: 110px;
+      text-align: center;
+    }
+    #confirm-cc {
+      left: 640px;
+      top: 800px;
+      height: 96px;
+      line-height: 88px;
+      padding: 0 30px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="confirm" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="confirm-head" class="h1">第二道：把决定权<span class="acc">交给人</span></div>
+      <div id="confirm-box" class="card">
+        <div class="confirm-bar">确认执行？</div>
+        <div class="confirm-l" style="top: 104px"><span>工具：</span>execute_bash</div>
+        <div class="confirm-l" style="top: 184px"><span>command：</span><u>find /tmp -type f -delete</u></div>
+        <div class="confirm-l" style="top: 276px"><span>[Y] 执行 / [N] 跳过 / [Q] 终止 &gt;</span> ▌</div>
+      </div>
+      <div class="card confirm-k" id="confirm-y" style="left: 360px"><i>Y</i>放行</div>
+      <div class="card confirm-k" id="confirm-n" style="left: 775px"><i>N</i>跳过<br />这一条</div>
+      <div class="card confirm-k" id="confirm-q" style="left: 1190px"><i>Q</i>终止<br />Agent</div>
+      <div id="confirm-cc" class="abs">Claude Code：<span class="acc">Allow</span> / <span class="acc">Deny</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":17.37,"c1":{"s":0.6,"e":2.84},"c2":{"s":3.22,"e":6.78},"c3":{"s":7.16,"e":12.49},"c4":{"s":12.87,"e":16.14}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#confirm-head, #confirm-box, .confirm-l, .confirm-k, #confirm-cc", { opacity: 0 });
+
+    f.blur(tl, "#confirm-head", A("c1", 0.1), { d: 0.25 });
+    // c2 the whole command is shown before anything runs
+    tl.fromTo("#confirm-box", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, A("c2", 0.02));
+    tl.set(".confirm-l", { opacity: 1, stagger: 0.35 }, A("c2", 0.3));
+    // c3 three answers
+    [["#confirm-y", 0.02], ["#confirm-n", 0.3], ["#confirm-q", 0.62]].forEach(([s, k]) => {
+      tl.fromTo(s, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, A("c3", k));
+      tl.fromTo(s + " i", { y: 0 }, { keyframes: [{ y: 10, duration: 0.08 }, { y: 0, duration: 0.15 }] }, A("c3", k) + 0.35);
+    });
+    // c4 the same thing as Allow / Deny
+    tl.fromTo("#confirm-cc", { opacity: 0, scale: 0.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2)" }, A("c4", 0.15));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["confirm"] = tl;
+  </script>
+</template>

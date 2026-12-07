@@ -1,0 +1,225 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-task {
+      left: 110px;
+      top: 36px;
+      width: 1700px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 26px;
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #run-task b {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+    #run-probs {
+      position: absolute;
+      left: 110px;
+      top: 158px;
+      width: 1700px;
+      display: flex;
+      gap: 22px;
+    }
+    .run-p {
+      height: 84px;
+      line-height: 76px;
+      padding: 0 26px 0 14px;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 36px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .run-p b {
+      display: block;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 54px;
+      text-align: center;
+    }
+    #run-term {
+      left: 110px;
+      top: 270px;
+      width: 880px;
+      height: 590px;
+      background: #15171c;
+      overflow: hidden;
+    }
+    .run-bar {
+      height: 66px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      padding: 0 26px;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 62px;
+      color: #fff;
+    }
+    .run-l {
+      position: absolute;
+      left: 28px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 50px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .run-l u {
+      text-decoration: none;
+      color: #aab0ff;
+    }
+    .run-l span {
+      font-family: var(--font);
+      color: #6fdc9a;
+    }
+    #run-ans {
+      left: 1050px;
+      top: 270px;
+      width: 760px;
+      height: 400px;
+      padding: 24px 30px;
+    }
+    #run-ans > b {
+      display: block;
+      font-weight: 900;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+    .run-a {
+      height: 84px;
+      line-height: 84px;
+      margin: 0 -14px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 32px;
+      white-space: nowrap;
+    }
+    .run-a em {
+      font-style: normal;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .run-tag {
+      height: 70px;
+      line-height: 62px;
+      padding: 0 24px;
+      border: 4px solid var(--ink);
+      border-radius: 35px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #run-zero {
+      left: 1050px;
+      top: 730px;
+      width: 760px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-weight: 900;
+      font-size: 60px;
+      white-space: nowrap;
+    }
+    #run-zero b {
+      font-size: 96px;
+      line-height: 100px;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-task" class="card"><b>任务</b>给三个发布前的问题排序，最后按 Rule 的要求输出</div>
+      <div id="run-probs">
+        <div class="run-p"><b>A</b>应用启动报错</div>
+        <div class="run-p"><b>B</b>删除数据没有二次确认</div>
+        <div class="run-p"><b>C</b>按钮颜色不统一</div>
+      </div>
+
+      <div id="run-term" class="card">
+        <div class="run-bar">运行日志</div>
+        <div class="run-l" id="run-l1" style="top: 92px"><u>[Rules]</u> Loaded 1 rule files</div>
+        <div class="run-l" id="run-l2" style="top: 152px"><u>[Skills]</u> Loaded 1 skill files: release_triage</div>
+        <div class="run-l" id="run-l3" style="top: 212px"><u>[MCP]</u> Loaded 1 MCP tools: demo_release_policy</div>
+        <div class="run-l" id="run-l4" style="top: 312px"><u>[Tool]</u> demo_release_policy(...)</div>
+        <div class="run-l" id="run-l5" style="top: 372px">→ <span>“只做演示，不修改文件”</span></div>
+      </div>
+
+      <div id="run-ans" class="card">
+        <b>最终回答</b>
+        <div class="run-a" id="run-a1"><em>Rule证据：</em>最终回答按三行固定格式输出。</div>
+        <div class="run-a" id="run-a2"><em>Skill证据：</em>排序：B &gt; A &gt; C，先保数据安全。</div>
+        <div class="run-a" id="run-a3"><em>MCP证据：</em>策略要求只演示、不修改文件。</div>
+      </div>
+      <div class="abs run-tag" id="run-t1" style="left: 1510px; top: 236px">正好 3 行 = Rule</div>
+      <div class="abs run-tag" id="run-t2" style="left: 1440px; top: 640px">B &gt; A &gt; C = Skill</div>
+      <div class="abs run-tag" id="run-t3" style="left: 600px; top: 690px">工具来自 MCP</div>
+
+      <div id="run-zero" class="card grad">Python 改动：<b>0</b> 行</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":34.2,"r1":{"s":0.6,"e":4.3},"r2":{"s":4.68,"e":11.01},"r3":{"s":11.39,"e":13.81},"r4":{"s":14.27,"e":18.46},"r5":{"s":18.84,"e":22.48},"r6":{"s":22.94,"e":28.06},"r7":{"s":28.44,"e":32.79}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".run-p, #run-term, .run-l, #run-ans, .run-a, .run-tag, #run-zero", { opacity: 0 });
+    const on = (sel, t) => tl.set(sel, { opacity: 1 }, t);
+    const tag = (sel, t, r) => tl.fromTo(sel, { opacity: 0, scale: 0.5, rotation: r - 6 }, { opacity: 1, scale: 1, rotation: r, duration: 0.35, ease: "back.out(2)" }, t);
+
+    // r1 the task, r2 the three problems
+    tl.fromTo("#run-task", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.2));
+    [0.02, 0.3, 0.72].forEach((k, i) => f.pop(tl, `.run-p:nth-child(${i + 1})`, A("r2", k), { d: 0.3 }));
+
+    // r3 three kinds of config are loaded first
+    tl.fromTo("#run-term", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.6));
+    on("#run-l1", A("r3", 0.35));
+    on("#run-l2", A("r3", 0.55));
+    on("#run-l3", A("r3", 0.75));
+    // r4 the model calls the MCP tool
+    on("#run-l4", A("r4", 0.25));
+    tag("#run-t3", A("r4", 0.4), -3);
+    on("#run-l5", A("r4", 0.75));
+
+    // r5 the answer: exactly three lines
+    tl.fromTo("#run-ans", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("r5") - 0.15);
+    tl.set(".run-a", { opacity: 1, stagger: 0.22 }, A("r5", 0.1));
+    tag("#run-t1", A("r5", 0.62), 3);
+    // r6 the order comes from the skill
+    tl.to("#run-a2", { backgroundColor: "#dfe1fc", duration: 0.25 }, A("r6", 0.1));
+    tag("#run-t2", A("r6", 0.72), -3);
+    // r7 and no python was touched
+    tl.fromTo("#run-zero", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, A("r7", 0.3));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

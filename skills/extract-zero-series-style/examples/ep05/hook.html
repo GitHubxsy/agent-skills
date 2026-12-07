@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .hook-top {
+      left: 0;
+      top: 44px;
+      width: 1920px;
+      text-align: center;
+      font-size: 68px;
+    }
+    .hook-fig {
+      top: 340px;
+      width: 180px;
+      height: 252px;
+      stroke-width: 6;
+    }
+    .hook-ghost {
+      stroke-dasharray: 10 9;
+    }
+    .hook-name {
+      top: 604px;
+      width: 300px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 46px;
+    }
+    .hook-chip {
+      height: 84px;
+      line-height: 76px;
+      padding: 0 28px;
+      border: 4px solid var(--ink);
+      border-radius: 42px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #hook-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="h1 hook-top" id="hook-t1"><span class="acc">SubAgent</span>：干完活，就消失</div>
+      <div class="h1 hook-top" id="hook-t2">同一个角色，会被<span class="acc">反复找到</span>，还得<span class="acc">记得</span></div>
+
+      <svg id="hook-arrows" class="ln" viewBox="0 0 1920 1080">
+        <g id="hook-a1"><path d="M494 450 H842" /><path class="k" d="M856 450 l-22 -13 v26 z" /></g>
+        <g id="hook-a2"><path class="a" d="M1530 664 V740 a20 20 0 0 1 -20 20 H410 a20 20 0 0 1 -20 -20 V678" /><path class="af" d="M390 664 l-13 22 h26 z" /></g>
+        <g id="hook-a3"><path class="a" d="M390 330 V250 a20 20 0 0 1 20 -20 H1510 a20 20 0 0 1 20 20 V312" /><path class="af" d="M1530 326 l-13 -22 h26 z" /></g>
+      </svg>
+
+      <!-- last episode's one-off helpers -->
+      <div id="hook-ghosts" class="abs" style="left: 0; top: 0">
+        <svg class="ln hook-fig hook-ghost hook-g" viewBox="0 0 200 280" style="left: 300px">
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <svg class="ln hook-fig hook-ghost hook-g" viewBox="0 0 200 280" style="left: 870px">
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <svg class="ln hook-fig hook-ghost hook-g" viewBox="0 0 200 280" style="left: 1440px">
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+      </div>
+
+      <!-- a real team -->
+      <div class="hook-m" id="hook-m1">
+        <svg class="ln hook-fig" viewBox="0 0 200 280" style="left: 300px">
+          <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <div class="abs hook-name" style="left: 240px">后端</div>
+      </div>
+      <div class="hook-m" id="hook-m2">
+        <svg class="ln hook-fig" viewBox="0 0 200 280" style="left: 870px">
+          <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <div class="abs hook-name" style="left: 810px">前端</div>
+      </div>
+      <div class="hook-m" id="hook-m3">
+        <svg class="ln hook-fig" viewBox="0 0 200 280" style="left: 1440px">
+          <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <div class="abs hook-name" style="left: 1380px">测试</div>
+      </div>
+
+      <div class="abs hook-chip" id="hook-c1" style="left: 520px; top: 340px">接口长什么样？</div>
+      <div class="abs hook-chip" id="hook-c2" style="left: 800px; top: 718px">发现 bug，去修</div>
+      <div class="abs hook-chip" id="hook-c3" style="left: 800px; top: 188px">修完，再验一遍</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":20.13,"h1":{"s":0.6,"e":5.34},"h2":{"s":5.72,"e":10.58},"h3":{"s":10.82,"e":14.55},"h4":{"s":14.93,"e":18.83}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#hook-t2, #hook-arrows g, .hook-m, .hook-chip", { opacity: 0 });
+    const arrow = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
+
+    // h1 last time: helpers that vanish when they are done
+    f.blur(tl, "#hook-t1", 0.15, { d: 0.25 });
+    tl.fromTo(".hook-g", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.12 }, 0.2);
+    tl.to(".hook-g", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.35, ease: "power2.in", stagger: 0.22 }, A("h1", 0.62));
+
+    // h2 real work: the front end needs what the back end made
+    f.out(tl, "#hook-t1", A("h2") - 0.1, { d: 0.2 });
+    tl.fromTo(".hook-m", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.1 }, A("h2", 0.05));
+    arrow("#hook-a1", A("h2", 0.5));
+    f.pop(tl, "#hook-c1", A("h2", 0.62), { d: 0.3 });
+    // h3 the tester sends a bug back, then checks again
+    arrow("#hook-a2", A("h3", 0.1));
+    f.pop(tl, "#hook-c2", A("h3", 0.2), { d: 0.3 });
+    arrow("#hook-a3", A("h3", 0.62));
+    f.pop(tl, "#hook-c3", A("h3", 0.7), { d: 0.3 });
+
+    // h4 the same people, again and again, and they must remember
+    f.out(tl, "#hook-c3, #hook-a3", A("h4") - 0.1, { d: 0.2 });
+    f.blur(tl, "#hook-t2", A("h4", 0.15), { d: 0.25 });
+    tl.fromTo("#hook-m1 svg, #hook-m3 svg", { scale: 1 }, { keyframes: [{ scale: 1.12, duration: 0.18 }, { scale: 1, duration: 0.25 }], stagger: 0.15 }, A("h4", 0.3));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

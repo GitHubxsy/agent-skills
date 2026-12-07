@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ways-head {
+      left: 0;
+      top: 40px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .ways-r {
+      left: 210px;
+      width: 1500px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 36px;
+      font-weight: 900;
+      font-size: 52px;
+      white-space: nowrap;
+    }
+    .ways-r i {
+      flex: none;
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      background: var(--ink);
+      color: #fff;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 56px;
+      line-height: 88px;
+      text-align: center;
+    }
+    .ways-r .v {
+      margin-left: auto;
+      font-size: 44px;
+      color: #e5484d;
+    }
+    #ways-d i {
+      background: #fff;
+      color: var(--accent);
+    }
+    #ways-d .v {
+      color: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="ways" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="ways-head" class="h1">不压缩，行不行？</div>
+      <div class="card ways-r" id="ways-a" style="top: 170px"><i>A</i>换更大窗口的模型<span class="v">✗ 只是推远，更贵更慢</span></div>
+      <div class="card ways-r" id="ways-b" style="top: 340px"><i>B</i>限制循环次数<span class="v">✗ 撑爆变成做不完</span></div>
+      <div class="card ways-r" id="ways-c" style="top: 510px"><i>C</i>截断工具输出<span class="v">✗ 可能丢掉关键信息</span></div>
+      <div class="card grad ways-r" id="ways-d" style="top: 680px"><i>D</i>把旧对话压缩成摘要<span class="v">✓ 上下文压缩</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":22.2,"a1":{"s":0.6,"e":1.67},"a2":{"s":2.05,"e":7.23},"a3":{"s":7.62,"e":11.26},"a4":{"s":11.64,"e":14.92},"a5":{"s":15.3,"e":20.96}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#ways-head, .ways-r, .ways-r .v", { opacity: 0 });
+    f.blur(tl, "#ways-head", A("a1", 0.05), { d: 0.25 });
+    [["a2", "#ways-a", 0.45], ["a3", "#ways-b", 0.42], ["a4", "#ways-c", 0.42]].forEach(([id, sel, k]) => {
+      f.slide(tl, sel, A(id, 0.02), { x: -80, d: 0.4 });
+      f.blur(tl, sel + " .v", A(id, k));
+      tl.to(sel, { opacity: 0.45, duration: 0.3 }, T[id].e + 0.15);
+    });
+    tl.fromTo("#ways-d", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, A("a5", 0.02));
+    f.blur(tl, "#ways-d .v", A("a5", 0.7));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["ways"] = tl;
+  </script>
+</template>

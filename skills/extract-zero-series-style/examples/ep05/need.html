@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #need-head {
+      left: 0;
+      top: 36px;
+      width: 1920px;
+      text-align: center;
+      font-size: 68px;
+    }
+    .need-c {
+      top: 150px;
+      width: 700px;
+      height: 560px;
+      padding: 40px 46px;
+    }
+    .need-c .t {
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 80px;
+    }
+    .need-c .s {
+      font-weight: 700;
+      font-size: 34px;
+      opacity: 0.75;
+      margin-bottom: 30px;
+    }
+    .need-row {
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 60px;
+      padding: 28px 0;
+      border-top: 3px solid rgba(17, 17, 17, 0.12);
+      white-space: nowrap;
+    }
+    .grad .need-row {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+    .need-row b {
+      color: #e5484d;
+      margin-right: 14px;
+    }
+    .grad .need-row b {
+      color: #fff;
+    }
+    .need-n {
+      left: 910px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 98px;
+      text-align: center;
+    }
+    .need-k {
+      top: 744px;
+      height: 120px;
+      line-height: 110px;
+      padding: 0 50px;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 60px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="need" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="need-head" class="h1">从一次性委派到团队，补齐<span class="acc">三样</span></div>
+
+      <div class="card need-c" id="need-c1" style="left: 200px">
+        <div class="t">SubAgent</div>
+        <div class="s">一次性的帮手</div>
+        <div class="need-row need-r1"><b>✗</b>不记得上一次</div>
+        <div class="need-row need-r2"><b>✗</b>只有临时角色</div>
+        <div class="need-row need-r3"><b>✗</b>彼此看不到</div>
+      </div>
+      <div class="card grad need-c" id="need-c2" style="left: 1020px">
+        <div class="t">Teams 成员</div>
+        <div class="s">持久的团队成员</div>
+        <div class="need-row need-r1"><b>✓</b>记忆持续累积</div>
+        <div class="need-row need-r2"><b>✓</b>有名字、有角色</div>
+        <div class="need-row need-r3"><b>✓</b>有收件箱</div>
+      </div>
+      <div class="abs need-n need-r1" style="top: 356px">记忆</div>
+      <div class="abs need-n need-r2" style="top: 475px">身份</div>
+      <div class="abs need-n need-r3" style="top: 594px">通信</div>
+
+      <div class="abs need-k" id="need-k1" style="left: 430px">class <span class="acc">Agent</span></div>
+      <div class="abs need-k" id="need-k2" style="left: 1010px">class <span class="acc">Team</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":23.1,"a1":{"s":0.6,"e":4.19},"a2":{"s":4.57,"e":8.19},"a3":{"s":8.65,"e":14.3},"a4":{"s":14.76,"e":18.29},"a5":{"s":18.67,"e":21.87}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#need-head, .need-c, .need-row, .need-n, .need-k", { opacity: 0 });
+
+    // a1 two kinds of helper, side by side
+    f.blur(tl, "#need-head", A("a1", 0.05), { d: 0.25 });
+    tl.fromTo("#need-c1", { opacity: 0, x: -120, rotation: -3 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("a1", 0.3));
+    tl.fromTo("#need-c2", { opacity: 0, x: 120, rotation: 3 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("a1", 0.45));
+    // a2..a4 memory, identity, messaging
+    [["a2", ".need-r1"], ["a3", ".need-r2"], ["a4", ".need-r3"]].forEach(([id, sel]) => {
+      f.pop(tl, ".need-n" + sel, A(id, 0.22), { d: 0.3 });
+      f.slide(tl, ".need-row" + sel, A(id, 0.3), { y: 16, d: 0.3, stagger: 0.25 });
+    });
+    // a5 two classes
+    f.pop(tl, "#need-k1", A("a5", 0.6), { d: 0.35 });
+    f.pop(tl, "#need-k2", A("a5", 0.85), { d: 0.35 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["need"] = tl;
+  </script>
+</template>

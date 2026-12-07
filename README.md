@@ -30,6 +30,16 @@
 
 延伸阅读：[如何让 AI 写的 MR 更容易 Review](docs/make-ai-written-mrs-easier-to-review.md)
 
+### extract-zero-series-style
+
+按「从零开始理解 Agent」系列的风格制作讲解视频：粉笔黑板片头与踩点小人舞蹈、浅蓝灰线稿正文、底部字幕与章节进度条、黑板总结片尾，配音、片头音乐、底乐和转场音效自动生成。
+
+- [查看 Skill 定义](skills/extract-zero-series-style/SKILL.md)
+- 自带可直接渲染的工程模板、配音与排时脚本，以及七期完整源码作范例
+- 一条命令建新一期；改讲稿后重跑脚本，时间轴、字幕、进度条自动重排
+- 随 Skill 附带 HyperFrames 文档，无需另装其他 Skill
+- 依赖：Node.js 22+、FFmpeg、uv，以及联网（Edge TTS 配音、首次下载 HyperFrames 命令行）
+
 ## 目录规范
 
 ```text
@@ -51,6 +61,7 @@ skills/
 ```text
 skills/explain-diff-for-human-review/SKILL.md
 skills/commit-mr/SKILL.md
+skills/extract-zero-series-style/SKILL.md
 ```
 
 ## 新增 Skill

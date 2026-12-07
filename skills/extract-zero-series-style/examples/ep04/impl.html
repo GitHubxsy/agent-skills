@@ -1,0 +1,233 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #impl-head {
+      left: 130px;
+      top: 40px;
+      font-size: 68px;
+    }
+    #impl-badge {
+      left: 1020px;
+      top: 34px;
+      height: 100px;
+      line-height: 92px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 50px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 50px;
+      white-space: nowrap;
+    }
+    #impl-schema {
+      left: 130px;
+      top: 180px;
+      width: 820px;
+      height: 520px;
+      overflow: hidden;
+    }
+    .impl-fh {
+      height: 76px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 72px;
+      padding: 0 28px;
+    }
+    .impl-l {
+      position: absolute;
+      left: 30px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 56px;
+      white-space: nowrap;
+    }
+    .impl-l span {
+      font-family: var(--font);
+      font-weight: 900;
+      color: var(--accent);
+      margin-left: 20px;
+    }
+    #impl-tools {
+      left: 1040px;
+      top: 180px;
+      width: 750px;
+      height: 520px;
+      padding: 26px 34px;
+    }
+    #impl-tools b {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 40px;
+      margin-bottom: 14px;
+    }
+    .impl-t {
+      position: absolute;
+      left: 34px;
+      height: 74px;
+      line-height: 66px;
+      padding: 0 24px;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #impl-new {
+      background: var(--accent);
+      color: #fff;
+    }
+    #impl-new small {
+      font-family: var(--font);
+      font-size: 30px;
+      margin-left: 16px;
+    }
+    #impl-fn {
+      left: 130px;
+      top: 170px;
+      width: 1660px;
+      height: 700px;
+      overflow: hidden;
+    }
+    #impl-fn .impl-fh {
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .impl-row {
+      position: absolute;
+      left: 30px;
+      width: 1596px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      border-top: 3px solid rgba(17, 17, 17, 0.12);
+    }
+    .impl-row i {
+      flex: none;
+      width: 84px;
+      height: 84px;
+      border-radius: 42px;
+      background: var(--ink);
+      color: #fff;
+      font-style: normal;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 82px;
+      text-align: center;
+    }
+    .impl-row b {
+      flex: none;
+      width: 380px;
+      font-weight: 900;
+      font-size: 50px;
+      white-space: nowrap;
+    }
+    .impl-row p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 52px;
+      white-space: nowrap;
+    }
+    .impl-row p span {
+      font-family: var(--font);
+    }
+    .impl-row s {
+      text-decoration: none;
+      color: #e5484d;
+      position: relative;
+    }
+    .impl-row s::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 5px;
+      background: #e5484d;
+      border-radius: 3px;
+    }
+  </style>
+  <div id="root" data-composition-id="impl" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="impl-head" class="h1">怎么实现 <span class="acc">subagent</span>？</div>
+      <div id="impl-badge" class="abs">新增约 30 行</div>
+
+      <div id="impl-a" class="abs" style="left: 0; top: 0">
+        <div id="impl-schema" class="card">
+          <div class="impl-fh">工具说明书</div>
+          <div class="impl-l" id="impl-l1" style="top: 96px">name: <span class="mono" style="margin: 0">"subagent"</span></div>
+          <div class="impl-l" style="top: 164px; color: #777">description: "Delegate a task to a</div>
+          <div class="impl-l" style="top: 220px; color: #777">  specialized sub-agent…"</div>
+          <div class="impl-l" style="top: 288px">parameters:</div>
+          <div class="impl-l" id="impl-l2" style="top: 344px">&nbsp;&nbsp;role: string<span>角色</span></div>
+          <div class="impl-l" id="impl-l3" style="top: 400px">&nbsp;&nbsp;task: string<span>任务</span></div>
+        </div>
+        <div id="impl-tools" class="card">
+          <b>tools</b>
+          <div class="impl-t" style="top: 100px">execute_bash</div>
+          <div class="impl-t" style="top: 190px">read_file</div>
+          <div class="impl-t" style="top: 280px">write_file</div>
+          <div class="impl-t" id="impl-new" style="top: 390px">subagent<small>又一个工具</small></div>
+        </div>
+      </div>
+
+      <div id="impl-fn" class="card">
+        <div class="impl-fh">def subagent(role, task):</div>
+        <div class="impl-row" id="impl-r1" style="top: 90px">
+          <i>1</i><b>全新的上下文</b>
+          <p>sub_messages = [<br />&nbsp;&nbsp;system: <span class="acc">"You are a {role}."</span>, user: task ]</p>
+        </div>
+        <div class="impl-row" id="impl-r2" style="top: 280px">
+          <i>2</i><b>去掉它自己</b>
+          <p>sub_tools = tools <span>去掉</span> <s>"subagent"</s><br /><span class="acc">防止子智能体再派子智能体，无限套娃</span></p>
+        </div>
+        <div class="impl-row" id="impl-r3" style="top: 470px">
+          <i>3</i><b>同一个循环</b>
+          <p>for …: <span>问模型 → 执行工具 → 追加结果</span><br />return message.content <span class="acc">← 最后的回答</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":32.37,"b1":{"s":0.6,"e":4.19},"b2":{"s":4.57,"e":10.19},"b3":{"s":10.65,"e":12.89},"b4":{"s":13.27,"e":16.58},"b5":{"s":16.96,"e":21.94},"b6":{"s":22.39,"e":26.6},"b7":{"s":27.06,"e":31.13}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#impl-head, #impl-badge, #impl-schema, #impl-l1, #impl-l2, #impl-l3, #impl-tools, #impl-new, #impl-fn, .impl-row", { opacity: 0 });
+
+    // b1 about thirty new lines
+    f.blur(tl, "#impl-head", A("b1", 0.05), { d: 0.25 });
+    tl.fromTo("#impl-badge", { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.45, ease: "back.out(2)" }, A("b1", 0.75));
+
+    // b2 step one: the tool's manual
+    tl.fromTo("#impl-schema", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("b1", 0.4));
+    tl.set("#impl-l1", { opacity: 1 }, A("b2", 0.45));
+    tl.set("#impl-l2", { opacity: 1 }, A("b2", 0.78));
+    tl.set("#impl-l3", { opacity: 1 }, A("b2", 0.92));
+    // b3 to the model it is one more tool
+    tl.fromTo("#impl-tools", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("b3") - 0.1);
+    tl.fromTo("#impl-new", { opacity: 0, x: -300, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, A("b3", 0.45));
+
+    // b4 step two: the function, three things inside
+    f.out(tl, "#impl-a", A("b4") - 0.15, { d: 0.2 });
+    tl.fromTo("#impl-fn", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("b4", 0.2));
+    f.slide(tl, "#impl-r1", A("b5", 0.05), { x: -40, d: 0.35 });
+    f.slide(tl, "#impl-r2", A("b6", 0.05), { x: -40, d: 0.35 });
+    f.slide(tl, "#impl-r3", A("b7", 0.05), { x: -40, d: 0.35 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["impl"] = tl;
+  </script>
+</template>

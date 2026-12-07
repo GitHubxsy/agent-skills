@@ -1,0 +1,131 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #team-head {
+      left: 130px;
+      top: 36px;
+      font-size: 68px;
+    }
+    .team-m {
+      left: 130px;
+      width: 600px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 34px;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    .team-m code {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 44px;
+      width: 310px;
+    }
+    .team-fig {
+      width: 170px;
+      height: 238px;
+      stroke-width: 6;
+    }
+    .team-name {
+      width: 260px;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 42px;
+    }
+    .team-mail {
+      left: -40px;
+      top: -28px;
+      width: 80px;
+      height: 56px;
+      stroke-width: 5;
+    }
+  </style>
+  <div id="root" data-composition-id="team" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="team-head" class="h1"><span class="acc">Team</span> 类：四个方法</div>
+
+      <div class="card team-m" id="team-m1" style="top: 170px"><code>hire()</code>招人</div>
+      <div class="card team-m" id="team-m2" style="top: 340px"><code>send()</code>单发消息</div>
+      <div class="card team-m" id="team-m3" style="top: 510px"><code>broadcast()</code>群发</div>
+      <div class="card team-m" id="team-m4" style="top: 680px"><code>disband()</code>解散</div>
+
+      <div id="team-stage" class="abs" style="left: 0; top: 0">
+        <div class="team-p" id="team-p1">
+          <svg class="ln team-fig" viewBox="0 0 200 280" style="left: 1215px; top: 150px">
+            <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs team-name" style="left: 1170px; top: 392px">alice</div>
+        </div>
+        <div class="team-p" id="team-p2">
+          <svg class="ln team-fig" viewBox="0 0 200 280" style="left: 915px; top: 520px">
+            <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs team-name" style="left: 870px; top: 762px">bob</div>
+        </div>
+        <div class="team-p" id="team-p3">
+          <svg class="ln team-fig" viewBox="0 0 200 280" style="left: 1515px; top: 520px">
+            <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" /><path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs team-name" style="left: 1470px; top: 762px">chris</div>
+        </div>
+      </div>
+
+      <div id="team-e1" class="abs" style="left: 0; top: 0"><svg class="ln team-mail" viewBox="0 0 80 56"><rect class="w" x="3" y="3" width="74" height="50" rx="8" /><path d="M6 8 L40 32 L74 8" /></svg></div>
+      <div id="team-e2" class="abs" style="left: 0; top: 0"><svg class="ln team-mail" viewBox="0 0 80 56"><rect class="w" x="3" y="3" width="74" height="50" rx="8" /><path d="M6 8 L40 32 L74 8" /></svg></div>
+      <div id="team-e3" class="abs" style="left: 0; top: 0"><svg class="ln team-mail" viewBox="0 0 80 56"><rect class="w" x="3" y="3" width="74" height="50" rx="8" /><path d="M6 8 L40 32 L74 8" /></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":15.67,"c1":{"s":0.6,"e":4.42},"c2":{"s":4.8,"e":7.1},"c3":{"s":7.49,"e":9.22},"c4":{"s":9.6,"e":11.38},"c5":{"s":11.77,"e":14.44}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#team-head, .team-m, .team-p, #team-e1, #team-e2, #team-e3", { opacity: 0 });
+    const on = (sel, t) => tl.to(sel, { backgroundColor: "#6c73ee", color: "#ffffff", duration: 0.2 }, t);
+    const off = (sel, t) => tl.to(sel, { backgroundColor: "#ffffff", color: "#111111", duration: 0.2 }, t);
+    const fly = (sel, to, t) => {
+      tl.set(sel, { opacity: 1, x: 1300, y: 300 }, t);
+      tl.to(sel, { x: to[0], y: to[1], duration: 0.55, ease: "power2.inOut" }, t);
+      tl.to(sel, { opacity: 0, scale: 0.5, duration: 0.2 }, t + 0.75);
+      tl.set(sel, { scale: 1 }, t + 1);
+    };
+
+    // c1 four methods
+    f.blur(tl, "#team-head", A("c1", 0.1), { d: 0.25 });
+    f.slide(tl, ".team-m", A("c1", 0.45), { x: -50, d: 0.3, stagger: 0.12 });
+
+    // c2 hire: members are created
+    on("#team-m1", A("c2"));
+    tl.fromTo(".team-p", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.28 }, A("c2", 0.3));
+    // c3 send: one to one
+    off("#team-m1", A("c3") - 0.1);
+    on("#team-m2", A("c3"));
+    fly("#team-e1", [1000, 590], A("c3", 0.35));
+    // c4 broadcast: one to all
+    off("#team-m2", A("c4") - 0.1);
+    on("#team-m3", A("c4"));
+    fly("#team-e2", [1000, 590], A("c4", 0.4));
+    fly("#team-e3", [1600, 590], A("c4", 0.4));
+    // c5 disband: everyone goes
+    off("#team-m3", A("c5") - 0.1);
+    on("#team-m4", A("c5"));
+    tl.to(".team-p", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.4, ease: "power2.in", stagger: 0.1 }, A("c5", 0.6));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["team"] = tl;
+  </script>
+</template>

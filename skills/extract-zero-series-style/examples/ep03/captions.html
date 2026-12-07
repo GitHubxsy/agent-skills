@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS-->
+    <div class="cap" id="cap-t1"><span>从零开始理解 Agent · 第三期</span></div>
+    <div class="cap" id="cap-t2"><span>Rules、Skills 与 MCP</span></div>
+    <div class="cap" id="cap-h1"><span>前两期，Agent 学会了动手，也学会了记住</span></div>
+    <div class="cap" id="cap-h2"><span>但它的规矩、做事的方法、能用的工具，全都写死在代码里</span></div>
+    <div class="cap" id="cap-h3"><span>换个项目，规范不一样，怎么办？改代码</span></div>
+    <div class="cap" id="cap-h4"><span>换种任务，做法不一样？还是改代码</span></div>
+    <div class="cap" id="cap-h5"><span>想接一个新工具？继续改代码</span></div>
+    <div class="cap" id="cap-h6"><span>这一期，我们把这三样东西，从代码里拿出来</span></div>
+    <div class="cap" id="cap-h7"><span>变成三类配置文件：Rules、Skills 和 MCP</span></div>
+    <div class="cap" id="cap-a1"><span>先看 Rules。它是项目级的规矩</span></div>
+    <div class="cap" id="cap-a2"><span>写成 Markdown 文件，放在 rules 目录里</span></div>
+    <div class="cap" id="cap-a3"><span>比如这一条：最终回答，固定输出三行</span></div>
+    <div class="cap" id="cap-a4"><span>注意，Rule 不是工具，模型不会去“调用”它</span></div>
+    <div class="cap" id="cap-a5"><span>它生效的方式更直接：启动时，整段拼进系统提示词</span></div>
+    <div class="cap" id="cap-a6"><span>模型从第一句话开始，就看到了这些约束</span></div>
+    <div class="cap" id="cap-b1"><span>再看 Skills。它更像一本做事手册</span></div>
+    <div class="cap" id="cap-b2"><span>也是 Markdown：开头写名字、说明、什么时候用</span></div>
+    <div class="cap" id="cap-b3"><span>正文写具体怎么做</span></div>
+    <div class="cap" id="cap-b4"><span>比如这个 release_triage：发布前的问题，先修哪个？</span></div>
+    <div class="cap" id="cap-b5"><span>数据安全第一，无法启动第二，界面文案最后</span></div>
+    <div class="cap" id="cap-b6"><span>它同样在启动时进入系统提示词</span></div>
+    <div class="cap" id="cap-b7"><span>不给模型加函数，只改变它做事的方式</span></div>
+    <div class="cap" id="cap-c1"><span>最后是 MCP。它管的是工具</span></div>
+    <div class="cap" id="cap-c2"><span>外部工具的定义，写在配置文件 mcp.json 里</span></div>
+    <div class="cap" id="cap-c3"><span>启动时，这些工具被追加到工具列表后面</span></div>
+    <div class="cap" id="cap-c4"><span>对模型来说，它和内置的读、写、执行命令没有区别</span></div>
+    <div class="cap" id="cap-c5"><span>都是可以选择调用的工具</span></div>
+    <div class="cap" id="cap-c6"><span>记住这个区别：Rules 和 Skills，进的是提示词</span></div>
+    <div class="cap" id="cap-c7"><span>MCP，进的是工具列表</span></div>
+    <div class="cap" id="cap-r1"><span>来跑一遍。任务是：给三个发布前的问题排序</span></div>
+    <div class="cap" id="cap-r2"><span>A 应用启动报错；B 删除数据没有二次确认；C 按钮颜色不统一</span></div>
+    <div class="cap" id="cap-r3"><span>启动时，三类配置先被加载</span></div>
+    <div class="cap" id="cap-r4"><span>接着，模型调用了 MCP 带来的工具，拿到发布策略</span></div>
+    <div class="cap" id="cap-r5"><span>最后的回答，正好三行——这是 Rule 在起作用</span></div>
+    <div class="cap" id="cap-r6"><span>排序是 B、A、C，先保数据安全——这是 Skill 在起作用</span></div>
+    <div class="cap" id="cap-r7"><span>一行 Python 都没改，Agent 的约束、做法和工具，全变了</span></div>
+    <div class="cap" id="cap-e1"><span>总结一下</span></div>
+    <div class="cap" id="cap-e2"><span>不改代码，怎么改变 Agent？三类外置能力</span></div>
+    <div class="cap" id="cap-e3"><span>Rule 改变约束，Skill 改变做法，MCP 改变能调用的工具</span></div>
+    <div class="cap" id="cap-e4"><span>前两样进提示词，后一样进工具列表</span></div>
+    <div class="cap" id="cap-e5"><span>下一期，我们让 Agent 学会分身：SubAgent，子智能体</span></div>
+    <div class="cap" id="cap-e6"><span>关注我，从零开始，彻底搞懂 Agent！</span></div>
+    <!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[["t1",1.6,3.98],["t2",4.36,6.66],["h1",8.27,11.29],["h2",11.74,16.45],["h3",16.84,20.62],["h4",21.06,24.3],["h5",24.75,27.29],["h6",27.88,30.89],["h7",31,34.75],["a1",36.67,39.25],["a2",39.35,41.81],["a3",42.19,45.51],["a4",45.89,49.08],["a5",49.52,53.77],["a6",54.21,56.9],["b1",58.63,61.45],["b2",61.83,65.9],["b3",66.02,67.21],["b4",67.6,70.92],["b5",71.37,74.64],["b6",75.03,77.68],["b7",77.91,80.59],["c1",82.4,85.41],["c2",85.8,89.41],["c3",89.86,92.99],["c4",93.38,97.44],["c5",97.6,98.92],["c6",99.3,103.05],["c7",103.24,105.26],["r1",107.37,111.06],["r2",111.45,117.77],["r3",118.16,120.58],["r4",121.04,125.22],["r5",125.61,129.25],["r6",129.7,134.82],["r7",135.21,139.56],["e1",141.57,142.41],["e2",142.8,146.37],["e3",146.71,151.2],["e4",151.59,154.24],["e5",154.62,158.99],["e6",160.28,163.45]]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      if (id[0] === "t") return; // the title card carries its own words
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS-->
+    <div class="cap" id="cap-t1"><span>从零开始理解 Agent · 第四期</span></div>
+    <div class="cap" id="cap-t2"><span>SubAgent：给 Agent 找个帮手</span></div>
+    <div class="cap" id="cap-h1"><span>到目前为止，不管加了多少能力，干活的永远只有一个 Agent</span></div>
+    <div class="cap" id="cap-h2"><span>让它搭一个博客系统：前端、后端、数据库，全挤在一个上下文里</span></div>
+    <div class="cap" id="cap-h3"><span>上下文越来越长，写到前端时，后端的细节已经顾不上了</span></div>
+    <div class="cap" id="cap-h4"><span>人遇到这种事，会怎么办？找帮手，分工</span></div>
+    <div class="cap" id="cap-a1"><span>这就是 SubAgent，子智能体</span></div>
+    <div class="cap" id="cap-a2"><span>主 Agent 当项目经理，把子任务派给不同专业身份的帮手，各管一块</span></div>
+    <div class="cap" id="cap-a3"><span>但它和真人同事不一样：SubAgent 是一次性的</span></div>
+    <div class="cap" id="cap-a4"><span>生成，接任务，干活，交回一份摘要，然后消失</span></div>
+    <div class="cap" id="cap-a5"><span>没有固定身份，也不记得上一次</span></div>
+    <div class="cap" id="cap-a6"><span>它图的不是长期合作，而是一个干净的上下文，和一个专注的角色</span></div>
+    <div class="cap" id="cap-b1"><span>代码怎么写？新增的核心，只有大约 30 行</span></div>
+    <div class="cap" id="cap-b2"><span>第一步，写一份工具说明书：名字叫 subagent，两个参数——角色和任务</span></div>
+    <div class="cap" id="cap-b3"><span>对模型来说，它就是又一个工具</span></div>
+    <div class="cap" id="cap-b4"><span>第二步，实现这个函数。里面有三个关键</span></div>
+    <div class="cap" id="cap-b5"><span>一，全新的消息列表，加一句专属的系统提示词：你是某某角色</span></div>
+    <div class="cap" id="cap-b6"><span>二，工具列表里去掉 subagent 自己，防止无限套娃</span></div>
+    <div class="cap" id="cap-b7"><span>三，跑一遍和第一期一模一样的循环，把最后的回答返回</span></div>
+    <div class="cap" id="cap-c1"><span>有意思的是：代码里，没有任何一处主动调用 subagent</span></div>
+    <div class="cap" id="cap-c2"><span>是模型看到工具列表里有它，自己决定：这个任务，该派出去</span></div>
+    <div class="cap" id="cap-c3"><span>调度代码照常执行，和执行一条 bash 命令走的是同一条路</span></div>
+    <div class="cap" id="cap-c4"><span>于是，一个全新的循环启动，跑完，把结果交回主 Agent</span></div>
+    <div class="cap" id="cap-c5"><span>控制权在模型手里，不在代码里</span></div>
+    <div class="cap" id="cap-r1"><span>来跑一遍。任务：为一个 TODO 应用，设计后端接口和前端交互</span></div>
+    <div class="cap" id="cap-r2"><span>主 Agent 第一次调用 subagent：角色，Python API 设计师</span></div>
+    <div class="cap" id="cap-r3"><span>子智能体在自己的上下文里完成，交回三个接口的清单</span></div>
+    <div class="cap" id="cap-r4"><span>第二次调用：角色，前端交互设计师，交回三个交互的清单</span></div>
+    <div class="cap" id="cap-r5"><span>两个子智能体各管各的，谁也看不到对方的消息</span></div>
+    <div class="cap" id="cap-r6"><span>主 Agent 没碰任何细节，只做了两件事：分派，和汇总</span></div>
+    <div class="cap" id="cap-g1"><span>什么时候该用它？看子任务之间的关系</span></div>
+    <div class="cap" id="cap-g2"><span>步骤一环扣一环，就让一个 Agent 连着做</span></div>
+    <div class="cap" id="cap-g3"><span>子任务相对独立，又需要不同的专业身份，就派 SubAgent</span></div>
+    <div class="cap" id="cap-g4"><span>但别忘了，它是一次性的：彼此不能通信，也不记得上次</span></div>
+    <div class="cap" id="cap-e1"><span>总结一下</span></div>
+    <div class="cap" id="cap-e2"><span>派出一个子智能体，也只是调用一个工具</span></div>
+    <div class="cap" id="cap-e3"><span>独立的上下文，专属的角色，用完即弃</span></div>
+    <div class="cap" id="cap-e4"><span>什么时候派，由模型自己决定</span></div>
+    <div class="cap" id="cap-e5"><span>下一期，我们把一次性的帮手，升级成有身份、有记忆的团队</span></div>
+    <div class="cap" id="cap-e6"><span>关注我，从零开始，彻底搞懂 Agent！</span></div>
+    <!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[["t1",1.6,3.96],["t2",4.34,6.51],["h1",8.13,12.51],["h2",12.9,18.25],["h3",18.69,23.09],["h4",23.48,27.36],["a1",29.27,31.44],["a2",31.9,36.46],["a3",36.85,40.06],["a4",40.51,44.68],["a5",45.07,47.42],["a6",47.87,52.22],["b1",54.03,57.62],["b2",58,63.62],["b3",64.08,66.32],["b4",66.7,70.01],["b5",70.39,75.37],["b6",75.83,80.03],["b7",80.49,84.57],["c1",86.4,90.56],["c2",90.95,95.36],["c3",95.82,99.89],["c4",100.34,104.97],["c5",105.35,107.58],["r1",109.6,114.94],["r2",115.32,120.14],["r3",120.59,124.31],["r4",124.69,129.15],["r5",129.54,132.88],["r6",133.34,138.06],["g1",139.97,142.73],["g2",143.11,145.87],["g3",146.32,150.2],["g4",150.58,154.93],["e1",156.87,157.71],["e2",158.1,160.65],["e3",161.11,164.35],["e4",164.73,166.89],["e5",167.27,171.78],["e6",173.06,176.24]]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      if (id[0] === "t") return; // the title card carries its own words
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

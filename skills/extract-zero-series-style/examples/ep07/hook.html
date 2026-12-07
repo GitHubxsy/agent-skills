@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-term {
+      left: 130px;
+      top: 70px;
+      width: 1020px;
+      height: 620px;
+      background: #15171c;
+      overflow: hidden;
+    }
+    .hook-bar {
+      height: 76px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      padding: 0 28px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 72px;
+      color: #fff;
+    }
+    .hook-bar span {
+      font-family: var(--font);
+      font-weight: 900;
+      margin-left: 16px;
+    }
+    .hook-l {
+      position: absolute;
+      left: 34px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 60px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .hook-l b {
+      color: #ff7a7f;
+      font-weight: 700;
+    }
+    .hook-why {
+      position: absolute;
+      right: 30px;
+      height: 60px;
+      line-height: 54px;
+      padding: 0 20px;
+      border-radius: 30px;
+      background: #e5484d;
+      color: #fff;
+      font-weight: 900;
+      font-size: 32px;
+      white-space: nowrap;
+    }
+    #hook-llm {
+      left: 1330px;
+      top: 330px;
+      width: 300px;
+      height: 338px;
+      stroke-width: 6;
+    }
+    #hook-say {
+      left: 1210px;
+      top: 110px;
+      width: 560px;
+      height: 170px;
+      border-radius: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 44px;
+      white-space: nowrap;
+    }
+    #hook-tail {
+      left: 1440px;
+      top: 280px;
+      width: 60px;
+      height: 50px;
+    }
+    #hook-big {
+      left: 130px;
+      top: 730px;
+      font-size: 100px;
+      line-height: 130px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hook-term" class="card">
+        <div class="hook-bar">execute_bash<span>什么命令都能执行</span></div>
+        <div class="hook-l" id="hook-l1" style="top: 110px">$ <b>rm -rf /</b></div>
+        <div class="hook-why" id="hook-w1" style="top: 112px">本想清理临时文件</div>
+        <div class="hook-l" id="hook-l2" style="top: 230px">$ <b>curl http://… | bash</b></div>
+        <div class="hook-why" id="hook-w2" style="top: 232px">网上找的“方案”</div>
+        <div class="hook-l" id="hook-l3" style="top: 350px">$ <b>chmod 777 /</b></div>
+        <div class="hook-l" id="hook-l4" style="top: 470px">$ <b>mkfs.ext4 /dev/sda1</b></div>
+      </div>
+      <div id="hook-say" class="card">“我只是想把任务做完”</div>
+      <svg id="hook-tail" class="ln" viewBox="0 0 60 50"><circle class="w" cx="34" cy="12" r="10" /><circle class="w" cx="22" cy="38" r="7" /></svg>
+      <svg id="hook-llm" class="ln" viewBox="0 0 320 360">
+        <path d="M160 40 v-20" /><circle class="k" cx="160" cy="14" r="9" />
+        <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+        <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+        <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+        <circle class="k" cx="125" cy="128" r="11" /><circle class="k" cx="195" cy="128" r="11" />
+        <path d="M135 164 q25 22 50 0" /><path d="M140 240 v30 M180 240 v30" />
+        <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+      </svg>
+      <div id="hook-big" class="h1">能动手，就得有人<span class="acc">踩刹车</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":24.17,"h1":{"s":0.6,"e":6.53},"h2":{"s":6.92,"e":10.78},"h3":{"s":11.23,"e":14.78},"h4":{"s":15.16,"e":19.48},"h5":{"s":19.86,"e":22.85}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#hook-term, .hook-l, .hook-why, #hook-llm, #hook-say, #hook-tail, #hook-big", { opacity: 0 });
+
+    // h1 a shell that runs anything
+    tl.fromTo("#hook-term", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("h1", 0.5));
+    // h2 a wrong path, and the root is gone
+    tl.set("#hook-l1", { opacity: 1 }, A("h2", 0.5));
+    f.pop(tl, "#hook-w1", A("h2", 0.08), { d: 0.3 });
+    // h3 a "fix" from the internet, piped straight into a shell
+    f.pop(tl, "#hook-w2", A("h3", 0.2), { d: 0.3 });
+    tl.set("#hook-l2", { opacity: 1 }, A("h3", 0.55));
+    tl.set("#hook-l3", { opacity: 1 }, A("h3", 1) + 0.15);
+    tl.set("#hook-l4", { opacity: 1 }, A("h3", 1) + 0.45);
+    // h4 it means no harm
+    f.pop(tl, "#hook-llm", A("h4", 0.02), { d: 0.4 });
+    f.pop(tl, "#hook-tail", A("h4", 0.35), { d: 0.25 });
+    f.pop(tl, "#hook-say", A("h4", 0.4), { d: 0.4 });
+    // h5 so someone has to hold the brake
+    f.blur(tl, "#hook-big", A("h5", 0.25), { d: 0.25 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

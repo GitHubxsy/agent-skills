@@ -1,0 +1,47 @@
+{
+  "series": "从零开始理解 Agent",
+  "episode": "第一期",
+  "subtitle": "副标题：一句话说清这一期",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+0%",
+  "speed": 1.15,
+  "lufs": -16,
+  "peak": -1.5,
+  "gap": 0.28,
+  "sceneLead": 0.6,
+  "sceneTail": 0.5,
+  "scenes": [
+    {
+      "id": "title",
+      "chapter": null,
+      "captions": false,
+      "lead": 1.6,
+      "tail": 0.9,
+      "lines": [
+        { "id": "t1", "cap": "从零开始理解 Agent · 第一期", "say": "从零开始理解 Agent，第一期。", "beat": true },
+        { "id": "t2", "cap": "副标题", "say": "副标题：一句话说清这一期。", "beat": true }
+      ]
+    },
+    {
+      "id": "demo",
+      "chapter": "结论",
+      "lines": [
+        { "id": "d1", "cap": "先把结论说出来", "say": "先把结论说出来。", "beat": true },
+        { "id": "d2", "cap": "左边，是大家原来的理解", "say": "左边，是大家原来的理解。", "beat": true },
+        { "id": "d3", "cap": "右边，是这一期要建立的新理解", "say": "右边，是这一期要建立的新理解。", "pop": 0.1, "pad": 0.5 }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "预告",
+      "lines": [
+        { "id": "e1", "cap": "总结一下", "say": "总结一下。", "beat": true },
+        { "id": "e2", "cap": "这一期回答了一个问题", "say": "这一期回答了一个问题。", "beat": true },
+        { "id": "e3", "cap": "要点一，要点二，要点三", "say": "要点一，要点二，要点三。" },
+        { "id": "e4", "cap": "再补充一句", "say": "再补充一句。", "beat": true },
+        { "id": "e5", "cap": "下一期，我们讲下期主题", "say": "下一期，我们讲下期主题。", "beat": true, "pad": 0.9 },
+        { "id": "e6", "cap": "关注我，从零开始，彻底搞懂 Agent！", "say": "关注我，从零开始，彻底搞懂 Agent！", "beat": true, "pad": 2.2 }
+      ]
+    }
+  ]
+}

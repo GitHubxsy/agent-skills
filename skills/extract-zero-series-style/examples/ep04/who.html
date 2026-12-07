@@ -1,0 +1,277 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #who-file {
+      left: 110px;
+      top: 60px;
+      width: 560px;
+      height: 520px;
+      overflow: hidden;
+    }
+    .who-fh {
+      height: 76px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 72px;
+      padding: 0 26px;
+    }
+    #who-bars {
+      padding: 26px 30px;
+    }
+    #who-bars i {
+      display: block;
+      height: 16px;
+      border-radius: 8px;
+      background: #c9cdd6;
+      margin-bottom: 20px;
+    }
+    #who-search {
+      left: 110px;
+      top: 610px;
+      width: 560px;
+      height: 96px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 88px;
+      text-align: center;
+    }
+    #who-zero {
+      left: 110px;
+      top: 730px;
+      width: 560px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 52px;
+      white-space: nowrap;
+    }
+    #who-zero b {
+      font-size: 96px;
+      color: var(--accent);
+    }
+    #who-llm {
+      left: 760px;
+      top: 90px;
+      width: 220px;
+      height: 248px;
+      stroke-width: 7;
+    }
+    #who-bubble {
+      left: 1020px;
+      top: 60px;
+      width: 790px;
+      height: 310px;
+      padding: 22px 34px;
+      border-radius: 44px;
+    }
+    #who-bubble p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 52px;
+      white-space: pre;
+    }
+    #who-bubble p span {
+      font-family: var(--font);
+    }
+    #who-disp {
+      left: 760px;
+      top: 420px;
+      width: 1050px;
+      height: 180px;
+      padding: 18px 30px;
+    }
+    #who-disp p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 60px;
+      white-space: nowrap;
+    }
+    .who-fn {
+      position: absolute;
+      top: 92px;
+      height: 68px;
+      line-height: 60px;
+      padding: 0 22px;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      white-space: nowrap;
+    }
+    #who-same {
+      position: absolute;
+      left: 680px;
+      top: 92px;
+      height: 68px;
+      line-height: 68px;
+      font-weight: 900;
+      font-size: 38px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    #who-sub {
+      left: 760px;
+      top: 650px;
+      width: 600px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 34px;
+      border-style: dashed;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 58px;
+      white-space: nowrap;
+    }
+    #who-sub svg.ln {
+      position: static;
+      flex: none;
+      width: 120px;
+      height: 120px;
+      stroke-width: 9;
+      stroke: var(--accent);
+    }
+    #who-sub small {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--accent);
+    }
+    #who-back {
+      left: 1450px;
+      top: 700px;
+      height: 100px;
+      line-height: 92px;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 42px;
+      white-space: nowrap;
+    }
+    #who-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #who-say {
+      left: 260px;
+      top: 300px;
+      width: 1400px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 84px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="who" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="who-dim" class="abs" style="left: 0; top: 0">
+        <div id="who-file" class="card">
+          <div class="who-fh">agent-subagent.py</div>
+          <div id="who-bars">
+            <i style="width: 70%"></i><i style="width: 90%"></i><i style="width: 55%"></i><i style="width: 80%"></i><i style="width: 62%"></i><i style="width: 88%"></i><i style="width: 45%"></i><i style="width: 76%"></i><i style="width: 84%"></i><i style="width: 58%"></i><i style="width: 72%"></i>
+          </div>
+        </div>
+        <div id="who-search" class="abs">搜索 subagent(</div>
+        <div id="who-zero" class="abs">主动调用：<b>0</b> 处</div>
+
+        <svg id="who-llm" class="ln" viewBox="0 0 320 360">
+          <path d="M160 40 v-20" /><circle class="k" cx="160" cy="14" r="9" />
+          <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+          <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+          <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+          <circle class="k" cx="125" cy="128" r="11" /><circle class="k" cx="195" cy="128" r="11" />
+          <path d="M135 164 q25 22 50 0" /><path d="M140 240 v30 M180 240 v30" />
+          <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+        </svg>
+        <div id="who-bubble" class="card">
+          <p><span class="acc">模型决定：这个任务，派出去</span></p>
+          <p>{ "name": <span class="mono acc">"subagent"</span>,</p>
+          <p>  "arguments": {</p>
+          <p>    "role": "Python <span>后端</span>",</p>
+          <p>    "task": "<span>用 FastAPI 创建…</span>" } }</p>
+        </div>
+
+        <div id="who-disp" class="card">
+          <p>available_functions[<span class="acc">fn</span>](**args)</p>
+          <div class="who-fn" id="who-f1" style="left: 30px">fn = "bash"</div>
+          <div class="who-fn" id="who-f2" style="left: 310px">fn = "subagent"</div>
+          <div id="who-same">← 同一条路</div>
+        </div>
+
+        <svg id="who-arrows" class="ln" viewBox="0 0 1920 1080">
+          <g id="who-a1"><path d="M1415 374 V402" /><path class="k" d="M1415 416 l-13 -22 h26 z" /></g>
+          <g id="who-a2"><path class="a" d="M1060 604 V632" /><path class="af" d="M1060 646 l-13 -22 h26 z" /></g>
+          <g id="who-a3"><path class="a" d="M1364 750 H1432" /><path class="af" d="M1446 750 l-22 -13 v26 z" /></g>
+        </svg>
+        <div id="who-sub" class="card">
+          <svg class="ln" viewBox="0 0 150 150">
+            <path d="M118 62 A46 46 0 0 0 36 50" /><path d="M32 88 A46 46 0 0 0 114 100" />
+            <path class="af" d="M22 30 L26 66 L58 50 Z" /><path class="af" d="M128 120 L124 84 L92 100 Z" />
+          </svg>
+          <div>全新的循环<br /><small>独立 messages</small></div>
+        </div>
+        <div id="who-back" class="card grad">结果交回主 Agent</div>
+      </div>
+      <div id="who-say" class="card">控制权在<span class="acc">模型</span>手里，不在代码里</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":23.2,"c1":{"s":0.6,"e":4.76},"c2":{"s":5.15,"e":9.56},"c3":{"s":10.02,"e":14.09},"c4":{"s":14.54,"e":19.17},"c5":{"s":19.55,"e":21.78}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#who-search, #who-zero, #who-llm, #who-bubble, #who-bubble p, #who-disp, .who-fn, #who-same, #who-arrows g, #who-sub, #who-back, #who-say", { opacity: 0 });
+    const arrow = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+
+    // c1 nothing in the code calls it
+    tl.fromTo("#who-file", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.05);
+    f.pop(tl, "#who-search", A("c1", 0.35), { d: 0.3 });
+    tl.fromTo("#who-zero", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, A("c1", 0.8));
+
+    // c2 the model sees the tool and decides to delegate
+    f.pop(tl, "#who-llm", A("c2", 0.02), { d: 0.4 });
+    tl.fromTo("#who-bubble", { opacity: 0, scale: 0.4, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, A("c2", 0.4));
+    tl.set("#who-bubble p", { opacity: 1, stagger: 0.22 }, A("c2", 0.5));
+
+    // c3 the dispatcher runs it like any other tool
+    arrow("#who-a1", A("c3") - 0.05);
+    tl.fromTo("#who-disp", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, A("c3"));
+    f.pop(tl, "#who-f2", A("c3", 0.3), { d: 0.3 });
+    f.pop(tl, "#who-f1", A("c3", 0.52), { d: 0.3 });
+    f.blur(tl, "#who-same", A("c3", 0.8));
+
+    // c4 a new loop starts, finishes, and hands back
+    arrow("#who-a2", A("c4", 0.1));
+    tl.fromTo("#who-sub", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, A("c4", 0.15));
+    tl.fromTo("#who-sub svg", { rotation: 0 }, { rotation: -360, duration: 1.2, ease: "power1.inOut" }, A("c4", 0.3));
+    arrow("#who-a3", A("c4", 0.72));
+    f.pop(tl, "#who-back", A("c4", 0.76), { d: 0.35 });
+
+    // c5 who is in control
+    tl.to("#who-dim", { opacity: 0.16, filter: "blur(6px)", duration: 0.35, ease: "power2.out" }, A("c5") - 0.15);
+    tl.fromTo("#who-say", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, A("c5") - 0.05);
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["who"] = tl;
+  </script>
+</template>

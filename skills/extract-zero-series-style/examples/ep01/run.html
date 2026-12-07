@@ -1,0 +1,291 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-task {
+      left: 110px;
+      top: 50px;
+      width: 1700px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 26px;
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #run-task b {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+    #run-mtitle {
+      left: 110px;
+      top: 190px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+    }
+    .run-m {
+      position: absolute;
+      left: 110px;
+      width: 950px;
+      height: 90px;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 16px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 26px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .run-m b {
+      flex: none;
+      width: 164px;
+      text-align: center;
+      border-radius: 12px;
+      padding: 5px 0;
+      font-size: 28px;
+      background: #e4e7ec;
+    }
+    .run-m.as b {
+      background: var(--accent);
+      color: #fff;
+    }
+    .run-m.tl b {
+      background: var(--sky);
+    }
+    .run-m span.cn {
+      font-family: var(--font);
+      font-size: 30px;
+    }
+    #run-round {
+      left: 1090px;
+      top: 190px;
+      width: 720px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 96px;
+      line-height: 120px;
+    }
+    .run-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      text-align: center;
+    }
+    .run-box {
+      top: 400px;
+      height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 40px;
+    }
+    .run-box svg.ln {
+      position: static;
+      width: 120px;
+      height: 110px;
+      stroke-width: 6;
+    }
+    #run-llm {
+      left: 1090px;
+      width: 250px;
+    }
+    #run-code {
+      left: 1560px;
+      width: 250px;
+    }
+    .run-fl {
+      left: 1330px;
+      width: 240px;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 36px;
+      white-space: nowrap;
+    }
+    #run-flow {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #run-term {
+      left: 1090px;
+      top: 680px;
+      width: 720px;
+      height: 170px;
+      background: #15171c;
+      color: #fff;
+      padding: 22px 30px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 58px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    #run-term div {
+      position: absolute;
+      left: 30px;
+      top: 22px;
+    }
+    #run-done {
+      left: 1090px;
+      top: 680px;
+      width: 720px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 72px;
+      letter-spacing: 0.06em;
+    }
+    #run-self {
+      left: 110px;
+      top: 190px;
+      width: 950px;
+      text-align: right;
+      font-weight: 900;
+      font-size: 36px;
+      color: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-task" class="card"><b>任务</b><span id="run-tasktxt">统计当前目录下有多少个 Python 文件，并把结果写入 count.txt</span></div>
+
+      <div id="run-mtitle" class="abs">messages</div>
+      <div id="run-self" class="abs">每一步，都是大模型自己的决定 ↓</div>
+      <div class="run-m" id="run-m0" style="top: 250px"><b>user</b><span class="cn">统计 Python 文件数 → count.txt</span></div>
+      <div class="run-m as" id="run-m1" style="top: 354px"><b>assistant</b>execute_bash("find . -name '*.py' | wc -l")</div>
+      <div class="run-m tl" id="run-m2" style="top: 458px"><b>tool</b>42</div>
+      <div class="run-m as" id="run-m3" style="top: 562px"><b>assistant</b>write_file("count.txt", "Python files: 42")</div>
+      <div class="run-m tl" id="run-m4" style="top: 666px"><b>tool</b>Successfully wrote to count.txt</div>
+      <div class="run-m as" id="run-m5" style="top: 770px"><b>assistant</b><span class="cn">已统计完成，共 42 个 Python 文件 ✓</span></div>
+
+      <div id="run-round" class="abs">
+        <div class="run-num" id="run-n1">第 <span class="acc">1</span> 轮</div>
+        <div class="run-num" id="run-n2">第 <span class="acc">2</span> 轮</div>
+        <div class="run-num" id="run-n3">第 <span class="acc">3</span> 轮</div>
+      </div>
+      <div id="run-llm" class="card run-box">
+        <svg class="ln" viewBox="0 0 120 110">
+          <rect class="w" x="10" y="8" width="100" height="76" rx="16" />
+          <circle class="k" cx="44" cy="42" r="6" />
+          <circle class="k" cx="76" cy="42" r="6" />
+          <path d="M48 58 q12 10 24 0 M50 84 v14 M70 84 v14 M36 100 h48" />
+        </svg>
+        大模型
+      </div>
+      <div id="run-code" class="card run-box">
+        <svg class="ln" viewBox="0 0 120 110">
+          <rect class="w" x="10" y="8" width="100" height="80" rx="14" />
+          <path d="M30 38 l18 13 l-18 13 M58 66 h30" stroke-width="7" />
+        </svg>
+        代码
+      </div>
+      <svg id="run-flow" class="ln" viewBox="0 0 1920 1080">
+        <g id="run-go"><path class="a" d="M1352 470 H1534" /><path class="af" d="M1548 470 l-22 -13 v26 z" /></g>
+        <g id="run-back"><path d="M1548 560 H1366" /><path class="k" d="M1352 560 l22 -13 v26 z" /></g>
+      </svg>
+      <div class="abs run-fl acc" id="run-c1" style="top: 418px">execute_bash</div>
+      <div class="abs run-fl" id="run-b1" style="top: 572px">42</div>
+      <div class="abs run-fl acc" id="run-c2" style="top: 418px">write_file</div>
+      <div class="abs run-fl" id="run-b2" style="top: 572px">写入成功</div>
+
+      <div id="run-term" class="card">
+        <div id="run-x1"><span class="acc">$</span> find . -name '*.py' | wc -l<br /><span id="run-x1o">42</span></div>
+        <div id="run-x2"><span class="acc">›</span> count.txt<br /><span id="run-x2o">Python files: 42</span></div>
+      </div>
+      <div id="run-done" class="card grad">循环结束 ✓</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":28.1,"r1":{"s":0.6,"e":5.93},"r2":{"s":6.31,"e":9.94},"r3":{"s":10.39,"e":12.9},"r4":{"s":13.28,"e":17.1},"r5":{"s":17.48,"e":20.62},"r6":{"s":21.08,"e":22.91},"r7":{"s":23.29,"e":26.97}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(
+      ".run-m, #run-mtitle, #run-self, .run-num, #run-llm, #run-code, #run-flow g, .run-fl, #run-term, #run-x1, #run-x2, #run-x1o, #run-x2o, #run-done",
+      { opacity: 0 },
+    );
+    const row = (id, t) => tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.18 }, t);
+    const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.15 }, t);
+
+    // r1 the task
+    tl.fromTo("#run-task", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.05);
+    f.type(tl, "#run-tasktxt", A("r1", 0.18), { d: (T.r1.e - T.r1.s) * 0.75 });
+    show("#run-mtitle", A("r1", 0.8));
+    row("#run-m0", A("r1", 0.85));
+
+    // r2 round 1: the model asks for execute_bash
+    f.pop(tl, "#run-n1", A("r2"), { d: 0.3 });
+    f.pop(tl, "#run-llm", A("r2", 0.2), { d: 0.35 });
+    f.pop(tl, "#run-code", A("r2", 0.3), { d: 0.35 });
+    show("#run-go", A("r2", 0.5));
+    show("#run-c1", A("r2", 0.5));
+    row("#run-m1", A("r2", 0.55));
+
+    // r3 the code runs it: 42
+    tl.fromTo("#run-term", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, A("r3") - 0.1);
+    tl.set("#run-x1", { opacity: 1 }, A("r3") - 0.1);
+    tl.set("#run-x1o", { opacity: 1 }, A("r3", 0.6));
+    show("#run-back", A("r3", 0.65));
+    show("#run-b1", A("r3", 0.65));
+    row("#run-m2", A("r3", 0.7));
+
+    // r4 round 2: it sees 42 and asks for write_file
+    hide("#run-n1, #run-go, #run-back, #run-c1, #run-b1, #run-x1", A("r4") - 0.2);
+    f.pop(tl, "#run-n2", A("r4"), { d: 0.3 });
+    show("#run-go", A("r4", 0.5));
+    show("#run-c2", A("r4", 0.5));
+    row("#run-m3", A("r4", 0.55));
+    tl.set("#run-x2", { opacity: 1 }, A("r4", 0.7));
+    tl.set("#run-x2o", { opacity: 1 }, A("r4", 0.8));
+    show("#run-back", A("r4", 0.85));
+    show("#run-b2", A("r4", 0.85));
+    row("#run-m4", A("r4", 0.9));
+
+    // r5 round 3: nothing left to call
+    hide("#run-n2, #run-go, #run-c2", A("r5") - 0.2);
+    hide("#run-back, #run-b2", A("r5", 0.4));
+    f.pop(tl, "#run-n3", A("r5"), { d: 0.3 });
+    tl.to("#run-code, #run-term", { opacity: 0.25, duration: 0.3 }, A("r5", 0.6));
+
+    // r6 the answer; the loop ends
+    row("#run-m5", A("r6"));
+    hide("#run-term", A("r6", 0.4));
+    tl.fromTo("#run-done", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, A("r6", 0.5));
+
+    // r7 every assistant row was its own call
+    hide("#run-mtitle", A("r7", 0.45));
+    f.blur(tl, "#run-self", A("r7", 0.5));
+    tl.to(".run-m:not(.as)", { opacity: 0.3, duration: 0.3 }, A("r7", 0.5));
+    tl.fromTo(".run-m.as", { scale: 1 }, { scale: 1.04, duration: 0.3, ease: "back.out(2)", stagger: 0.18 }, A("r7", 0.55));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

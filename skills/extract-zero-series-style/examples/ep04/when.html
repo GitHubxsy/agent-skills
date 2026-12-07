@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #when-head {
+      left: 0;
+      top: 40px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .when-c {
+      top: 180px;
+      width: 770px;
+      height: 520px;
+      padding: 40px 46px;
+    }
+    .when-c .t {
+      font-weight: 900;
+      font-size: 60px;
+      line-height: 76px;
+      white-space: nowrap;
+    }
+    .when-c svg.ln {
+      left: 46px;
+      top: 150px;
+      width: 678px;
+      height: 200px;
+      stroke-width: 7;
+    }
+    .grad svg.ln {
+      stroke: #fff;
+    }
+    .when-v {
+      position: absolute;
+      left: 46px;
+      bottom: 40px;
+      height: 100px;
+      line-height: 92px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 50px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    #when-but {
+      position: absolute;
+      left: 0;
+      top: 740px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      font-weight: 900;
+      font-size: 50px;
+      white-space: nowrap;
+    }
+    .when-p {
+      height: 100px;
+      line-height: 92px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 50px;
+      background: #fff;
+    }
+    .when-p b {
+      color: #e5484d;
+    }
+  </style>
+  <div id="root" data-composition-id="when" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="when-head" class="h1">什么时候用 <span class="acc">SubAgent</span>？</div>
+
+      <div class="card when-c" id="when-c1" style="left: 150px">
+        <div class="t">步骤一环扣一环</div>
+        <svg class="ln" viewBox="0 0 678 200">
+          <path d="M150 100 H250 M410 100 H510" stroke-width="16" />
+          <circle class="w" cx="90" cy="100" r="62" /><circle class="w" cx="330" cy="100" r="62" /><circle class="w" cx="570" cy="100" r="62" />
+          <path d="M82 76 l14 -8 v64 M306 82 q24 -22 44 0 q10 18 -44 50 h52 M548 72 h44 l-26 26 q30 -2 28 22 q-6 24 -50 10" />
+        </svg>
+        <div class="when-v">一个 Agent 连着做</div>
+      </div>
+      <div class="card grad when-c" id="when-c2" style="left: 1000px">
+        <div class="t">相对独立，专业不同</div>
+        <svg class="ln" viewBox="0 0 678 200">
+          <rect x="10" y="40" width="180" height="130" rx="20" /><rect x="250" y="40" width="180" height="130" rx="20" /><rect x="490" y="40" width="180" height="130" rx="20" />
+          <path d="M50 90 h100 M50 126 h60 M290 90 h100 M290 126 h70 M530 90 h100 M530 126 h50" stroke-width="6" />
+        </svg>
+        <div class="when-v">派 <span class="acc">SubAgent</span></div>
+      </div>
+
+      <div id="when-but">
+        <div id="when-b0">别忘了，它是一次性的：</div>
+        <div class="when-p" id="when-b1"><b>✗</b> 彼此不能通信</div>
+        <div class="when-p" id="when-b2"><b>✗</b> 不记得上次</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":16.9,"g1":{"s":0.6,"e":3.36},"g2":{"s":3.75,"e":6.51},"g3":{"s":6.95,"e":10.83},"g4":{"s":11.22,"e":15.56}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#when-head, .when-c, .when-v, #when-but > *", { opacity: 0 });
+    f.blur(tl, "#when-head", A("g1", 0.05), { d: 0.25 });
+
+    // g2 chained steps: keep one agent
+    tl.fromTo("#when-c1", { opacity: 0, x: -120, rotation: -3 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("g2") - 0.1);
+    f.pop(tl, "#when-c1 .when-v", A("g2", 0.55), { d: 0.35 });
+    // g3 independent sub-tasks with different roles: delegate
+    tl.fromTo("#when-c2", { opacity: 0, x: 120, rotation: 3 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, A("g3") - 0.1);
+    f.pop(tl, "#when-c2 .when-v", A("g3", 0.75), { d: 0.35 });
+    // g4 but it is one-off
+    f.blur(tl, "#when-b0", A("g4", 0.1));
+    f.pop(tl, "#when-b1", A("g4", 0.5), { d: 0.3 });
+    f.pop(tl, "#when-b2", A("g4", 0.78), { d: 0.3 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["when"] = tl;
+  </script>
+</template>

@@ -1,0 +1,290 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #code-file {
+      left: 130px;
+      top: 110px;
+      width: 700px;
+      height: 760px;
+      overflow: hidden;
+    }
+    #code-fh {
+      height: 80px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 76px;
+      padding: 0 30px;
+    }
+    #code-clip {
+      position: absolute;
+      left: 0;
+      top: 84px;
+      width: 100%;
+      height: 668px;
+      overflow: hidden;
+    }
+    .code-e {
+      position: absolute;
+      left: 30px;
+      width: 632px;
+      height: 150px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 44px;
+      white-space: nowrap;
+      padding: 8px 14px;
+    }
+    .code-e span {
+      font-family: var(--font);
+    }
+    .code-e u {
+      text-decoration: none;
+      color: var(--accent);
+    }
+    #code-win {
+      position: absolute;
+      left: 16px;
+      top: 340px;
+      width: 660px;
+      height: 316px;
+      border: 6px solid var(--accent);
+      border-radius: 18px;
+    }
+    #code-wtag {
+      position: absolute;
+      right: 14px;
+      top: -6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 32px;
+      padding: 4px 18px;
+      border-radius: 0 0 12px 12px;
+    }
+    .code-fn {
+      left: 900px;
+      top: 130px;
+      width: 900px;
+    }
+    .code-fn b {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 76px;
+    }
+    .code-fn span {
+      display: block;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 64px;
+      color: var(--accent);
+    }
+    #code-llm {
+      left: 1540px;
+      top: 420px;
+      width: 260px;
+      height: 292px;
+      stroke-width: 6;
+    }
+    #code-llmname {
+      left: 1540px;
+      top: 720px;
+      width: 260px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 40px;
+    }
+    #code-x {
+      left: 860px;
+      top: 470px;
+      width: 660px;
+      height: 170px;
+      stroke-width: 6;
+    }
+    #code-xl {
+      left: 860px;
+      top: 650px;
+      width: 660px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 44px;
+    }
+    #code-sp {
+      left: 900px;
+      top: 380px;
+      width: 560px;
+      height: 400px;
+      padding: 24px 30px;
+    }
+    #code-sp b {
+      display: block;
+      font-weight: 900;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    #code-sp p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 46px;
+      white-space: nowrap;
+    }
+    #code-sp i {
+      display: block;
+      height: 22px;
+      border-radius: 8px;
+      background: var(--accent);
+      margin-top: 14px;
+    }
+    #code-fly {
+      left: 150px;
+      top: 538px;
+      width: 660px;
+      height: 316px;
+      border-radius: 18px;
+      background: var(--accent);
+    }
+    #code-to {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #code-say {
+      left: 260px;
+      top: 270px;
+      width: 1400px;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 110px;
+      white-space: nowrap;
+    }
+    #code-say s {
+      text-decoration: none;
+      color: #8a8f98;
+    }
+  </style>
+  <div id="root" data-composition-id="code" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="code-dim" class="abs" style="left: 0; top: 0">
+        <div id="code-file" class="card">
+          <div id="code-fh">agent_memory.md</div>
+          <div id="code-clip">
+            <div id="code-scroll" class="abs" style="left: 0; top: 0">
+              <div class="code-e" style="top: 16px">## 12-05 09:12<br />**Task:** <span>统计 Python 文件</span><br />**Result:** <span>共 42 个</span></div>
+              <div class="code-e" style="top: 176px">## 12-05 09:40<br />**Task:** <span>写一个 hello.py</span><br />**Result:** <span>已创建</span></div>
+              <div class="code-e" style="top: 336px">## 12-06 14:20<br />**Task:** <span>改 README 标题</span><br />**Result:** <span>已修改</span></div>
+              <div class="code-e" id="code-new" style="top: 496px"><u id="code-n1">## 12-07 10:02</u><br /><u id="code-n2">**Task:** <span>创建 launch-note.txt</span></u><br /><u id="code-n3">**Result:** <span>已创建</span></u></div>
+              <div class="code-e code-more" style="top: 656px">## 12-07 10:05<br />**Task:** <span>上一次做了什么？</span><br />**Result:** <span>创建了 launch-note</span></div>
+              <div class="code-e code-more" style="top: 816px">## 12-08 08:30<br />**Task:** <span>跑一下测试</span><br />**Result:** <span>全部通过</span></div>
+              <div class="code-e code-more" style="top: 976px">## 12-08 08:41<br />**Task:** <span>更新 README</span><br />**Result:** <span>已更新</span></div>
+            </div>
+            <div id="code-win"><div id="code-wtag">最近 50 行</div></div>
+          </div>
+        </div>
+
+        <div class="abs code-fn" id="code-save"><b>save_memory(task, result)</b><span>写入：追加到文件末尾</span></div>
+        <div class="abs code-fn" id="code-load"><b>load_memory()</b><span>读取：只要最近 50 行</span></div>
+
+        <svg id="code-llm" class="ln" viewBox="0 0 320 360">
+          <path d="M160 40 v-20" />
+          <circle class="k" cx="160" cy="14" r="9" />
+          <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+          <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+          <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+          <circle class="k" cx="125" cy="128" r="11" />
+          <circle class="k" cx="195" cy="128" r="11" />
+          <path d="M135 164 q25 22 50 0" />
+          <path d="M140 240 v30 M180 240 v30" />
+          <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+        </svg>
+        <div id="code-llmname" class="abs">大模型</div>
+
+        <svg id="code-x" class="ln" viewBox="0 0 660 170">
+          <path d="M0 85 H250 M410 85 H660" stroke-dasharray="4 18" />
+          <path d="M290 45 l80 80 M370 45 l-80 80" stroke="#e5484d" stroke-width="14" />
+        </svg>
+        <div id="code-xl" class="abs">文件放在那里，模型<span style="color: #e5484d">看不到</span></div>
+
+        <div id="code-sp" class="card">
+          <b>system prompt</b>
+          <p>You are a helpful assistant.</p>
+          <p class="acc">Previous context:</p>
+          <i id="code-b1" style="width: 92%"></i><i id="code-b2" style="width: 78%"></i><i id="code-b3" style="width: 86%"></i><i id="code-b4" style="width: 60%"></i>
+        </div>
+        <div id="code-fly" class="abs"></div>
+        <svg id="code-to" class="ln" viewBox="0 0 1920 1080">
+          <g id="code-arr"><path class="a" d="M1466 580 H1524" /><path class="af" d="M1538 580 l-22 -13 v26 z" /></g>
+        </svg>
+      </div>
+
+      <div id="code-say" class="card">
+        <div id="code-s1"><s>记忆 ≠ 模型自己长出来的</s></div>
+        <div id="code-s2">记忆 = <span class="acc">外部历史</span>，重新放回上下文</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":33.43,"c1":{"s":0.6,"e":3.67},"c2":{"s":3.95,"e":6.63},"c3":{"s":7.02,"e":11.65},"c4":{"s":12.08,"e":17.1},"c5":{"s":17.49,"e":21.12},"c6":{"s":21.58,"e":26.21},"c7":{"s":26.59,"e":29.09},"c8":{"s":29.42,"e":32}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#code-save, #code-load, #code-n1, #code-n2, #code-n3, .code-more, #code-win, #code-llm, #code-llmname, #code-x, #code-xl, #code-sp, #code-sp i, #code-fly, #code-arr, #code-say, #code-s1, #code-s2", { opacity: 0 });
+
+    // c1, c2 writing: time, task, result appended at the end
+    tl.fromTo("#code-file", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    f.slide(tl, "#code-save", A("c1", 0.35), { x: 60, d: 0.4 });
+    tl.set("#code-n1", { opacity: 1 }, A("c2", 0.12));
+    tl.set("#code-n2", { opacity: 1 }, A("c2", 0.32));
+    tl.set("#code-n3", { opacity: 1 }, A("c2", 0.5));
+    tl.fromTo("#code-new", { backgroundColor: "rgba(108,115,238,0.22)" }, { backgroundColor: "rgba(108,115,238,0)", duration: 1.2, ease: "power1.in", immediateRender: false }, A("c2", 0.12));
+    tl.to("#code-new u", { color: "#111111", duration: 0.4 }, A("c2", 1) + 0.2);
+
+    // c3 reading: only the last 50 lines
+    f.out(tl, "#code-save", A("c3") - 0.1, { d: 0.2 });
+    f.slide(tl, "#code-load", A("c3", 0.3), { x: 60, d: 0.4 });
+    tl.fromTo("#code-win", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, A("c3", 0.7));
+
+    // c4 the file keeps growing; the window stays at the end
+    tl.set(".code-more", { opacity: 1, stagger: 0.5 }, A("c4", 0.42));
+    tl.to("#code-scroll", { y: -480, duration: 1.5, ease: "steps(3)" }, A("c4", 0.42));
+
+    // c5 the file alone does nothing for the model
+    f.out(tl, "#code-load", A("c5") - 0.1, { d: 0.2 });
+    tl.fromTo("#code-llm, #code-llmname", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("c5", 0.1));
+    tl.fromTo("#code-x", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, A("c5", 0.5));
+    f.blur(tl, "#code-xl", A("c5", 0.55));
+
+    // c6 what works: the script carries the window into the system prompt
+    f.out(tl, "#code-x, #code-xl", A("c6") - 0.05, { d: 0.2 });
+    tl.fromTo("#code-sp", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, A("c6", 0.3));
+    tl.fromTo("#code-fly", { opacity: 0.55, x: 0, y: 0, scaleX: 1, scaleY: 1 }, { opacity: 0.55, x: 720, y: -100, scaleX: 0.78, scaleY: 0.5, duration: 0.55, ease: "power2.inOut", immediateRender: false }, A("c6", 0.55));
+    tl.to("#code-fly", { opacity: 0, duration: 0.15 }, A("c6", 0.55) + 0.55);
+    tl.set("#code-sp i", { opacity: 1, stagger: 0.06 }, A("c6", 0.55) + 0.55);
+    tl.fromTo("#code-arr", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("c6", 0.9));
+
+    // c7, c8 the point
+    tl.to("#code-dim", { opacity: 0.18, filter: "blur(6px)", duration: 0.35, ease: "power2.out" }, A("c7") - 0.1);
+    tl.fromTo("#code-say", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, A("c7") - 0.05);
+    f.blur(tl, "#code-s1", A("c7", 0.2));
+    f.blur(tl, "#code-s2", A("c8", 0.1));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["code"] = tl;
+  </script>
+</template>

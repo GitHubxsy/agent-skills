@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .how-r {
+      position: absolute;
+      left: 300px;
+      width: 760px;
+      height: 48px;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 48px;
+      white-space: nowrap;
+    }
+    .how-r span {
+      font-family: var(--font);
+    }
+    .how-r.s {
+      background: var(--ink);
+      color: #fff;
+    }
+    .how-r.o {
+      background: #dfe3ea;
+    }
+    .how-r.n {
+      background: var(--sky);
+    }
+    #how-sum {
+      top: 136px;
+      height: 104px;
+      background: var(--accent);
+      color: #fff;
+      line-height: 52px;
+      font-family: var(--font);
+      font-size: 30px;
+    }
+    #how-ack {
+      top: 248px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+    }
+    .how-lbl {
+      left: 1110px;
+      font-weight: 900;
+      font-size: 46px;
+      line-height: 62px;
+      white-space: nowrap;
+    }
+    .how-lbl small {
+      display: block;
+      font-size: 36px;
+      font-weight: 700;
+      color: #555;
+    }
+    #how-br {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #how-motto {
+      left: 1110px;
+      top: 560px;
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 104px;
+      white-space: nowrap;
+    }
+    #how-cnt {
+      left: 80px;
+      top: 620px;
+      width: 200px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 56px;
+    }
+    #how-cnt b {
+      display: block;
+      font-size: 90px;
+      line-height: 100px;
+      color: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="how" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="how-r s" id="how-sys" style="top: 80px">system</div>
+      <div class="how-r o how-old" style="top: 136px">user: <span>最初的任务</span></div>
+      <div class="how-r o how-old" style="top: 192px">assistant: bash</div>
+      <div class="how-r o how-old" style="top: 248px">tool: <span>200 行文件列表</span></div>
+      <div class="how-r o how-old" style="top: 304px">assistant: read_file</div>
+      <div class="how-r o how-old" style="top: 360px">tool: <span>500 行文件内容</span></div>
+      <div class="how-r o how-old" style="top: 416px">assistant: grep</div>
+      <div class="how-r o how-old" style="top: 472px">tool: <span>300 行搜索结果</span></div>
+      <div class="how-r o how-old" style="top: 528px">assistant: write_file ✓</div>
+      <div id="how-recent" class="abs" style="left: 0; top: 0">
+        <div class="how-r n" style="top: 584px">assistant: read <span>验证</span></div>
+        <div class="how-r n" style="top: 640px">tool: <span>文件内容</span></div>
+        <div class="how-r n" style="top: 696px">assistant: <span>准备最后总结</span></div>
+        <div class="how-r n" style="top: 752px">user: <span>当前操作</span></div>
+      </div>
+      <div class="how-r" id="how-sum">摘要：找到 42 个 Python 文件，统计了行数，<br />最长的是 utils.py（350 行）……</div>
+      <div class="how-r" id="how-ack">assistant: 明白了，我继续。</div>
+
+      <svg id="how-br" class="ln" viewBox="0 0 1920 1080">
+        <path id="how-b1" class="a" d="M1076 140 h14 a10 10 0 0 1 10 10 V560 a10 10 0 0 1 -10 10 h-14" />
+        <path id="how-b2" d="M1076 310 h14 a10 10 0 0 1 10 10 V510 a10 10 0 0 1 -10 10 h-14" />
+      </svg>
+      <div class="abs how-lbl" id="how-l1" style="top: 66px">← 永远保留</div>
+      <div class="abs how-lbl acc" id="how-l2" style="top: 300px">旧消息<small>交给模型，总结成摘要</small></div>
+      <div class="abs how-lbl" id="how-l3" style="top: 366px">最近 4 条<small>原样保留</small></div>
+      <div class="abs how-lbl acc" id="how-l4" style="top: 150px">← 一段摘要</div>
+
+      <div id="how-cnt" class="abs">30 条<b>↓</b>7 条</div>
+      <div id="how-motto" class="abs">记住<span class="acc">要点</span><br />忘掉<span class="acc">细节</span><br />保留<span class="acc">现场</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":19.93,"b1":{"s":0.6,"e":2.81},"b2":{"s":3.19,"e":5.8},"b3":{"s":6.18,"e":9.65},"b4":{"s":10.04,"e":14.34},"b5":{"s":14.72,"e":18.5}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".how-r, #how-b1, #how-b2, .how-lbl, #how-cnt, #how-motto", { opacity: 0 });
+
+    // b1 the whole history
+    tl.fromTo(".how-r:not(#how-sum):not(#how-ack)", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out", stagger: 0.07 }, A("b1", 0.1));
+    // b2 the system prompt always stays
+    f.blur(tl, "#how-l1", A("b2", 0.5));
+    tl.fromTo("#how-sys", { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.15 }, { scale: 1, duration: 0.2 }] }, A("b2", 0.5));
+    // b3 old messages go to the model and come back as one summary
+    tl.fromTo("#how-b1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("b3", 0.1));
+    f.blur(tl, "#how-l2", A("b3", 0.15));
+    const fold = A("b3", 0.72);
+    tl.to(".how-old", { opacity: 0, scaleY: 0.1, transformOrigin: "50% 0%", duration: 0.35, ease: "power3.in", stagger: 0.02 }, fold);
+    tl.to("#how-b1, #how-l2", { opacity: 0, duration: 0.2 }, fold);
+    tl.to("#how-recent", { y: -280, duration: 0.5, ease: "power3.inOut" }, fold + 0.15);
+    tl.fromTo("#how-sum, #how-ack", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)", stagger: 0.1 }, fold + 0.4);
+    f.blur(tl, "#how-l4", fold + 0.6);
+    // b4 the last four stay exactly as they were
+    tl.fromTo("#how-b2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("b4", 0.05));
+    f.blur(tl, "#how-l3", A("b4", 0.1));
+    // b5 thirty become seven
+    f.pop(tl, "#how-cnt", A("b5") - 0.1, { d: 0.35 });
+    f.blur(tl, "#how-motto", A("b5", 0.28), { d: 0.25 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["how"] = tl;
+  </script>
+</template>

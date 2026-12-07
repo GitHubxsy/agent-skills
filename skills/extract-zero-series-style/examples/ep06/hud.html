@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hud-wrap {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #hud-bar {
+      position: absolute;
+      left: 40px;
+      top: 1014px;
+      width: 1840px;
+      height: 40px;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      overflow: hidden;
+    }
+    #hud-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--grey);
+      transform-origin: 0 50%;
+    }
+    .hud-ch {
+      position: absolute;
+      top: 0;
+      height: 32px;
+      line-height: 31px;
+      text-align: center;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .hud-tick {
+      position: absolute;
+      top: 8px;
+      width: 3px;
+      height: 16px;
+      background: var(--ink);
+    }
+    #hud-run {
+      position: absolute;
+      left: 40px;
+      top: 962px;
+      width: 0;
+      height: 0;
+    }
+    #hud-knob {
+      position: absolute;
+      left: -9px;
+      top: 50px;
+      width: 18px;
+      height: 44px;
+      border: 4px solid var(--ink);
+      border-radius: 9px;
+      background: #fff;
+    }
+    #hud-run svg {
+      left: -24px;
+      top: 0;
+      width: 48px;
+      height: 54px;
+      stroke-width: 6;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
+    <div id="hud-wrap">
+      <div id="hud-bar">
+        <div id="hud-fill"></div>
+        <div id="hud-labels"></div>
+      </div>
+      <div id="hud-run">
+        <div id="hud-knob"></div>
+        <svg class="ln" viewBox="0 0 96 108">
+          <path d="M48 8 v14" />
+          <circle class="k" cx="48" cy="7" r="6" />
+          <circle class="w" cx="48" cy="44" r="24" />
+          <circle class="k" cx="40" cy="42" r="3.5" />
+          <circle class="k" cx="57" cy="42" r="3.5" />
+          <path d="M42 53 q7 6 13 0" />
+          <path class="w" d="M34 66 q14 -6 28 0 l3 22 h-34 z" />
+          <g id="hud-legA">
+            <path d="M40 88 l-8 16 M56 88 l10 14" />
+            <path d="M33 72 l-12 10 M63 72 l12 -8" />
+          </g>
+          <g id="hud-legB">
+            <path d="M40 88 l6 17 M56 88 l-3 17" />
+            <path d="M33 72 l-8 -8 M63 72 l10 10" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"start":7.77,"total":166.1,"chapters":[{"name":"问题","start":7.77,"dur":24.97},{"name":"出路","start":32.73,"dur":22.2},{"name":"原理","start":54.93,"dur":19.93},{"name":"代码","start":74.87,"dur":27.5},{"name":"跑一遍","start":102.37,"dur":19.8},{"name":"丢信息？","start":122.17,"dur":17.43},{"name":"预告","start":139.6,"dur":26.5}]}/*/T*/;
+    const W = 1832;
+    const span = T.total - T.start;
+    const labels = document.getElementById("hud-labels");
+    T.chapters.forEach((c, i) => {
+      const x = ((c.start - T.start) / span) * W;
+      const w = (c.dur / span) * W;
+      const d = document.createElement("div");
+      d.className = "hud-ch";
+      d.style.left = x + "px";
+      d.style.width = w + "px";
+      d.textContent = c.name;
+      labels.appendChild(d);
+      if (i) {
+        const k = document.createElement("div");
+        k.className = "hud-tick";
+        k.style.left = x - 1 + "px";
+        labels.appendChild(k);
+      }
+    });
+    tl.set("#hud-wrap", { opacity: 1 }, T.start);
+    tl.fromTo("#hud-fill", { scaleX: 0 }, { scaleX: 1, duration: span, ease: "none" }, T.start);
+    tl.fromTo("#hud-run", { x: 0 }, { x: W + 8, duration: span, ease: "none" }, T.start);
+    // two-pose walk, a step every 0.3 s
+    gsap.set("#hud-legB", { opacity: 0 });
+    for (let t = T.start, i = 0; t < T.total; t += 0.3, i++) {
+      tl.set("#hud-legA", { opacity: i % 2 ? 0 : 1 }, t);
+      tl.set("#hud-legB", { opacity: i % 2 ? 1 : 0 }, t);
+    }
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

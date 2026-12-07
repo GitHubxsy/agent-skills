@@ -1,0 +1,229 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #plan-head {
+      left: 0;
+      top: 60px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .plan-n {
+      top: 240px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 42px;
+      line-height: 56px;
+      text-align: center;
+    }
+    .plan-n small {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 40px;
+      color: var(--accent);
+    }
+    .plan-n i {
+      position: absolute;
+      left: -22px;
+      top: -22px;
+      width: 60px;
+      height: 60px;
+      border-radius: 30px;
+      background: var(--ink);
+      color: #fff;
+      font-style: normal;
+      font-size: 36px;
+      line-height: 58px;
+    }
+    #plan-n1 {
+      left: 100px;
+      width: 360px;
+    }
+    #plan-n2 {
+      left: 540px;
+      width: 400px;
+    }
+    #plan-n3 {
+      left: 1440px;
+      width: 380px;
+    }
+    #plan-loop {
+      left: 1020px;
+      top: 210px;
+      width: 340px;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 40px;
+      background: #e9ebf0;
+      border-style: dashed;
+    }
+    #plan-loop svg.ln {
+      position: static;
+      width: 110px;
+      height: 110px;
+      stroke-width: 9;
+    }
+    #plan-same {
+      left: 1020px;
+      top: 462px;
+      width: 340px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 32px;
+      color: #555;
+    }
+    #plan-file {
+      left: 720px;
+      top: 610px;
+      width: 480px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 30px;
+    }
+    #plan-file svg.ln {
+      position: static;
+      flex: none;
+      width: 110px;
+      height: 130px;
+      stroke-width: 6;
+    }
+    #plan-file b {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 33px;
+    }
+    #plan-file span {
+      display: block;
+      font-weight: 700;
+      font-size: 28px;
+      white-space: nowrap;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+    #plan-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    .plan-rw {
+      font-weight: 900;
+      font-size: 44px;
+      color: var(--accent);
+    }
+    .plan-no {
+      font-weight: 900;
+      font-size: 48px;
+      color: #8a8f98;
+      white-space: nowrap;
+    }
+    .plan-no::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      height: 6px;
+      background: #e5484d;
+      border-radius: 3px;
+    }
+  </style>
+  <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="plan-head" class="h1">只加<span class="acc">三处</span>，其余不变</div>
+
+      <svg id="plan-arrows" class="ln" viewBox="0 0 1920 1080">
+        <g id="plan-a1"><path d="M464 330 H522" /><path class="k" d="M536 330 l-22 -13 v26 z" /></g>
+        <g id="plan-a2"><path d="M944 330 H1002" /><path class="k" d="M1016 330 l-22 -13 v26 z" /></g>
+        <g id="plan-a3"><path d="M1364 330 H1422" /><path class="k" d="M1436 330 l-22 -13 v26 z" /></g>
+        <g id="plan-ar"><path class="a" d="M716 715 H300 a20 20 0 0 1 -20 -20 V440" /><path class="af" d="M280 426 l-13 22 h26 z" /></g>
+        <g id="plan-aw"><path class="a" d="M1630 424 V695 a20 20 0 0 1 -20 20 H1218" /><path class="af" d="M1204 715 l22 -13 v26 z" /></g>
+      </svg>
+
+      <div id="plan-loopwrap" class="abs" style="left: 0; top: 0">
+        <div id="plan-loop" class="card">
+          <svg class="ln" viewBox="0 0 150 150">
+            <path d="M118 62 A46 46 0 0 0 36 50" />
+            <path d="M32 88 A46 46 0 0 0 114 100" />
+            <path class="k" d="M22 30 L26 66 L58 50 Z" />
+            <path class="k" d="M128 120 L124 84 L92 100 Z" />
+          </svg>
+          工具 + 循环
+        </div>
+        <div id="plan-same" class="abs">和第一期一模一样</div>
+      </div>
+
+      <div id="plan-n1" class="card plan-n"><i>1</i>启动时读记忆<small>load_memory()</small></div>
+      <div id="plan-n2" class="card plan-n"><i>2</i>历史放进提示词<small>system prompt</small></div>
+      <div id="plan-n3" class="card plan-n"><i>3</i>结束后写回文件<small>save_memory()</small></div>
+
+      <div id="plan-file" class="card">
+        <svg class="ln" viewBox="0 0 110 130">
+          <path class="w" d="M12 8 h58 l28 28 v86 h-86 z" />
+          <path d="M70 8 v28 h28" />
+          <path class="a" d="M30 62 h50 M30 82 h50 M30 102 h30" />
+        </svg>
+        <div><b>agent_memory.md</b><span id="plan-md">一个 Markdown 文件</span></div>
+      </div>
+      <div class="abs plan-rw" id="plan-r" style="left: 300px; top: 640px">读</div>
+      <div class="abs plan-rw" id="plan-w" style="left: 1560px; top: 640px">写</div>
+      <div class="abs plan-no" id="plan-no1" style="left: 420px; top: 770px">数据库</div>
+      <div class="abs plan-no" id="plan-no2" style="left: 1270px; top: 770px">向量检索</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":24.5,"a1":{"s":0.6,"e":2.45},"a2":{"s":2.89,"e":5.24},"a3":{"s":5.63,"e":8.3},"a4":{"s":8.76,"e":11.8},"a5":{"s":12.25,"e":16.45},"a6":{"s":16.84,"e":19.59},"a7":{"s":20.03,"e":23.39}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#plan-head, #plan-arrows g, .plan-n, #plan-file, #plan-md, .plan-rw, .plan-no, #plan-same", { opacity: 0 });
+    const arrow = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+
+    // a1 the loop from episode one, untouched
+    tl.fromTo("#plan-loopwrap", { opacity: 0, x: -230, scale: 0.6, transformOrigin: "1190px 330px" }, { opacity: 1, x: -230, scale: 1.25, duration: 0.45, ease: "back.out(1.5)" }, A("a1") - 0.1);
+    f.blur(tl, "#plan-same", A("a1", 0.6));
+    // a2 it steps aside: three things get added around it
+    tl.to("#plan-loopwrap", { x: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, A("a2") - 0.1);
+    f.blur(tl, "#plan-head", A("a2", 0.5), { d: 0.25 });
+
+    // a3..a5 one at a time
+    f.pop(tl, "#plan-n1", A("a3", 0.3), { d: 0.4 });
+    f.pop(tl, "#plan-n2", A("a4", 0.3), { d: 0.4 });
+    arrow("#plan-a1", A("a4", 0.3) + 0.2);
+    arrow("#plan-a2", A("a4", 0.75));
+    arrow("#plan-a3", A("a5", 0.2));
+    f.pop(tl, "#plan-n3", A("a5", 0.3), { d: 0.4 });
+
+    // a6 the file both ends touch
+    tl.fromTo("#plan-file", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("a6", 0.1));
+    arrow("#plan-ar", A("a6", 0.55));
+    f.pop(tl, "#plan-r", A("a6", 0.55), { d: 0.3 });
+    arrow("#plan-aw", A("a6", 0.8));
+    f.pop(tl, "#plan-w", A("a6", 0.8), { d: 0.3 });
+
+    // a7 nothing fancy
+    f.pop(tl, "#plan-no1", A("a7", 0.08), { d: 0.3 });
+    f.pop(tl, "#plan-no2", A("a7", 0.36), { d: 0.3 });
+    f.blur(tl, "#plan-md", A("a7", 0.68));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["plan"] = tl;
+  </script>
+</template>

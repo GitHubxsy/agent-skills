@@ -1,0 +1,167 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #gaps-head {
+      left: 0;
+      top: 56px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .gaps-cell {
+      width: 780px;
+      height: 310px;
+    }
+    .gaps-cell svg.ln {
+      left: 0;
+      top: 20px;
+      width: 280px;
+      height: 280px;
+      stroke-width: 6;
+    }
+    .gaps-t {
+      position: absolute;
+      left: 310px;
+      top: 78px;
+      font-weight: 900;
+      font-size: 54px;
+      white-space: nowrap;
+    }
+    .gaps-next {
+      position: absolute;
+      left: 310px;
+      top: 176px;
+      height: 76px;
+      line-height: 68px;
+      padding: 0 26px;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 36px;
+      white-space: nowrap;
+    }
+    #gaps-rm {
+      position: absolute;
+      left: 22px;
+      top: 92px;
+      width: 236px;
+      height: 130px;
+      border: 5px solid var(--ink);
+      border-radius: 20px;
+      background: #15171c;
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 120px;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="gaps" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="gaps-head" class="h1">这个极简 Agent，<span class="acc">还缺什么？</span></div>
+
+      <!-- no memory across runs: a goldfish -->
+      <div class="abs gaps-cell" id="gaps-c1" style="left: 150px; top: 200px">
+        <svg class="ln" viewBox="0 0 280 280">
+          <path class="w" d="M70 40 h140 q-10 22 14 40 a104 104 0 1 1 -168 0 q24 -18 14 -40 z" />
+          <path class="a" d="M52 122 q22 -12 44 0 t44 0 t44 0 t44 0" />
+          <g id="gaps-fish">
+            <path class="af" d="M104 178 q34 -34 72 0 q-38 34 -72 0 z" />
+            <path class="af" d="M178 178 l34 -24 v48 z" />
+            <circle cx="124" cy="172" r="6" fill="#fff" stroke="none" />
+          </g>
+          <circle cx="96" cy="150" r="7" stroke-width="4" />
+          <circle cx="82" cy="128" r="5" stroke-width="4" />
+        </svg>
+        <div class="gaps-t">没有跨次记忆</div>
+        <div class="gaps-next">→ 第二篇 Memory</div>
+      </div>
+
+      <!-- context fills up -->
+      <div class="abs gaps-cell" id="gaps-c2" style="left: 990px; top: 200px">
+        <svg class="ln" viewBox="0 0 280 280">
+          <rect class="w" x="70" y="50" width="140" height="210" rx="18" />
+          <g id="gaps-stack">
+            <rect class="af" x="84" y="222" width="112" height="26" rx="8" />
+            <rect class="af" x="84" y="190" width="112" height="26" rx="8" />
+            <rect class="af" x="84" y="158" width="112" height="26" rx="8" />
+            <rect class="af" x="84" y="126" width="112" height="26" rx="8" />
+            <rect class="af" x="84" y="94" width="112" height="26" rx="8" />
+            <rect class="af" x="84" y="62" width="112" height="26" rx="8" />
+            <rect x="84" y="24" width="112" height="26" rx="8" fill="#e5484d" stroke="none" transform="rotate(-14 140 37)" />
+          </g>
+        </svg>
+        <div class="gaps-t">上下文会被撑满</div>
+        <div class="gaps-next">→ 第六篇 上下文压缩</div>
+      </div>
+
+      <!-- tools are hard-coded: locked -->
+      <div class="abs gaps-cell" id="gaps-c3" style="left: 150px; top: 540px">
+        <svg class="ln" viewBox="0 0 280 280">
+          <rect class="w" x="14" y="150" width="76" height="76" rx="12" />
+          <rect class="w" x="102" y="150" width="76" height="76" rx="12" />
+          <rect class="w" x="190" y="150" width="76" height="76" rx="12" />
+          <path d="M34 150 v-22 a18 18 0 0 1 36 0 v22 M122 150 v-22 a18 18 0 0 1 36 0 v22 M210 150 v-22 a18 18 0 0 1 36 0 v22" />
+          <circle class="k" cx="52" cy="182" r="8" />
+          <circle class="k" cx="140" cy="182" r="8" />
+          <circle class="k" cx="228" cy="182" r="8" />
+          <path d="M52 186 v18 M140 186 v18 M228 186 v18" />
+        </svg>
+        <div class="gaps-t">工具是硬编码的</div>
+        <div class="gaps-next">→ 第三篇 Skills 与 MCP</div>
+      </div>
+
+      <!-- no rules -->
+      <div class="abs gaps-cell" id="gaps-c4" style="left: 990px; top: 540px">
+        <svg class="ln" viewBox="0 0 280 280">
+          <g id="gaps-warn">
+            <path d="M214 30 l52 90 h-104 z" fill="#ffd84d" />
+            <path d="M214 62 v28" />
+            <circle class="k" cx="214" cy="104" r="5" />
+          </g>
+        </svg>
+        <div id="gaps-rm">rm -rf /</div>
+        <div class="gaps-t">没有行为约束</div>
+        <div class="gaps-next">→ 第七篇 安全与权限</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":19.77,"g1":{"s":0.6,"e":3.38},"g2":{"s":3.77,"e":5.67},"g3":{"s":6.11,"e":8.73},"g4":{"s":9.18,"e":11.79},"g5":{"s":12.23,"e":15.17},"g6":{"s":15.55,"e":18.65}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".gaps-cell, .gaps-next, #gaps-stack > *, #gaps-warn", { opacity: 0 });
+    f.blur(tl, "#gaps-head", A("g1"), { d: 0.25 });
+
+    // g2 the goldfish swims a lap and forgets
+    f.slide(tl, "#gaps-c1", A("g2") - 0.1, { x: -80 });
+    tl.fromTo("#gaps-fish", { x: 30 }, { x: -34, duration: 1.4, ease: "sine.inOut" }, A("g2"));
+    tl.to("#gaps-fish", { x: 20, duration: 1.4, ease: "sine.inOut" }, A("g2") + 1.4);
+
+    // g3 the stack fills until one more does not fit
+    f.slide(tl, "#gaps-c2", A("g3") - 0.1, { x: 80 });
+    tl.set("#gaps-stack > *", { opacity: 1, stagger: 0.3 }, A("g3", 0.15));
+
+    // g4 locked tools
+    f.slide(tl, "#gaps-c3", A("g4") - 0.1, { x: -80 });
+    tl.fromTo("#gaps-c3 svg", { rotation: -5 }, { rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.35)" }, A("g4", 0.35));
+
+    // g5 nothing stops it
+    f.slide(tl, "#gaps-c4", A("g5") - 0.1, { x: 80 });
+    tl.fromTo("#gaps-warn", { opacity: 0, scale: 0.3, transformOrigin: "214px 80px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, A("g5", 0.55));
+
+    // g6 each gap is a later episode
+    f.pop(tl, ".gaps-next", A("g6", 0.15), { d: 0.35, stagger: 0.4 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["gaps"] = tl;
+  </script>
+</template>

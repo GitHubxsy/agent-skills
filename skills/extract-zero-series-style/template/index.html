@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      :root {
+        --ground: #edf3f9;
+        --ink: #111111;
+        --accent: #6c73ee;
+        --accent-soft: #c9cdfb;
+        --sky: #bfe0fb;
+        --grey: #bdbdbd;
+        --card-grad: linear-gradient(135deg, #6f9ff0 0%, #7b6ff0 100%);
+        --font: "Noto Sans SC", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      /* shared doodle kit: black outline, white fill, rounded */
+      .stage {
+        position: absolute;
+        inset: 0;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .abs {
+        position: absolute;
+      }
+      .card {
+        position: absolute;
+        background: #fff;
+        border: 4px solid var(--ink);
+        border-radius: 30px;
+      }
+      .card.grad {
+        background: var(--card-grad);
+        border-color: transparent;
+        color: #fff;
+      }
+      .h1 {
+        position: absolute;
+        font-weight: 900;
+        font-size: 84px;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .h2 {
+        position: absolute;
+        font-weight: 900;
+        font-size: 56px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .lbl {
+        position: absolute;
+        font-weight: 700;
+        font-size: 34px;
+        white-space: nowrap;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-weight: 700;
+      }
+      .acc {
+        color: var(--accent);
+      }
+      svg.ln {
+        position: absolute;
+        overflow: visible;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      svg.ln .w {
+        fill: #fff;
+      }
+      svg.ln .k {
+        fill: var(--ink);
+        stroke: none;
+      }
+      svg.ln .a {
+        stroke: var(--accent);
+      }
+      svg.ln .af {
+        fill: var(--accent);
+        stroke: none;
+      }
+    </style>
+    <script>
+      // Small seek-safe helpers shared by every scene.
+      window.fx = {
+        // pop: scale in with a playful settle
+        pop(tl, sel, t, o = {}) {
+          tl.fromTo(
+            sel,
+            { opacity: 0, scale: o.from ?? 0.6 },
+            { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: o.ease ?? "back.out(1.7)", stagger: o.stagger ?? 0 },
+            t,
+          );
+        },
+        // blur-in: for titles, no travel
+        blur(tl, sel, t, o = {}) {
+          tl.fromTo(
+            sel,
+            { opacity: 0, filter: "blur(10px)" },
+            { opacity: 1, filter: "blur(0px)", duration: o.d ?? 0.22, ease: "power2.out", stagger: o.stagger ?? 0 },
+            t,
+          );
+        },
+        // slide in from an offset
+        slide(tl, sel, t, o = {}) {
+          tl.fromTo(
+            sel,
+            { opacity: 0, x: o.x ?? 0, y: o.y ?? 0 },
+            { opacity: 1, x: 0, y: 0, duration: o.d ?? 0.5, ease: o.ease ?? "expo.out", stagger: o.stagger ?? 0 },
+            t,
+          );
+        },
+        out(tl, sel, t, o = {}) {
+          tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: o.d ?? 0.2, ease: "power2.in", ...(o.to || {}) }, t);
+        },
+        // draw an svg stroke
+        draw(tl, sel, t, o = {}) {
+          document.querySelectorAll(sel).forEach((p) => {
+            const n = p.getTotalLength();
+            gsap.set(p, { strokeDasharray: n, strokeDashoffset: n, opacity: 0 });
+            tl.set(p, { opacity: 1 }, t);
+            tl.to(p, { strokeDashoffset: 0, duration: o.d ?? 0.5, ease: o.ease ?? "power2.inOut" }, t);
+          });
+        },
+        // type text one character at a time
+        type(tl, sel, t, o = {}) {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          const chars = [...el.textContent];
+          el.textContent = "";
+          const spans = chars.map((c) => {
+            const s = document.createElement("span");
+            s.textContent = c;
+            s.style.opacity = 0;
+            el.appendChild(s);
+            return s;
+          });
+          const per = o.per ?? Math.min(0.06, (o.d ?? 1) / chars.length);
+          tl.set(spans, { opacity: 1, stagger: per }, t);
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10" data-total-dur
+      data-width="1920"
+      data-height="1080"
+    >
+      <!--HOSTS--><!--/HOSTS-->
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html"
+        data-start="0" data-duration="10" data-total-dur data-track-index="2" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index:20"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="10" data-total-dur data-track-index="3" data-track-kind="captions"
+        data-width="1920" data-height="1080" style="z-index:21"></div>
+      <audio id="vo" class="clip" src="assets/narration.wav" data-start="0" data-duration="10" data-total-dur
+        data-track-index="4" data-volume="0.71"></audio>
+      <!--MUSIC--><!--/MUSIC-->
+      <!--SFX--><!--/SFX-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

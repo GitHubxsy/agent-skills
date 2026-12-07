@@ -1,0 +1,249 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #outro-board {
+      left: 130px;
+      top: 50px;
+      width: 1240px;
+      height: 790px;
+      background: #0e0f11;
+      border: 8px solid #fff;
+      box-shadow: 0 0 0 7px var(--ink);
+      overflow: hidden;
+    }
+    #outro-tray {
+      left: 170px;
+      top: 852px;
+      width: 1160px;
+      height: 22px;
+      background: #fff;
+      border: 5px solid var(--ink);
+      border-radius: 6px;
+    }
+    #outro-chalkstick {
+      left: 260px;
+      top: 838px;
+      width: 70px;
+      height: 16px;
+      background: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 4px;
+    }
+    .outro-ch {
+      position: absolute;
+      color: #f6f6f2;
+      font-weight: 900;
+      white-space: nowrap;
+      filter: url(#outro-chalk);
+    }
+    #outro-sum {
+      left: 0;
+      top: 250px;
+      width: 1224px;
+      text-align: center;
+      font-size: 170px;
+      line-height: 200px;
+      letter-spacing: 0.06em;
+    }
+    #outro-ul {
+      left: 0;
+      top: 0;
+      stroke: #f6f6f2;
+      stroke-width: 12;
+      filter: url(#outro-chalk);
+    }
+    .outro-row {
+      left: 110px;
+      font-size: 72px;
+      line-height: 110px;
+    }
+    .outro-row i {
+      font-style: normal;
+      color: #aab0ff;
+    }
+    #outro-q {
+      left: 110px;
+      top: 40px;
+      font-size: 54px;
+      line-height: 80px;
+      font-weight: 700;
+    }
+    #outro-also {
+      left: 110px;
+      top: 610px;
+      font-size: 44px;
+      line-height: 64px;
+      font-weight: 700;
+    }
+    #outro-next1 {
+      left: 0;
+      top: 190px;
+      width: 1224px;
+      text-align: center;
+      font-size: 64px;
+    }
+    #outro-next2 {
+      left: 0;
+      top: 300px;
+      width: 1224px;
+      text-align: center;
+      font-size: 140px;
+      line-height: 180px;
+      color: #aab0ff;
+    }
+    #outro-next3 {
+      left: 0;
+      top: 500px;
+      width: 1224px;
+      text-align: center;
+      font-size: 64px;
+    }
+    #outro-end1 {
+      left: 0;
+      top: 200px;
+      width: 1224px;
+      text-align: center;
+      font-size: 120px;
+      line-height: 150px;
+    }
+    #outro-end2 {
+      left: 0;
+      top: 370px;
+      width: 1224px;
+      text-align: center;
+      font-size: 120px;
+      line-height: 150px;
+    }
+    #outro-end3 {
+      left: 0;
+      top: 590px;
+      width: 1224px;
+      text-align: center;
+      font-size: 56px;
+      font-weight: 700;
+    }
+    #outro-mascot {
+      left: 1420px;
+      top: 300px;
+      width: 400px;
+      height: 560px;
+      stroke-width: 8;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div class="stage">
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <filter id="outro-chalk" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.25" result="m" />
+            <feComposite in="SourceGraphic" in2="m" operator="in" />
+          </filter>
+        </defs>
+      </svg>
+      <div id="outro-boardwrap" class="abs" style="left: 0; top: 0">
+        <div id="outro-board" class="abs">
+          <div class="outro-ch" id="outro-sum">总结一下</div>
+          <svg id="outro-ul" class="ln" width="1224" height="774" viewBox="0 0 1224 774">
+            <path id="outro-ul1" d="M250 480 C500 462 760 470 990 452" />
+            <path id="outro-ul2" d="M330 520 C520 508 700 512 900 498" stroke-width="8" />
+          </svg>
+
+          <div class="outro-ch" id="outro-q">从一次性帮手，到持久团队</div>
+          <div class="outro-ch outro-row" id="outro-r1" style="top: 150px">记忆 <i>·</i> 身份 <i>·</i> 通信</div>
+          <div class="outro-ch outro-row" id="outro-r2" style="top: 290px">Agent <i>→</i> 记忆 + 收件箱</div>
+          <div class="outro-ch outro-row" id="outro-r3" style="top: 430px">Team <i>→</i> 招人 · 发消息 · 解散</div>
+          <div class="outro-ch" id="outro-also">干得越多，消息越长——迟早撑爆上下文</div>
+
+          <div class="outro-ch" id="outro-next1">下一期</div>
+          <div class="outro-ch" id="outro-next2">上下文压缩</div>
+          <div class="outro-ch" id="outro-next3">不让消息撑爆上下文</div>
+
+          <div class="outro-ch" id="outro-end1">从零开始</div>
+          <div class="outro-ch" id="outro-end2">彻底搞懂 <i style="font-style: normal; color: #aab0ff">Agent</i></div>
+          <div class="outro-ch" id="outro-end3">「从零开始理解 Agent」第五期 · 完</div>
+        </div>
+        <div id="outro-tray" class="abs"></div>
+        <div id="outro-chalkstick" class="abs"></div>
+      </div>
+
+      <svg id="outro-mascot" class="ln" viewBox="0 0 400 560">
+        <path d="M200 72 v-42" />
+        <circle class="k" cx="200" cy="22" r="13" />
+        <g id="outro-point">
+          <path d="M142 300 l-70 -44" />
+          <path d="M80 262 l-170 -96" stroke-width="7" />
+          <path d="M258 300 q44 30 30 84" />
+        </g>
+        <g id="outro-wave1">
+          <path d="M142 300 q-44 30 -30 84" />
+          <path d="M258 300 l76 -70" />
+        </g>
+        <g id="outro-wave2">
+          <path d="M142 300 q-44 30 -30 84" />
+          <path d="M258 300 l92 -36" />
+        </g>
+        <path d="M165 398 v92 h-34 M235 398 v92 h34" />
+        <path class="w" d="M140 268 q60 -22 120 0 l14 130 h-148 z" />
+        <circle class="w" cx="200" cy="170" r="100" />
+        <circle class="k" cx="162" cy="160" r="13" />
+        <circle class="k" cx="238" cy="160" r="13" />
+        <path class="w" d="M162 200 q38 44 76 0 z" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":26.17,"e1":{"s":0.6,"e":1.45},"e2":{"s":1.83,"e":6.02},"e3":{"s":6.46,"e":11.39},"e4":{"s":11.77,"e":15.5},"e5":{"s":15.88,"e":18.88},"e6":{"s":20.17,"e":23.34}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".outro-ch, #outro-wave1, #outro-wave2", { opacity: 0 });
+
+    tl.fromTo("#outro-boardwrap", { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    tl.fromTo("#outro-mascot", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.2);
+
+    // e1
+    tl.fromTo("#outro-sum", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, A("e1"));
+    f.draw(tl, "#outro-ul1", A("e1", 0.5), { d: 0.3 });
+    f.draw(tl, "#outro-ul2", A("e1", 0.5) + 0.2, { d: 0.25 });
+
+    // e2 the question; e3 three chalk lines, each on its phrase
+    tl.to("#outro-sum, #outro-ul", { opacity: 0, duration: 0.2 }, A("e2") - 0.25);
+    const chalk = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, t);
+    chalk("#outro-q", A("e2", 0.05));
+    const cues = [A("e2", 0.5), A("e3", 0.25), A("e3", 0.62)];
+    chalk("#outro-r1", cues[0]);
+    chalk("#outro-r2", cues[1]);
+    chalk("#outro-r3", cues[2]);
+    // the pointer taps along
+    cues.forEach((t) =>
+      tl.fromTo("#outro-point", { rotation: -7, transformOrigin: "142px 300px" }, { rotation: 0, duration: 0.35, ease: "back.out(3)" }, t),
+    );
+
+    // e4
+    chalk("#outro-also", A("e4", 0.1));
+
+    // e5 the board is wiped for next time
+    tl.to("#outro-q, #outro-r1, #outro-r2, #outro-r3, #outro-also", { opacity: 0, x: 40, duration: 0.2, ease: "power2.in", stagger: 0.03 }, A("e5") - 0.35);
+    chalk("#outro-next1", A("e5"));
+    chalk("#outro-next3", A("e5", 0.2));
+    tl.fromTo("#outro-next2", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, A("e5", 0.55));
+
+    // e6 sign-off, the mascot waves
+    tl.to("#outro-next1, #outro-next2, #outro-next3", { opacity: 0, duration: 0.2 }, A("e6") - 0.3);
+    tl.set("#outro-point", { opacity: 0 }, A("e6") - 0.1);
+    for (let t = A("e6") - 0.1, i = 0; t < T.dur - 0.2; t += 0.28, i++) {
+      tl.set("#outro-wave1", { opacity: i % 2 ? 0 : 1 }, t);
+      tl.set("#outro-wave2", { opacity: i % 2 ? 1 : 0 }, t);
+    }
+    chalk("#outro-end1", A("e6", 0.3));
+    chalk("#outro-end2", A("e6", 0.55));
+    chalk("#outro-end3", A("e6", 1) + 0.2);
+
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

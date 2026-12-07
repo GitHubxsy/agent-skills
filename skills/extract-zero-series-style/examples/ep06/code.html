@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #code-fn {
+      left: 130px;
+      top: 50px;
+      width: 1660px;
+      height: 690px;
+      overflow: hidden;
+    }
+    .code-fh {
+      height: 76px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 72px;
+      padding: 0 28px;
+    }
+    .code-row {
+      position: absolute;
+      left: 30px;
+      width: 1596px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-top: 3px solid rgba(17, 17, 17, 0.12);
+    }
+    .code-row i {
+      flex: none;
+      width: 80px;
+      height: 80px;
+      border-radius: 40px;
+      background: var(--ink);
+      color: #fff;
+      font-style: normal;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 78px;
+      text-align: center;
+    }
+    .code-row b {
+      flex: none;
+      width: 430px;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    .code-row p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 50px;
+      white-space: nowrap;
+    }
+    .code-row p span {
+      font-family: var(--font);
+    }
+    .code-seg {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .code-seg div {
+      height: 70px;
+      line-height: 70px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 32px;
+      white-space: nowrap;
+    }
+    .code-seg .cut {
+      padding: 0;
+      width: 6px;
+      height: 96px;
+      border-radius: 3px;
+      background: #e5484d;
+    }
+    #code-loop {
+      left: 130px;
+      top: 762px;
+      width: 1660px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 34px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 33px;
+      white-space: nowrap;
+    }
+    #code-loop span {
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 40px;
+      margin-left: auto;
+    }
+  </style>
+  <div id="root" data-composition-id="code" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="code-fn" class="card">
+        <div class="code-fh">def compact_messages(messages):</div>
+        <div class="code-row" id="code-r1" style="top: 80px">
+          <i>1</i><b>没超阈值？不动</b>
+          <p>if len(messages) &lt;= <span class="acc mono">8</span>: return messages</p>
+        </div>
+        <div class="code-row" id="code-r2" style="top: 230px">
+          <i>2</i><b>超了，切开</b>
+          <div class="code-seg">
+            <div style="background: #111; color: #fff">system</div><div class="cut"></div>
+            <div style="background: #dfe3ea; width: 420px">旧消息 → 压缩</div><div class="cut"></div>
+            <div style="background: #bfe0fb">最近的 → 保留</div>
+          </div>
+        </div>
+        <div class="code-row" id="code-r3" style="top: 380px">
+          <i>3</i><b>别切断工具结果</b>
+          <div class="code-seg">
+            <div class="cut" id="code-knife"></div>
+            <div style="background: #6c73ee; color: #fff">assistant: tool_call</div>
+            <div style="background: #bfe0fb">tool: 结果</div>
+            <div style="background: none; color: #6c73ee">← 成对，刀口往前挪</div>
+          </div>
+        </div>
+        <div class="code-row" id="code-r4" style="top: 530px">
+          <i>4</i><b>总结，再拼回去</b>
+          <p>[ system, <span class="acc">摘要</span>, <span class="acc">“明白，我继续”</span>, *<span>最近的消息</span> ]</p>
+        </div>
+      </div>
+      <div id="code-loop" class="card grad">for i in range(…): messages = compact_messages(messages)<span>← 只加这一行</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":27.5,"c1":{"s":0.6,"e":3.24},"c2":{"s":3.63,"e":6.84},"c3":{"s":7.23,"e":11.64},"c4":{"s":12.02,"e":17.52},"c5":{"s":17.91,"e":22.21},"c6":{"s":22.6,"e":26.29}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#code-fn, .code-row, #code-loop", { opacity: 0 });
+    tl.fromTo("#code-fn", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("c1", 0.1));
+    f.slide(tl, "#code-r1", A("c2", 0.05), { x: -40, d: 0.35 });
+    f.slide(tl, "#code-r2", A("c3", 0.05), { x: -40, d: 0.35 });
+    tl.fromTo("#code-r2 .cut", { scaleY: 0 }, { scaleY: 1, duration: 0.2, ease: "power3.out", stagger: 0.5 }, A("c3", 0.4));
+    f.slide(tl, "#code-r3", A("c4", 0.05), { x: -40, d: 0.35 });
+    // the knife starts between the pair and steps back in front of it
+    tl.fromTo("#code-knife", { x: 416 }, { x: 0, duration: 0.4, ease: "back.out(1.6)" }, A("c4", 0.6));
+    f.slide(tl, "#code-r4", A("c5", 0.05), { x: -40, d: 0.35 });
+    tl.fromTo("#code-loop", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, A("c6", 0.15));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["code"] = tl;
+  </script>
+</template>

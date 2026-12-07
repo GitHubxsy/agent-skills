@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #lines-head {
+      left: 0;
+      top: 36px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .lines-end {
+      top: 300px;
+      width: 250px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 56px;
+    }
+    .lines-g {
+      top: 170px;
+      width: 330px;
+      height: 440px;
+      text-align: center;
+      padding-top: 30px;
+    }
+    .lines-g i {
+      display: block;
+      margin: 0 auto;
+      width: 80px;
+      height: 80px;
+      border-radius: 40px;
+      background: var(--ink);
+      color: #fff;
+      font-style: normal;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 78px;
+    }
+    .lines-g b {
+      display: block;
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 80px;
+      margin-top: 14px;
+    }
+    .lines-g svg.ln {
+      position: static;
+      width: 110px;
+      height: 110px;
+      stroke-width: 8;
+      margin-top: 6px;
+    }
+    .lines-g span {
+      display: block;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 48px;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+    #lines-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #lines-stop {
+      left: 400px;
+      top: 700px;
+      width: 1120px;
+      height: 120px;
+      border: 4px solid #e5484d;
+      border-radius: 28px;
+      background: #fff;
+      color: #e5484d;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 110px;
+      text-align: center;
+    }
+    #lines-dot {
+      left: -20px;
+      top: -20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: var(--accent);
+      border: 4px solid var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="lines" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="lines-head" class="h1">一条命令，要过<span class="acc">三道防线</span></div>
+
+      <svg id="lines-arrows" class="ln" viewBox="0 0 1920 1080">
+        <g class="lines-a"><path d="M350 390 H402" /><path class="k" d="M416 390 l-22 -13 v26 z" /></g>
+        <g class="lines-a"><path d="M756 390 H798" /><path class="k" d="M812 390 l-22 -13 v26 z" /></g>
+        <g class="lines-a"><path d="M1146 390 H1188" /><path class="k" d="M1202 390 l-22 -13 v26 z" /></g>
+        <g class="lines-a"><path d="M1536 390 H1578" /><path class="k" d="M1592 390 l-22 -13 v26 z" /></g>
+        <g id="lines-down" stroke="#e5484d">
+          <path d="M587 614 V690 M977 614 V690 M1367 614 V690" stroke-dasharray="12 10" />
+        </g>
+      </svg>
+
+      <div class="card lines-end" id="lines-in" style="left: 90px">模型输出<br />一条命令</div>
+      <div class="card lines-g" id="lines-g1" style="left: 422px">
+        <i>1</i><b>黑名单</b>
+        <svg class="ln" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" /><path d="M24 24 L86 86" /></svg>
+        <span>明显高危<br />直接拦下</span>
+      </div>
+      <div class="card lines-g" id="lines-g2" style="left: 812px">
+        <i>2</i><b>用户确认</b>
+        <svg class="ln" viewBox="0 0 110 110"><circle class="w" cx="55" cy="36" r="24" /><path class="w" d="M14 104 q0 -42 41 -42 q41 0 41 42 z" /></svg>
+        <span>需要人判断<br />问一句</span>
+      </div>
+      <div class="card lines-g" id="lines-g3" style="left: 1202px">
+        <i>3</i><b>输出截断</b>
+        <svg class="ln" viewBox="0 0 110 110"><path d="M20 14 h70 M20 34 h70 M20 76 h70 M20 96 h70" /><path class="a" d="M8 55 h94" stroke-dasharray="10 8" /></svg>
+        <span>结果太大<br />砍掉中间</span>
+      </div>
+      <div class="card grad lines-end" id="lines-out" style="left: 1592px; width: 240px">结果还给<br />模型</div>
+
+      <div id="lines-stop" class="abs">任何一道拦住 → 直接返回，不再往下走</div>
+      <div id="lines-dotw" class="abs" style="left: 0; top: 0"><div id="lines-dot" class="abs"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":20.8,"a1":{"s":0.6,"e":3.76},"a2":{"s":4.15,"e":7.75},"a3":{"s":8.2,"e":11.66},"a4":{"s":12.1,"e":15.86},"a5":{"s":16.25,"e":19.59}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#lines-head, .lines-a, #lines-down, .lines-end, .lines-g, #lines-stop, #lines-dotw", { opacity: 0 });
+
+    // a1 a command comes in on the left
+    f.blur(tl, "#lines-head", A("a1", 0.05), { d: 0.25 });
+    f.pop(tl, "#lines-in", A("a1", 0.5), { d: 0.35 });
+    // a2..a4 the three gates
+    [["a2", "#lines-g1", 1], ["a3", "#lines-g2", 2], ["a4", "#lines-g3", 3]].forEach(([id, g, n]) => {
+      tl.fromTo(`.lines-a:nth-child(${n})`, { opacity: 0 }, { opacity: 1, duration: 0.2 }, A(id, 0.02));
+      tl.fromTo(g, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, A(id, 0.08));
+    });
+    tl.fromTo(".lines-a:nth-child(4)", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T.a4.e);
+    f.pop(tl, "#lines-out", T.a4.e + 0.05, { d: 0.35 });
+    // a token runs the whole line once
+    tl.set("#lines-dotw", { opacity: 1, x: 215, y: 660 }, T.a4.e + 0.1);
+    tl.to("#lines-dotw", { x: 1712, duration: 1.1, ease: "power1.inOut" }, T.a4.e + 0.1);
+    tl.to("#lines-dotw", { opacity: 0, duration: 0.15 }, T.a4.e + 1.2);
+    // a5 any gate can end it
+    tl.fromTo("#lines-down", { opacity: 0 }, { opacity: 1, duration: 0.25 }, A("a5", 0.2));
+    tl.fromTo("#lines-stop", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, A("a5", 0.3));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["lines"] = tl;
+  </script>
+</template>

@@ -1,0 +1,300 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #title-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, #2a6fe0 0%, #1b55bd 16%, #0c1730 40%, #06080d 62%, #030406 100%);
+      overflow: hidden;
+    }
+    #title-bg svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .chalk {
+      filter: url(#title-chalk);
+    }
+    #title-main {
+      position: absolute;
+      left: 236px;
+      top: 158px;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 150px;
+      line-height: 190px;
+      letter-spacing: 0.01em;
+      color: #f6f6f2;
+      white-space: nowrap;
+    }
+    #title-main span {
+      display: inline-block;
+    }
+    #title-ep {
+      position: absolute;
+      left: 1390px;
+      top: 100px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 46px;
+      color: #f6f6f2;
+      white-space: nowrap;
+    }
+    #title-sub {
+      position: absolute;
+      left: 450px;
+      top: 372px;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 72px;
+      letter-spacing: 0.04em;
+      color: #f6f6f2;
+      white-space: nowrap;
+    }
+    #title-art {
+      position: absolute;
+      left: 0;
+      top: 0;
+      fill: none;
+      stroke: #f6f6f2;
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #title-art .f {
+      fill: #f6f6f2;
+      stroke: none;
+    }
+    #title-wipe {
+      position: absolute;
+      inset: 0;
+      background: var(--ground);
+    }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-bg">
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+        <defs>
+          <filter id="title-chalk" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.25" result="m" />
+            <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="w" />
+            <feDisplacementMap in="c" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="title-brush" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="11" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="title-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" />
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.2" />
+          </filter>
+        </defs>
+        <!-- dry-brush strokes of black dragged over the blue -->
+        <g filter="url(#title-brush)" transform="rotate(-28 700 300)" fill="#05070c">
+          <rect x="360" y="-120" width="1500" height="46" opacity="0.9" />
+          <rect x="300" y="-40" width="1600" height="64" opacity="0.85" />
+          <rect x="220" y="60" width="1700" height="52" opacity="0.8" />
+          <rect x="120" y="150" width="1800" height="70" opacity="0.8" />
+          <rect x="60" y="260" width="1800" height="48" opacity="0.7" />
+          <rect x="-40" y="350" width="1900" height="60" opacity="0.65" />
+          <rect x="-140" y="450" width="1700" height="40" opacity="0.5" />
+          <rect x="-200" y="540" width="1500" height="30" opacity="0.4" />
+        </g>
+        <rect width="1920" height="1080" filter="url(#title-grain)" opacity="0.22" />
+      </svg>
+    </div>
+
+    <svg id="title-art" class="chalk" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <!-- corner brackets -->
+      <path id="title-br1" d="M150 250 V150 H250" stroke-width="26" stroke-linecap="butt" stroke-linejoin="miter" />
+      <path id="title-br2" d="M1650 300 H1750 V400" stroke-width="26" stroke-linecap="butt" stroke-linejoin="miter" />
+      <!-- ground -->
+      <path id="title-ground" d="M90 1002 C500 990 1300 1008 1840 996" stroke-width="14" />
+      <!-- doodles -->
+      <g id="title-doodles" stroke-width="8">
+        <path d="M1150 60 C1190 110 1250 40 1210 20 C1170 10 1200 100 1290 70 C1360 40 1400 0 1440 -20" />
+        <path d="M0 520 C80 540 170 580 180 640 M0 700 C70 660 210 700 200 770 C180 820 90 760 20 800" />
+        <path d="M1905 400 C1830 430 1790 480 1840 510 C1880 520 1870 450 1800 620 C1760 720 1720 800 1700 900" />
+        <rect class="f" x="1745" y="70" width="90" height="100" transform="rotate(8 1790 120)" />
+        <rect class="f" x="95" y="350" width="92" height="118" transform="rotate(-4 140 410)" />
+        <rect class="f" x="1790" y="910" width="26" height="26" transform="rotate(20 1803 923)" />
+        <rect x="1864" y="858" width="24" height="24" transform="rotate(40 1876 870)" />
+        <path d="M80 990 C70 940 90 900 110 990 M120 990 C130 930 160 930 150 990 M165 990 V950 H215 V990 M180 950 C180 925 205 925 200 940" />
+        <circle cx="172" cy="898" r="12" />
+        <path d="M1700 990 V962 H1750 V990 M1765 990 L1790 940 M1790 990 L1815 946 M1815 990 L1846 952" />
+      </g>
+      <!-- two chalk figures: one rig, drawn by the script, so both always hit the same pose -->
+      <g id="title-dust" stroke="none">
+        <circle class="f" cx="632" cy="978" r="12" /><circle class="f" cx="610" cy="962" r="8" /><circle class="f" cx="652" cy="958" r="6" />
+        <circle class="f" cx="1032" cy="978" r="12" /><circle class="f" cx="1010" cy="962" r="8" /><circle class="f" cx="1052" cy="958" r="6" />
+      </g>
+      <!-- the chalk figures: one rig, drawn by the script. Add or remove <g class="title-fig"> to change the cast. -->
+      <g class="title-fig" transform="translate(760 996) scale(1.25)" stroke-width="9">
+        <path class="leg-l" /><path class="leg-r" /><path class="body" /><path class="arm-l" /><path class="arm-r" />
+        <circle class="head" r="60" /><path class="horns" /><circle class="f eye-l" r="7" /><circle class="f eye-r" r="7" /><path class="mouth" />
+        <g class="note"><rect class="f" x="-30" y="-34" width="60" height="60" /></g>
+      </g>
+      <g class="title-fig" transform="translate(1160 996) scale(1.25)" stroke-width="9">
+        <path class="leg-l" /><path class="leg-r" /><path class="body" /><path class="arm-l" /><path class="arm-r" />
+        <circle class="head" r="60" /><path class="horns" /><circle class="f eye-l" r="7" /><circle class="f eye-r" r="7" /><path class="mouth" />
+        <g class="note"><rect class="f" x="-30" y="-34" width="60" height="60" /></g>
+      </g>
+    </svg>
+
+    <div id="title-ep" class="chalk"></div>
+    <div id="title-main" class="chalk"></div>
+    <div id="title-sub" class="chalk"></div>
+    <div id="title-wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":8,"t1":{"s":1.6,"e":4},"t2":{"s":4.4,"e":6.8}}/*/T*/;
+    const META = /*TITLE*/{"series":"从零开始理解 Agent","episode":"第一期","subtitle":"副标题"}/*/TITLE*/;
+    const f = window.fx;
+
+    // the words on the board come from script.json (series / episode / subtitle), stamped by build.mjs
+    {
+      const name = META.series.replace(/\s+/g, "");
+      const parts = name.match(/[\u2e80-\u9fff\uff00-\uffef]|[^\u2e80-\u9fff\uff00-\uffef]+/g) || [];
+      const em = parts.reduce((n, p) => n + (/[\u2e80-\u9fff\uff00-\uffef]/.test(p) ? 1 : p.length * 0.68), 0);
+      const size = Math.min(150, Math.floor(1300 / em));
+      const main = document.getElementById("title-main");
+      main.style.fontSize = size + "px";
+      parts.forEach((p) => {
+        const sp = document.createElement("span");
+        sp.textContent = p;
+        main.appendChild(sp);
+      });
+      const end = 236 + em * size + 56;
+      document.getElementById("title-br2").setAttribute("d", `M${end} 300 H${end + 100} V400`);
+      const ep = document.getElementById("title-ep");
+      ep.textContent = "（" + META.episode + "）";
+      ep.style.left = Math.max(236, end - 270) + "px";
+      document.getElementById("title-sub").textContent = META.subtitle;
+    }
+
+    gsap.set("#title-wipe", { xPercent: 101 });
+        // frame 0 is the thumbnail: the board already carries the title; the glyphs then get a chalk tap in turn
+    tl.fromTo(
+      "#title-main span",
+      { scale: 1 },
+      { keyframes: [{ scale: 1.14, duration: 0.09 }, { scale: 1, duration: 0.14 }], ease: "power2.out", stagger: 0.085 },
+      0.5,
+    );
+    tl.fromTo("#title-ep", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T.t1.s + 1.3);
+    gsap.set("#title-sub", { opacity: 1 });
+    f.type(tl, "#title-sub", T.t2.s, { per: 0.11 });
+
+    // THE DANCE. Every episode gets its own; this default is the synchronised one from episode one.
+    // See references/title-dance.md for the pose vocabulary, props, and six more worked examples.
+    // A pose is a handful of joint numbers. hx,hy hip · lean,tilt degrees · look eye shift ·
+    // arms [upper,fore] degrees from "down" · feet [x,y,knee bend] · note 1 = holding the prop · nh 0 right hand, 1 left
+    const pose = (o) => ({ hx: 0, hy: -112, lean: 0, tilt: 0, look: 0, la1: -15, la2: 90, ra1: 15, ra2: -90, lfx: -46, lfy: 0, lfb: -5, rfx: 46, rfy: 0, rfb: 5, note: 0, nh: 0, ...o });
+    // poses are written facing right; a name starting with "-" is the same pose mirrored (facing left)
+    const P = {
+      fold: pose({}),
+      twistL: pose({ hx: -8, lean: -7, tilt: -8, look: -12, la1: -62, la2: -96, ra1: -38, ra2: -100 }),
+      twistR: pose({ hx: 8, lean: 7, tilt: 8, look: 12, la1: 38, la2: 100, ra1: 62, ra2: 96 }),
+      hips: pose({ la1: -62, la2: 38, ra1: 62, ra2: -38, lfx: -30, rfx: 30, lfb: 0, rfb: 0 }),
+      bowL: pose({ lean: -30, tilt: -14, look: -8, hy: -106, la1: -62, la2: 38, ra1: 62, ra2: -38, lfx: -30, rfx: 30, lfb: 6, rfb: 6 }),
+      bowR: pose({ lean: 30, tilt: 14, look: 8, hy: -106, la1: -62, la2: 38, ra1: 62, ra2: -38, lfx: -30, rfx: 30, lfb: -6, rfb: -6 }),
+      knee: pose({ lean: 6, la1: -90, la2: -90, ra1: 90, ra2: 90, lfx: -52, lfy: -64, lfb: -34, rfx: 6, rfb: 0 }),
+      lunge: pose({ hx: 26, hy: -104, lean: 22, tilt: -6, la1: -90, la2: -90, ra1: 90, ra2: 90, lfx: -92, lfy: 0, lfb: 0, rfx: 34, rfb: 8 }),
+      cheer: pose({ hy: -128, tilt: 6, la1: -128, la2: -168, ra1: 132, ra2: 176, lfx: -8, lfy: -14, lfb: 0, rfx: 58, rfy: -62, rfb: 30 }),
+      cheer2: pose({ hy: -118, tilt: -4, la1: -138, la2: -150, ra1: 140, ra2: 160, lfx: -8, lfy: 0, lfb: 0, rfx: 52, rfy: -48, rfb: 26 }),
+    };
+    const mirror = (q) => ({ ...q, nh: 1 - q.nh, hx: -q.hx, lean: -q.lean, tilt: -q.tilt, look: -q.look, la1: -q.ra1, la2: -q.ra2, ra1: -q.la1, ra2: -q.la2, lfx: -q.rfx, lfy: q.rfy, lfb: -q.rfb, rfx: -q.lfx, rfy: q.lfy, rfb: -q.lfb });
+    const figs = [...document.querySelectorAll(".title-fig")];
+    const rad = (d) => (d * Math.PI) / 180;
+    const pt = (a) => a[0].toFixed(1) + " " + a[1].toFixed(1);
+    const add = (a, v, k = 1) => [a[0] + v[0] * k, a[1] + v[1] * k];
+    const limb = (from, a1, a2, len, L) => {
+      const d = (t) => [Math.sin(rad(t) - L), Math.cos(rad(t) - L)];
+      const mid = add(from, d(a1), len);
+      const end = add(mid, d(a2), len);
+      return { d: `M${pt(from)} L${pt(mid)} L${pt(end)}`, end };
+    };
+    const leg = (from, foot, bend) => {
+      const mid = [(from[0] + foot[0]) / 2, (from[1] + foot[1]) / 2];
+      const n = Math.hypot(foot[0] - from[0], foot[1] - from[1]) || 1;
+      const knee = [mid[0] + ((foot[1] - from[1]) / n) * bend, mid[1] - ((foot[0] - from[0]) / n) * bend];
+      return `M${pt(from)} L${pt(knee)} L${pt(foot)}`;
+    };
+    // the left figure holds the note in its right hand, the right figure in its left: the hands that meet
+    const drawFig = (g, S, hand) => {
+      const L = rad(S.lean), H = rad(S.lean + S.tilt);
+      const u = [Math.sin(L), -Math.cos(L)], p = [Math.cos(L), Math.sin(L)];
+      const u2 = [Math.sin(H), -Math.cos(H)], p2 = [Math.cos(H), Math.sin(H)];
+      const hip = [S.hx, S.hy];
+      const neck = add(hip, u, 132);
+      const head = add(neck, u2, 56);
+      const sl = add(add(neck, p, -24), u, -20), sr = add(add(neck, p, 24), u, -20);
+      const body = `M${pt(add(neck, p, -24))} C${pt(add(add(hip, p, -72), u, 86))} ${pt(add(hip, p, -62))} ${pt(hip)} C${pt(add(hip, p, 62))} ${pt(add(add(hip, p, 72), u, 86))} ${pt(add(neck, p, 24))}`;
+      const horn = (deg) => {
+        const a = H + rad(deg), v = [Math.sin(a), -Math.cos(a)];
+        return `M${pt(add(head, v, 60))} L${pt(add(head, v, 90))}`;
+      };
+      const eye = (k) => add(add(head, p2, k + S.look), u2, 8);
+      const m0 = add(add(head, p2, -11 + S.look), u2, -22), m1 = add(add(head, p2, 11 + S.look), u2, -22);
+      const q = (c) => g.querySelector(c);
+      const al = limb(sl, S.la1, S.la2, 62, L), ar = limb(sr, S.ra1, S.ra2, 62, L);
+      q(".body").setAttribute("d", body);
+      q(".arm-l").setAttribute("d", al.d);
+      q(".arm-r").setAttribute("d", ar.d);
+      q(".leg-l").setAttribute("d", leg(add(hip, p, -22), [S.lfx, S.lfy], S.lfb));
+      q(".leg-r").setAttribute("d", leg(add(hip, p, 22), [S.rfx, S.rfy], S.rfb));
+      q(".head").setAttribute("cx", head[0]);
+      q(".head").setAttribute("cy", head[1]);
+      q(".horns").setAttribute("d", horn(-38) + horn(38));
+      [[".eye-l", -21], [".eye-r", 21]].forEach(([c, k]) => {
+        const e = eye(k);
+        q(c).setAttribute("cx", e[0]);
+        q(c).setAttribute("cy", e[1]);
+      });
+      q(".mouth").setAttribute("d", `M${pt(m0)} L${pt(m1)}`);
+      const h = S.nh < 0.5 ? ar.end : al.end;
+      q(".note").setAttribute("transform", `translate(${h[0].toFixed(1)} ${(h[1] - 20).toFixed(1)})`);
+      q(".note").setAttribute("opacity", S.note > 0.5 ? 1 : 0);
+    };
+    const get = (n) => (n[0] === "-" ? mirror(P[n.slice(1)]) : P[n]);
+    // one state per figure, in the order the <g class="title-fig"> appear
+    const ST = figs.map(() => ({ ...P.fold }));
+    const draw = () => figs.forEach((g, i) => drawFig(g, ST[i]));
+    draw();
+    // Every pose lands on a beat of the title music (0.4 s apart; these are the bundled track's beats).
+    const beat = [1.295, 1.715, 2.105, 2.505, 2.905, 3.305, 3.705, 4.115, 4.505, 4.905, 5.305, 5.705, 6.105, 6.515, 6.905];
+    // one row per beat, one pose name per figure
+    const moves = [
+      ["twistL", "twistL"], ["twistR", "twistR"], ["twistL", "twistL"], ["twistR", "twistR"],
+      ["hips", "hips"], ["bowL", "bowL"], ["hips", "hips"], ["bowR", "bowR"], ["hips", "hips"],
+      ["knee", "knee"], ["lunge", "lunge"], ["knee", "knee"], ["lunge", "lunge"],
+      ["cheer", "cheer"], ["cheer2", "cheer2"],
+    ];
+    let prev = figs.map(() => "fold");
+    moves.forEach((m, i) => {
+      const t = beat[i] - 0.2;
+      m.forEach((name, k) => {
+        if (!ST[k]) return;
+        // three drawings per move, then a hold: chalk animation, not a smooth tween
+        tl.fromTo(ST[k], { ...get(prev[k]) }, { ...get(name), duration: 0.2, ease: "steps(3)", immediateRender: false, onUpdate: draw }, t);
+      });
+      prev = m;
+    });
+    // chalk dust when a foot comes down
+    gsap.set("#title-dust", { opacity: 0 });
+    [beat[10], beat[12]].forEach((t) => {
+      tl.set("#title-dust", { opacity: 1, y: 0 }, t);
+      tl.set("#title-dust", { y: -10 }, t + 0.12);
+      tl.set("#title-dust", { opacity: 0 }, t + 0.3);
+    });
+
+    // the light world wipes the board away
+    tl.to("#title-wipe", { xPercent: 0, duration: 0.4, ease: "power3.in" }, T.dur - 0.42);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

@@ -1,0 +1,183 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-me {
+      left: 250px;
+      top: 330px;
+      width: 330px;
+      height: 462px;
+      stroke-width: 6;
+    }
+    #hook-only {
+      left: 130px;
+      top: 800px;
+      width: 570px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 48px;
+      white-space: nowrap;
+    }
+    .hook-cap {
+      height: 72px;
+      line-height: 64px;
+      padding: 0 22px;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      white-space: nowrap;
+    }
+    #hook-ctx {
+      left: 930px;
+      top: 50px;
+      width: 760px;
+      height: 820px;
+      overflow: hidden;
+    }
+    #hook-ch {
+      height: 80px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 76px;
+      padding: 0 28px;
+    }
+    #hook-ch span {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+    }
+    .hook-row {
+      position: absolute;
+      left: 26px;
+      width: 700px;
+      height: 104px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      padding: 0 26px;
+      font-weight: 900;
+      font-size: 38px;
+      white-space: nowrap;
+      color: #fff;
+    }
+    .hook-row small {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      opacity: 0.9;
+    }
+    .be {
+      background: #5b8def;
+    }
+    .fe {
+      background: #7b6ff0;
+    }
+    .db {
+      background: #3fa7a0;
+    }
+    #hook-think {
+      left: 150px;
+      top: 110px;
+      width: 640px;
+      height: 170px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 44px;
+      white-space: nowrap;
+    }
+    #hook-dots {
+      left: 380px;
+      top: 284px;
+      width: 80px;
+      height: 60px;
+    }
+    #hook-big {
+      left: 0;
+      top: 330px;
+      width: 1920px;
+      text-align: center;
+      font-size: 150px;
+      line-height: 190px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hook-all" class="abs" style="left: 0; top: 0">
+        <svg id="hook-me" class="ln" viewBox="0 0 200 280">
+          <path d="M100 40 v-22" />
+          <circle class="k" cx="100" cy="12" r="7" />
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" />
+          <path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" />
+          <circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" />
+          <circle class="k" cx="118" cy="84" r="6" />
+          <path id="hook-smile" d="M84 106 q16 14 32 0" />
+          <path id="hook-frown" d="M84 112 q16 -12 32 0" />
+          <path id="hook-sweat" class="a" d="M160 60 q-10 16 0 24 q10 -8 0 -24" />
+        </svg>
+        <div id="hook-only" class="abs">干活的，只有<span class="acc">一个</span> Agent</div>
+        <div class="abs hook-cap" style="left: 130px; top: 360px">工具</div>
+        <div class="abs hook-cap" style="left: 600px; top: 380px">Memory</div>
+        <div class="abs hook-cap" style="left: 110px; top: 520px">Rules</div>
+        <div class="abs hook-cap" style="left: 610px; top: 540px">Skills</div>
+        <div class="abs hook-cap" style="left: 150px; top: 680px">MCP</div>
+
+        <div id="hook-ctx" class="card">
+          <div id="hook-ch">同一个上下文 <span>messages</span></div>
+          <div class="hook-row be" id="hook-r1" style="top: 100px">后端：写 API <small>FastAPI</small></div>
+          <div class="hook-row fe" id="hook-r2" style="top: 218px">前端：写页面 <small>React</small></div>
+          <div class="hook-row db" id="hook-r3" style="top: 336px">数据库：建表 <small>SQLite</small></div>
+          <div class="hook-row be hook-more" style="top: 454px">后端：改接口字段…</div>
+          <div class="hook-row fe hook-more" style="top: 572px">前端：调接口、改样式…</div>
+          <div class="hook-row db hook-more" style="top: 690px">数据库：加字段…</div>
+        </div>
+        <div id="hook-think" class="card">“后端那个接口叫啥来着？”</div>
+        <svg id="hook-dots" class="ln" viewBox="0 0 80 60"><circle class="w" cx="50" cy="14" r="12" /><circle class="w" cx="30" cy="44" r="8" /></svg>
+      </div>
+      <div id="hook-big" class="h1">找帮手，<span class="acc">分工</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":21.13,"h1":{"s":0.6,"e":4.98},"h2":{"s":5.36,"e":10.71},"h3":{"s":11.16,"e":15.56},"h4":{"s":15.94,"e":19.83}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#hook-only, .hook-cap, #hook-ctx, .hook-row, #hook-think, #hook-dots, #hook-big, #hook-frown, #hook-sweat", { opacity: 0 });
+
+    // h1 many capabilities, one worker
+    tl.fromTo("#hook-me", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+    f.pop(tl, ".hook-cap", A("h1", 0.2), { d: 0.3, stagger: 0.14 });
+    f.blur(tl, "#hook-only", A("h1", 0.7));
+
+    // h2 one context holds front end, back end and database
+    tl.to(".hook-cap", { opacity: 0, scale: 0.6, duration: 0.2, stagger: 0.03 }, A("h2") - 0.2);
+    tl.fromTo("#hook-ctx", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("h2", 0.05));
+    [["#hook-r2", 0.42], ["#hook-r1", 0.52], ["#hook-r3", 0.64]].forEach(([s, k]) => f.slide(tl, s, A("h2", k), { x: 60, d: 0.3 }));
+
+    // h3 it keeps growing; the early details slip away
+    tl.fromTo(".hook-more", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", stagger: 0.3 }, A("h3", 0.05));
+    tl.to("#hook-r1", { opacity: 0.3, duration: 0.4 }, A("h3", 0.6));
+    tl.set("#hook-smile", { opacity: 0 }, A("h3", 0.6));
+    tl.set("#hook-frown, #hook-sweat", { opacity: 1 }, A("h3", 0.6));
+    f.pop(tl, "#hook-dots", A("h3", 0.62), { d: 0.25 });
+    f.pop(tl, "#hook-think", A("h3", 0.7), { d: 0.4 });
+
+    // h4 what would a person do?
+    tl.to("#hook-all", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, A("h4", 0.5));
+    f.blur(tl, "#hook-big", A("h4", 0.62), { d: 0.25 });
+
+    f.out(tl, "#hook-big", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,341 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* the 100-line file */
+    #tools-paper {
+      left: 660px;
+      top: 60px;
+      width: 600px;
+      height: 800px;
+      padding: 26px 34px;
+    }
+    #tools-paper .fn {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+    .tools-sec {
+      height: 154px;
+      border-radius: 18px;
+      border: 4px solid transparent;
+      padding: 14px 20px;
+      margin-bottom: 14px;
+      background: #eef1f6;
+    }
+    .tools-sec b {
+      display: block;
+      font-weight: 900;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .tools-sec i {
+      display: block;
+      height: 12px;
+      border-radius: 6px;
+      background: var(--grey);
+      margin-bottom: 12px;
+    }
+    #tools-badge {
+      left: 1150px;
+      top: 30px;
+      width: 250px;
+      height: 110px;
+      border: 4px solid var(--ink);
+      border-radius: 55px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 100px;
+      text-align: center;
+    }
+    /* three tools */
+    .tools-tool {
+      top: 230px;
+      width: 310px;
+      height: 440px;
+      text-align: center;
+      padding-top: 40px;
+    }
+    .tools-tool svg.ln {
+      position: static;
+      width: 150px;
+      height: 150px;
+    }
+    .tools-tool .n {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      margin-top: 26px;
+    }
+    .tools-tool .c {
+      font-weight: 900;
+      font-size: 52px;
+      margin-top: 14px;
+    }
+    /* brain and hands */
+    .tools-who {
+      width: 500px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 44px;
+    }
+    .tools-big {
+      width: 500px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 110px;
+      line-height: 130px;
+      color: var(--accent);
+    }
+    #tools-sheet {
+      left: 700px;
+      top: 320px;
+      width: 540px;
+      height: 300px;
+      padding: 28px 34px;
+    }
+    #tools-sheet b {
+      display: block;
+      font-weight: 900;
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+    #tools-sheet p,
+    #tools-json p,
+    #tools-out p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 50px;
+      white-space: pre;
+    }
+    #tools-no {
+      left: 205px;
+      top: 150px;
+      width: 370px;
+      height: 96px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 86px;
+      text-align: center;
+    }
+    #tools-no span {
+      color: #e5484d;
+    }
+    #tools-json {
+      left: 585px;
+      top: 290px;
+      width: 730px;
+      height: 300px;
+      padding: 30px 40px;
+      border-radius: 44px;
+    }
+    #tools-json::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 130px;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-left: 4px solid var(--ink);
+      border-bottom: 4px solid var(--ink);
+      transform: rotate(45deg);
+    }
+    #tools-json p {
+      font-size: 28px;
+      line-height: 58px;
+    }
+    #tools-out {
+      left: 760px;
+      top: 300px;
+      width: 520px;
+      height: 300px;
+      padding: 30px 40px;
+      background: #15171c;
+      color: #fff;
+    }
+    #tools-out p {
+      font-size: 34px;
+      line-height: 56px;
+    }
+    #tools-out i {
+      display: block;
+      height: 14px;
+      border-radius: 7px;
+      background: #6b7280;
+      margin: 14px 0 22px;
+    }
+    #tools-mid {
+      left: 560px;
+      top: 380px;
+      width: 800px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 54px;
+      line-height: 84px;
+    }
+  </style>
+  <div id="root" data-composition-id="tools" data-width="1920" data-height="1080">
+    <div class="stage">
+      <!-- 1. nanoAgent, about 100 lines, four parts -->
+      <div id="tools-paperwrap" class="abs" style="left: 0; top: 0">
+        <div id="tools-paper" class="card">
+          <div class="fn">agent-essence.py</div>
+          <div class="tools-sec" id="tools-s1"><b>1 · LLM 客户端</b><i style="width: 70%"></i><i style="width: 45%"></i></div>
+          <div class="tools-sec" id="tools-s2"><b>2 · 工具定义</b><i style="width: 85%"></i><i style="width: 60%"></i></div>
+          <div class="tools-sec" id="tools-s3"><b>3 · 工具实现</b><i style="width: 65%"></i><i style="width: 80%"></i></div>
+          <div class="tools-sec" id="tools-s4"><b>4 · Agent 循环</b><i style="width: 90%"></i><i style="width: 50%"></i></div>
+        </div>
+        <div id="tools-badge" class="abs">≈100 行</div>
+      </div>
+
+      <!-- 2. three tools -->
+      <div class="card tools-tool" id="tools-t1" style="left: 800px">
+        <svg class="ln" viewBox="0 0 150 150">
+          <rect class="w" x="12" y="24" width="126" height="102" rx="16" />
+          <path d="M36 58 l22 17 l-22 17 M70 96 h40" />
+        </svg>
+        <div class="n">execute_bash</div>
+        <div class="c">执行命令</div>
+      </div>
+      <div class="card tools-tool" id="tools-t2" style="left: 1140px">
+        <svg class="ln" viewBox="0 0 150 150">
+          <path class="w" d="M34 14 h56 l28 28 v94 h-84 z" />
+          <path d="M90 14 v28 h28 M52 68 h48 M52 90 h48 M52 112 h30" />
+        </svg>
+        <div class="n">read_file</div>
+        <div class="c">读文件</div>
+      </div>
+      <div class="card tools-tool" id="tools-t3" style="left: 1480px">
+        <svg class="ln" viewBox="0 0 150 150">
+          <path class="w" d="M100 18 l32 32 l-78 78 l-40 8 l8 -40 z" />
+          <path d="M84 34 l32 32 M22 96 l32 32" />
+        </svg>
+        <div class="n">write_file</div>
+        <div class="c">写文件</div>
+      </div>
+
+      <!-- 3. the model and the code -->
+      <div id="tools-llm" class="abs" style="left: 0; top: 0">
+        <svg class="ln" viewBox="0 0 320 360" style="left: 230px; top: 280px; width: 320px; height: 360px; stroke-width: 6">
+          <path d="M160 40 v-20" />
+          <circle class="k" cx="160" cy="14" r="9" />
+          <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+          <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+          <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+          <circle class="k" cx="125" cy="128" r="11" />
+          <circle class="k" cx="195" cy="128" r="11" />
+          <path d="M135 164 q25 22 50 0" />
+          <path d="M140 240 v30 M180 240 v30" />
+          <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+        </svg>
+        <div class="abs tools-who" style="left: 140px; top: 600px">大模型</div>
+        <div class="abs tools-big" id="tools-brain" style="left: 140px; top: 670px">大脑</div>
+      </div>
+      <div id="tools-code" class="abs" style="left: 0; top: 0">
+        <svg class="ln" viewBox="0 0 340 380" style="left: 1360px; top: 270px; width: 340px; height: 380px; stroke-width: 6">
+          <path d="M20 150 q-36 8 -30 52" />
+          <path id="tools-arm1" d="M320 150 q36 8 30 52" />
+          <path id="tools-arm2" d="M320 150 q40 -20 34 -70" />
+          <path d="M120 240 v62 h-30 M220 240 v62 h30" />
+          <rect class="w" x="20" y="30" width="300" height="210" rx="28" />
+          <path d="M20 80 h300" stroke-width="4" />
+          <circle class="k" cx="52" cy="55" r="8" />
+          <circle class="k" cx="78" cy="55" r="8" />
+          <circle class="k" cx="104" cy="55" r="8" />
+          <path d="M64 124 l34 26 l-34 26 M116 180 h56" stroke-width="9" />
+        </svg>
+        <div class="abs tools-who" style="left: 1280px; top: 600px">我们的代码</div>
+        <div class="abs tools-big" id="tools-hands" style="left: 1280px; top: 670px">手脚</div>
+      </div>
+
+      <div id="tools-sheet" class="card">
+        <b>工具说明书 <span class="mono acc">tools</span></b>
+        <p>name: "execute_bash"</p>
+        <p>description: "Execute a bash…"</p>
+        <p>parameters: { command }</p>
+      </div>
+      <div id="tools-no" class="abs"><span>✗</span> 不执行代码</div>
+      <div id="tools-json" class="card">
+        <p>{</p>
+        <p>  "name": <span class="acc">"execute_bash"</span>,</p>
+        <p>  "arguments": { "command": <span class="acc">"ls -la"</span> }</p>
+        <p>}</p>
+      </div>
+      <div id="tools-out" class="card">
+        <p><span class="acc">$</span> ls -la</p>
+        <i style="width: 80%"></i><i style="width: 62%"></i><i style="width: 72%"></i>
+      </div>
+      <div id="tools-mid" class="abs">大模型<span class="acc">输出意图</span><br />代码<span class="acc">执行动作</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":29.47,"o1":{"s":0.6,"e":4.33},"o2":{"s":4.78,"e":9.71},"o3":{"s":10.09,"e":13.79},"o4":{"s":14.17,"e":17.29},"o5":{"s":17.75,"e":22},"o6":{"s":22.44,"e":24.79},"o7":{"s":25.18,"e":27.34}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(
+      ".tools-sec, #tools-badge, .tools-tool, #tools-llm, #tools-code, #tools-sheet, #tools-no, #tools-json, #tools-json p, #tools-out, #tools-mid, .tools-big, #tools-arm2",
+      { opacity: 0 },
+    );
+
+    // o1 the file, part by part
+    tl.fromTo("#tools-paper", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    f.slide(tl, ".tools-sec", A("o1", 0.1), { x: -30, d: 0.3, stagger: 0.28 });
+    tl.fromTo("#tools-badge", { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.45, ease: "back.out(2)" }, A("o1", 0.42));
+
+    // o2 the tool parts light up, three tools fan out of them
+    tl.to("#tools-paperwrap", { x: -500, scale: 0.85, transformOrigin: "960px 460px", duration: 0.6, ease: "power2.inOut" }, A("o2") - 0.1);
+    tl.to("#tools-s1, #tools-s4", { opacity: 0.35, duration: 0.3 }, A("o2", 0.1));
+    tl.to("#tools-s2, #tools-s3", { borderColor: "#6c73ee", backgroundColor: "#e3e5fd", duration: 0.3 }, A("o2", 0.1));
+    [["#tools-t1", 0.5, -7], ["#tools-t2", 0.7, 0], ["#tools-t3", 0.86, 7]].forEach(([s, k, r]) => {
+      tl.fromTo(s, { opacity: 0, x: -200, rotation: r * 3, scale: 0.6 }, { opacity: 1, x: 0, rotation: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, A("o2", k) - 0.1);
+    });
+
+    // o3 the model and the code take the stage; the manual travels to the model
+    f.out(tl, "#tools-paperwrap, .tools-tool", A("o3") - 0.4, { d: 0.22 });
+    tl.fromTo("#tools-llm", { opacity: 0, x: -160 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, A("o3") - 0.2);
+    tl.fromTo("#tools-code", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, A("o3") - 0.1);
+    tl.fromTo("#tools-sheet", { opacity: 0, x: 230, scale: 0.5 }, { opacity: 1, x: 70, scale: 0.8, duration: 0.4, ease: "back.out(1.5)" }, A("o3", 0.2));
+    tl.to("#tools-sheet", { x: -60, scale: 1, duration: 0.9, ease: "power2.inOut" }, A("o3", 0.55));
+
+    // o4 the model reads it, and does not run anything
+    tl.to("#tools-sheet", { x: -430, y: -40, scale: 0.15, opacity: 0, duration: 0.45, ease: "power3.in" }, A("o4") - 0.2);
+    tl.fromTo("#tools-no", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.4, ease: "back.out(2)" }, A("o4", 0.45));
+
+    // o5 it only says what it wants, as JSON
+    tl.fromTo("#tools-json", { opacity: 0, scale: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, A("o5", 0.1));
+    tl.set("#tools-json p:nth-child(1)", { opacity: 1 }, A("o5", 0.2));
+    tl.set("#tools-json p:nth-child(2)", { opacity: 1 }, A("o5", 0.45));
+    tl.set("#tools-json p:nth-child(3)", { opacity: 1 }, A("o5", 0.75));
+    tl.set("#tools-json p:nth-child(4)", { opacity: 1 }, A("o5", 0.95));
+
+    // o6 the code takes the JSON and runs it
+    tl.to("#tools-no", { opacity: 0, duration: 0.2 }, A("o6") - 0.2);
+    tl.to("#tools-json", { x: 520, scale: 0.2, opacity: 0, duration: 0.5, ease: "power3.in" }, A("o6") - 0.1);
+    tl.set("#tools-arm1", { opacity: 0 }, A("o6") + 0.4);
+    tl.set("#tools-arm2", { opacity: 1 }, A("o6") + 0.4);
+    tl.fromTo("#tools-out", { opacity: 0, scale: 0.4, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, A("o6", 0.45));
+
+    // o7 brain and hands
+    f.out(tl, "#tools-out", A("o7") - 0.3, { d: 0.2 });
+    tl.set("#tools-arm1", { opacity: 1 }, A("o7") - 0.1);
+    tl.set("#tools-arm2", { opacity: 0 }, A("o7") - 0.1);
+    f.pop(tl, "#tools-brain", A("o7", 0.3), { from: 0.3 });
+    f.pop(tl, "#tools-hands", A("o7", 0.75), { from: 0.3 });
+    f.blur(tl, "#tools-mid", A("o7", 0.95));
+
+    f.out(tl, "#tools-llm, #tools-code, #tools-mid", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["tools"] = tl;
+  </script>
+</template>

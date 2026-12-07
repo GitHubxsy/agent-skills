@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS--><!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

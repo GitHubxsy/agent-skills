@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #black-list {
+      left: 130px;
+      top: 50px;
+      width: 820px;
+      height: 650px;
+      overflow: hidden;
+    }
+    .black-h {
+      height: 78px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 74px;
+      padding: 0 28px;
+      white-space: nowrap;
+    }
+    .black-h span {
+      font-family: var(--font);
+      font-weight: 900;
+      margin-left: 14px;
+    }
+    .black-r {
+      position: absolute;
+      left: 24px;
+      width: 764px;
+      height: 96px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+      white-space: nowrap;
+    }
+    .black-r span {
+      margin-left: auto;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 38px;
+    }
+    .black-cmd {
+      height: 100px;
+      line-height: 92px;
+      padding: 0 30px;
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      background: #15171c;
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #black-stamp {
+      left: 1500px;
+      top: 60px;
+      width: 230px;
+      height: 110px;
+      border: 8px solid #e5484d;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #e5484d;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 92px;
+      text-align: center;
+    }
+    #black-msg {
+      left: 1040px;
+      top: 270px;
+      width: 750px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #black-msg b {
+      color: #e5484d;
+      margin-right: 14px;
+    }
+    #black-llm {
+      left: 1040px;
+      top: 450px;
+      width: 200px;
+      height: 226px;
+      stroke-width: 7;
+    }
+    #black-new {
+      left: 1270px;
+      top: 470px;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 60px;
+      white-space: nowrap;
+    }
+    #black-new code {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      background: #15171c;
+      color: #fff;
+      border-radius: 14px;
+      padding: 8px 18px;
+    }
+    #black-sneak {
+      left: 130px;
+      top: 730px;
+      width: 1660px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #black-sneak code {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 32px;
+      background: #15171c;
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 18px;
+    }
+    #black-sneak span {
+      margin-left: auto;
+    }
+  </style>
+  <div id="root" data-composition-id="black" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="black-list" class="card">
+        <div class="black-h">DANGEROUS_PATTERNS<span>一组正则，不靠模型判断</span></div>
+        <div class="black-r" style="top: 100px">rm -rf<span>删除</span></div>
+        <div class="black-r" style="top: 206px">mkfs<span>格式化磁盘</span></div>
+        <div class="black-r" style="top: 312px">curl … | bash<span>下载脚本直接执行</span></div>
+        <div class="black-r" style="top: 418px">chmod 777 /<span>全盘放开权限</span></div>
+        <div class="black-r" style="top: 524px">shutdown · reboot<span>关机、重启</span></div>
+      </div>
+
+      <div class="abs black-cmd" id="black-cmd" style="left: 1040px; top: 110px">$ rm -rf /tmp/&#42;</div>
+      <div id="black-stamp" class="abs">拦截</div>
+      <div id="black-msg" class="card"><b>✗</b>返回给模型：“命令被拦截”</div>
+      <svg id="black-llm" class="ln" viewBox="0 0 320 360">
+        <path d="M160 40 v-20" /><circle class="k" cx="160" cy="14" r="9" />
+        <path d="M30 150 q-30 10 -22 54 M290 150 q30 10 22 54" />
+        <rect class="w" x="30" y="40" width="260" height="200" rx="38" />
+        <rect x="54" y="62" width="212" height="156" rx="22" stroke-width="4" />
+        <circle class="k" cx="125" cy="128" r="11" /><circle class="k" cx="195" cy="128" r="11" />
+        <path d="M135 164 q25 22 50 0" /><path d="M140 240 v30 M180 240 v30" />
+        <rect class="w" x="95" y="270" width="130" height="24" rx="12" />
+      </svg>
+      <div id="black-new" class="abs">那就换个办法：<code>find /tmp -type f -delete</code></div>
+
+      <div id="black-sneak" class="card"><code>echo cm0gLXJmIC8= | base64 -d | sh</code><span>换个写法就认不出 → <span class="acc" style="margin: 0">它只是第一道</span></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":24,"b1":{"s":0.6,"e":4.88},"b2":{"s":5.27,"e":12.31},"b3":{"s":12.69,"e":16.62},"b4":{"s":17,"e":22.79}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#black-list, .black-r, #black-cmd, #black-stamp, #black-msg, #black-llm, #black-new, #black-sneak", { opacity: 0 });
+
+    // b1 a list of regular expressions
+    tl.fromTo("#black-list", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("b1", 0.2));
+    // b2 each pattern as it is named; a command hits the first one
+    f.slide(tl, ".black-r", A("b1", 0.62), { x: -30, d: 0.25, stagger: 0.1 });
+    [0.02, 0.2, 0.36, 0.55, 0.62].forEach((k, i) => tl.fromTo(`.black-r:nth-child(${i + 2})`, { backgroundColor: "rgba(108,115,238,0.3)" }, { backgroundColor: "rgba(108,115,238,0)", duration: 0.7, immediateRender: false }, A("b2", k)));
+    tl.fromTo("#black-cmd", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, A("b2", 0.7));
+    tl.to(".black-r:nth-child(2)", { backgroundColor: "#fde3e4", duration: 0.2 }, A("b2", 0.85));
+    tl.fromTo("#black-stamp", { opacity: 0, scale: 2.2, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "power3.in" }, A("b2", 0.85));
+    // b3 the model is told, and tries something safer
+    tl.fromTo("#black-msg", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, A("b3", 0.1));
+    f.pop(tl, "#black-llm", A("b3", 0.5), { d: 0.35 });
+    f.blur(tl, "#black-new", A("b3", 0.62));
+    // b4 but a disguised command walks past
+    tl.fromTo("#black-sneak", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("b4", 0.25));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["black"] = tl;
+  </script>
+</template>

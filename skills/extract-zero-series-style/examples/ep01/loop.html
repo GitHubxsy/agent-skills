@@ -1,0 +1,244 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #loop-head {
+      left: 0;
+      top: 70px;
+      width: 1920px;
+      text-align: center;
+      font-size: 76px;
+    }
+    #loop-head2 {
+      left: 0;
+      top: 70px;
+      width: 1920px;
+      text-align: center;
+      font-size: 76px;
+    }
+    .loop-n {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 52px;
+      text-align: center;
+    }
+    .loop-n small {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 36px;
+      color: var(--accent);
+    }
+    .grad.loop-n small {
+      color: #fff;
+    }
+    #loop-n1 {
+      left: 110px;
+      top: 290px;
+      width: 400px;
+      height: 170px;
+    }
+    #loop-n2 {
+      left: 650px;
+      top: 300px;
+      width: 330px;
+      height: 150px;
+    }
+    #loop-d {
+      left: 1125px;
+      top: 270px;
+      width: 210px;
+      height: 210px;
+    }
+    #loop-dbox {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+    }
+    #loop-dtxt {
+      position: absolute;
+      left: -40px;
+      top: 0;
+      width: 290px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 48px;
+      text-align: center;
+    }
+    #loop-ans {
+      left: 1490px;
+      top: 305px;
+      width: 320px;
+      height: 140px;
+    }
+    #loop-n3 {
+      left: 1070px;
+      top: 640px;
+      width: 320px;
+      height: 130px;
+    }
+    #loop-n4 {
+      left: 400px;
+      top: 640px;
+      width: 470px;
+      height: 130px;
+    }
+    .loop-step {
+      width: 64px;
+      height: 64px;
+      border-radius: 32px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 62px;
+      text-align: center;
+    }
+    .loop-yn {
+      font-weight: 900;
+      font-size: 44px;
+    }
+    #loop-rows {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    #loop-rows i {
+      display: block;
+      width: 44px;
+      height: 16px;
+      border-radius: 8px;
+      background: var(--accent);
+    }
+    #loop-dot {
+      left: -22px;
+      top: -22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      background: var(--accent);
+      border: 4px solid var(--ink);
+    }
+    #loop-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+  </style>
+  <div id="root" data-composition-id="loop" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="loop-head" class="h1">循环：Agent 的<span class="acc">灵魂</span></div>
+      <div id="loop-head2" class="h1">一个<span class="acc">带记忆</span>的循环</div>
+
+      <svg id="loop-arrows" class="ln" viewBox="0 0 1920 1080">
+        <g id="loop-a1"><path d="M514 375 H636" /><path class="k" d="M650 375 l-22 -13 v26 z" /></g>
+        <g id="loop-a2"><path d="M984 375 H1076" /><path class="k" d="M1090 375 l-22 -13 v26 z" /></g>
+        <g id="loop-a3"><path d="M1230 516 V626" /><path class="k" d="M1230 640 l-13 -22 h26 z" /></g>
+        <g id="loop-a4"><path d="M1066 705 H888" /><path class="k" d="M874 705 l22 -13 v26 z" /></g>
+        <g id="loop-a5"><path d="M396 705 H330 a20 20 0 0 1 -20 -20 V478" /><path class="k" d="M310 464 l-13 22 h26 z" /></g>
+        <g id="loop-a6"><path class="a" d="M1372 375 H1476" /><path class="af" d="M1490 375 l-22 -13 v26 z" /></g>
+      </svg>
+
+      <div id="loop-n1" class="card loop-n">
+        消息历史<small>messages</small>
+        <div id="loop-rows"><i></i><i></i><i id="loop-r3"></i><i id="loop-r4"></i><i id="loop-r5"></i></div>
+      </div>
+      <div id="loop-n2" class="card loop-n">大模型<small>决定下一步</small></div>
+      <div id="loop-d" class="abs">
+        <div id="loop-dbox"></div>
+        <div id="loop-dtxt">调用<br />工具？</div>
+      </div>
+      <div id="loop-n3" class="card loop-n">执行工具</div>
+      <div id="loop-n4" class="card loop-n">结果追加进 messages</div>
+      <div id="loop-ans" class="card grad loop-n">返回答案 ✓<small>任务完成</small></div>
+
+      <div class="abs loop-step" id="loop-s1" style="left: 543px; top: 286px">1</div>
+      <div class="abs loop-step" id="loop-s2" style="left: 1198px; top: 190px">2</div>
+      <div class="abs loop-yn" id="loop-yes" style="left: 1256px; top: 546px">要</div>
+      <div class="abs loop-yn acc" id="loop-no" style="left: 1380px; top: 296px">不要</div>
+
+      <div id="loop-dotwrap" class="abs" style="left: 0; top: 0"><div id="loop-dot" class="abs"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":20.5,"p1":{"s":0.6,"e":2.76},"p2":{"s":3.15,"e":6.36},"p3":{"s":6.81,"e":8.75},"p4":{"s":9.2,"e":13.31},"p5":{"s":13.76,"e":16.63},"p6":{"s":17.01,"e":19.29}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#loop-dbox", { rotation: 45 });
+    gsap.set(
+      "#loop-head2, #loop-arrows g, #loop-n1, #loop-n2, #loop-d, #loop-n3, #loop-n4, #loop-ans, .loop-step, .loop-yn, #loop-dotwrap, #loop-r3, #loop-r4, #loop-r5",
+      { opacity: 0 },
+    );
+    const arrow = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+
+    // p1
+    f.blur(tl, "#loop-head", A("p1"), { d: 0.25 });
+
+    // p2 step 1: the whole history goes to the model
+    f.pop(tl, "#loop-s1", A("p2"), { d: 0.3 });
+    f.pop(tl, "#loop-n1", A("p2", 0.3), { d: 0.4 });
+    arrow("#loop-a1", A("p2", 0.7));
+    f.pop(tl, "#loop-n2", A("p2", 0.78), { d: 0.4 });
+
+    // p3 step 2: does it want a tool?
+    f.pop(tl, "#loop-s2", A("p3"), { d: 0.3 });
+    arrow("#loop-a2", A("p3", 0.3));
+    tl.fromTo("#loop-d", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, A("p3", 0.45));
+
+    // p4 yes: run it, append the result, go round again
+    f.pop(tl, "#loop-yes", A("p4"), { d: 0.25 });
+    arrow("#loop-a3", A("p4", 0.1));
+    f.pop(tl, "#loop-n3", A("p4", 0.18), { d: 0.4 });
+    arrow("#loop-a4", A("p4", 0.42));
+    f.pop(tl, "#loop-n4", A("p4", 0.48), { d: 0.4 });
+    arrow("#loop-a5", A("p4", 0.78));
+    tl.set("#loop-r3", { opacity: 1 }, A("p4", 0.9));
+    tl.fromTo("#loop-n1", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "power2.out" }, A("p4", 0.9));
+
+    // p5 no: done
+    f.pop(tl, "#loop-no", A("p5"), { d: 0.25 });
+    arrow("#loop-a6", A("p5", 0.35));
+    f.pop(tl, "#loop-ans", A("p5", 0.6), { d: 0.45 });
+
+    // p6 a token rides the loop twice, then leaves with the answer
+    f.out(tl, "#loop-head", A("p6") - 0.25, { d: 0.2 });
+    f.blur(tl, "#loop-head2", A("p6"), { d: 0.25 });
+    const P = [[310, 375], [815, 375], [1230, 375], [1230, 705], [635, 705], [310, 705], [310, 375]];
+    let t = A("p6") - 0.2;
+    const seg = 0.18;
+    tl.set("#loop-dotwrap", { opacity: 1, x: P[0][0], y: P[0][1] }, t);
+    for (let lap = 0; lap < 2; lap++) {
+      for (let i = 1; i < P.length; i++) {
+        tl.to("#loop-dotwrap", { x: P[i][0], y: P[i][1], duration: seg, ease: "none" }, t);
+        t += seg;
+      }
+      tl.set(lap ? "#loop-r5" : "#loop-r4", { opacity: 1 }, t);
+      tl.fromTo("#loop-n1", { scale: 1.08 }, { scale: 1, duration: 0.25, ease: "power2.out" }, t);
+    }
+    [[815, 375], [1230, 375], [1650, 375]].forEach((p) => {
+      tl.to("#loop-dotwrap", { x: p[0], y: p[1], duration: seg, ease: "none" }, t);
+      t += seg;
+    });
+    tl.to("#loop-dotwrap", { opacity: 0, duration: 0.15 }, t);
+    tl.fromTo("#loop-ans", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "power2.out" }, t);
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["loop"] = tl;
+  </script>
+</template>

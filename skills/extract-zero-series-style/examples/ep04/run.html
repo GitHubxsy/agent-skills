@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-task {
+      left: 110px;
+      top: 36px;
+      width: 1700px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 26px;
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #run-task b {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+    #run-main {
+      left: 640px;
+      top: 160px;
+      width: 640px;
+      height: 700px;
+      overflow: hidden;
+    }
+    .run-bar {
+      height: 70px;
+      background: var(--card-grad);
+      border-bottom: 4px solid var(--ink);
+      padding: 0 26px;
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 66px;
+      color: #fff;
+    }
+    .run-m {
+      position: absolute;
+      left: 22px;
+      width: 588px;
+      height: 84px;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 30px;
+      white-space: nowrap;
+    }
+    .run-m b {
+      flex: none;
+      width: 104px;
+      text-align: center;
+      border-radius: 10px;
+      padding: 4px 0;
+      font-family: var(--mono);
+      font-size: 28px;
+      background: #e4e7ec;
+    }
+    .run-m.call b {
+      background: var(--accent);
+      color: #fff;
+    }
+    .run-m.tool b {
+      background: var(--sky);
+    }
+    .run-sub {
+      top: 250px;
+      width: 470px;
+      height: 400px;
+      border-style: dashed;
+      overflow: hidden;
+    }
+    .run-sh {
+      height: 104px;
+      border-bottom: 4px dashed var(--ink);
+      padding: 10px 24px;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 42px;
+      white-space: nowrap;
+    }
+    .run-sh small {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    .run-sb {
+      padding: 18px 24px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 44px;
+      white-space: nowrap;
+    }
+    .run-sb i {
+      display: block;
+      height: 16px;
+      border-radius: 8px;
+      background: #c9cdd6;
+      margin: 14px 0;
+    }
+    .run-res {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      height: 70px;
+      line-height: 62px;
+      padding: 0 22px;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+    }
+    #run-arrows {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    .run-blind {
+      top: 672px;
+      width: 470px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 36px;
+      white-space: nowrap;
+    }
+    .run-blind b {
+      color: #e5484d;
+    }
+    .run-pill {
+      top: 760px;
+      height: 96px;
+      line-height: 88px;
+      padding: 0 34px;
+      border: 4px solid var(--ink);
+      border-radius: 48px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-task" class="card"><b>任务</b>为 TODO 应用设计后端接口和前端交互——必须委派，不许自己做</div>
+
+      <div id="run-main" class="card">
+        <div class="run-bar">主 Agent · messages</div>
+        <div class="run-m" id="run-m0" style="top: 90px"><b>user</b>设计 TODO 应用</div>
+        <div class="run-m call" id="run-m1" style="top: 188px"><b>call</b>subagent(Python API 设计师)</div>
+        <div class="run-m tool" id="run-m2" style="top: 286px"><b>tool</b>摘要：3 个接口清单 ✓</div>
+        <div class="run-m call" id="run-m3" style="top: 384px"><b>call</b>subagent(前端交互设计师)</div>
+        <div class="run-m tool" id="run-m4" style="top: 482px"><b>tool</b>摘要：3 个交互清单 ✓</div>
+        <div class="run-m" id="run-m5" style="top: 580px; background: #dfe1fc"><b>答</b>汇总：后端交付 + 前端交付</div>
+      </div>
+
+      <div id="run-s1" class="card run-sub" style="left: 90px">
+        <div class="run-sh">SubAgent<small>Python API 设计师</small></div>
+        <div class="run-sb">system: You are a …<br />user: 设计 3 个后端接口<i style="width: 80%"></i><i style="width: 60%"></i></div>
+        <div class="run-res" id="run-res1">→ 3 个接口</div>
+      </div>
+      <div id="run-s2" class="card run-sub" style="left: 1360px">
+        <div class="run-sh">SubAgent<small>前端交互设计师</small></div>
+        <div class="run-sb">system: You are a …<br />user: 设计 3 个界面交互<i style="width: 70%"></i><i style="width: 84%"></i></div>
+        <div class="run-res" id="run-res2">→ 3 个交互</div>
+      </div>
+
+      <svg id="run-arrows" class="ln" viewBox="0 0 1920 1080">
+        <g id="run-a1"><path class="a" d="M636 390 H586" /><path class="af" d="M572 390 l22 -13 v26 z" /></g>
+        <g id="run-a2"><path d="M564 490 H614" /><path class="k" d="M628 490 l-22 -13 v26 z" /></g>
+        <g id="run-a3"><path class="a" d="M1284 586 H1334" /><path class="af" d="M1348 586 l-22 -13 v26 z" /></g>
+        <g id="run-a4"><path d="M1356 620 H1306" /><path class="k" d="M1292 620 l22 -13 v26 z" /></g>
+      </svg>
+
+      <div class="abs run-blind" id="run-b1" style="left: 90px"><b>✗</b> 看不到前端那边的消息</div>
+      <div class="abs run-blind" id="run-b2" style="left: 1360px"><b>✗</b> 看不到后端那边的消息</div>
+      <div class="abs run-pill" id="run-p1" style="left: 110px">主 Agent：<span class="acc">分派 ×2</span></div>
+      <div class="abs run-pill" id="run-p2" style="left: 1380px">主 Agent：<span class="acc">汇总 ×1</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":30.37,"r1":{"s":0.6,"e":5.94},"r2":{"s":6.32,"e":11.14},"r3":{"s":11.59,"e":15.31},"r4":{"s":15.69,"e":20.15},"r5":{"s":20.54,"e":23.88},"r6":{"s":24.34,"e":29.06}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".run-m, .run-sub, .run-res, #run-arrows g, .run-blind, .run-pill", { opacity: 0 });
+    const row = (id, t) => tl.fromTo(id, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, t);
+    const arrow = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+
+    // r1 the task
+    tl.fromTo("#run-task", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.2));
+    tl.fromTo("#run-main", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.35));
+    row("#run-m0", A("r1", 0.6));
+
+    // r2 first call: an API designer is born
+    row("#run-m1", A("r2", 0.2));
+    arrow("#run-a1", A("r2", 0.5));
+    tl.fromTo("#run-s1", { opacity: 0, x: -80, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, A("r2", 0.55));
+    // r3 it works in its own context and hands back a summary
+    f.pop(tl, "#run-res1", A("r3", 0.6), { d: 0.3 });
+    arrow("#run-a2", A("r3", 0.7));
+    row("#run-m2", A("r3", 0.75));
+    tl.to("#run-s1", { opacity: 0.4, duration: 0.4 }, A("r3", 1) + 0.1);
+
+    // r4 second call: a front-end designer
+    tl.to("#run-a1, #run-a2", { opacity: 0.3, duration: 0.2 }, A("r4"));
+    row("#run-m3", A("r4", 0.08));
+    arrow("#run-a3", A("r4", 0.25));
+    tl.fromTo("#run-s2", { opacity: 0, x: 80, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, A("r4", 0.28));
+    f.pop(tl, "#run-res2", A("r4", 0.8), { d: 0.3 });
+    arrow("#run-a4", A("r4", 0.86));
+    row("#run-m4", A("r4", 0.9));
+
+    // r5 neither sees the other's messages
+    tl.to("#run-s1", { opacity: 1, duration: 0.3 }, A("r5") - 0.1);
+    f.blur(tl, "#run-b1", A("r5", 0.45));
+    f.blur(tl, "#run-b2", A("r5", 0.6));
+
+    // r6 the main agent only dispatched and summarised
+    tl.to("#run-s1, #run-s2, .run-blind, #run-arrows", { opacity: 0.3, duration: 0.3 }, A("r6") - 0.1);
+    row("#run-m5", A("r6", 0.3));
+    f.pop(tl, "#run-p1", A("r6", 0.72), { d: 0.35 });
+    f.pop(tl, "#run-p2", A("r6", 0.9), { d: 0.35 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

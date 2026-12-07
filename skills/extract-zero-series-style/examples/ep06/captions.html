@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 928px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 56px;
+      color: var(--ink);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap span {
+      padding: 2px 14px;
+      border-radius: 8px;
+      background: rgba(237, 243, 249, 0.82);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!--CAPS-->
+    <div class="cap" id="cap-t1"><span>从零开始理解 Agent · 第六期</span></div>
+    <div class="cap" id="cap-t2"><span>上下文压缩：Agent 的一次断舍离</span></div>
+    <div class="cap" id="cap-h1"><span>前五期，我们一直在给 Agent 加能力。能力越多，一个问题就越明显</span></div>
+    <div class="cap" id="cap-h2"><span>每循环一轮，消息列表至少多两条：模型的回复，和工具的结果</span></div>
+    <div class="cap" id="cap-h3"><span>一个要调 15 次工具的任务，消息就有 30 多条，有的一条就是几百行输出</span></div>
+    <div class="cap" id="cap-h4"><span>可模型的上下文窗口是有限的。一旦超出，接口直接报错，任务半途而废</span></div>
+    <div class="cap" id="cap-a1"><span>有没有别的办法？</span></div>
+    <div class="cap" id="cap-a2"><span>换个窗口更大的模型？只是把上限推远，而且更贵、更慢</span></div>
+    <div class="cap" id="cap-a3"><span>限制循环次数？那就从“撑爆”变成了“做不完”</span></div>
+    <div class="cap" id="cap-a4"><span>截断工具的输出？可能刚好丢掉关键信息</span></div>
+    <div class="cap" id="cap-a5"><span>第四条路：把旧的对话，压缩成一段摘要。这就是上下文压缩</span></div>
+    <div class="cap" id="cap-b1"><span>它的原理，一张图就能看懂</span></div>
+    <div class="cap" id="cap-b2"><span>最上面的系统提示词，永远保留</span></div>
+    <div class="cap" id="cap-b3"><span>中间这些旧消息，交给模型，总结成一段摘要</span></div>
+    <div class="cap" id="cap-b4"><span>最近的四条，原样留下——手头的活，需要精确的现场</span></div>
+    <div class="cap" id="cap-b5"><span>一句话：记住要点，忘掉细节，保留现场</span></div>
+    <div class="cap" id="cap-c1"><span>代码只有一个函数：compact_messages</span></div>
+    <div class="cap" id="cap-c2"><span>消息没超过阈值，原样返回，什么都不做</span></div>
+    <div class="cap" id="cap-c3"><span>超过了，就切开：系统提示词、旧消息、最近的消息</span></div>
+    <div class="cap" id="cap-c4"><span>有个细节：不能从工具结果中间下刀，它必须紧跟触发它的那次调用</span></div>
+    <div class="cap" id="cap-c5"><span>然后调一次模型，专门做总结，再把摘要和最近的消息拼回去</span></div>
+    <div class="cap" id="cap-c6"><span>循环里只加了一行：每一轮开始前，先压缩一次</span></div>
+    <div class="cap" id="cap-r1"><span>来看实际的数字。阈值设成 8</span></div>
+    <div class="cap" id="cap-r2"><span>消息从 2 涨到 4、6、8、10</span></div>
+    <div class="cap" id="cap-r3"><span>触发压缩，回到 7 条</span></div>
+    <div class="cap" id="cap-r4"><span>再涨到 9，又压缩，回到 7</span></div>
+    <div class="cap" id="cap-r5"><span>像一条锯齿：涨上去，压回来。永远不会超出太多，Agent 就能一直干下去</span></div>
+    <div class="cap" id="cap-g1"><span>压缩会丢信息吗？会。但丢的是细节，不是要点</span></div>
+    <div class="cap" id="cap-g2"><span>20 个文件名没了，但“找到 20 个 Python 文件，在 src 和 tests 下”留下了</span></div>
+    <div class="cap" id="cap-g3"><span>真要用到某个细节，再调一次工具去查就是了</span></div>
+    <div class="cap" id="cap-e1"><span>总结一下</span></div>
+    <div class="cap" id="cap-e2"><span>上下文压缩：旧的压缩，近的保留，守住关键事实</span></div>
+    <div class="cap" id="cap-e3"><span>一个函数，循环里加一行，Agent 就不会被自己的历史撑爆</span></div>
+    <div class="cap" id="cap-e4"><span>前六期，都在回答 Agent 能做什么</span></div>
+    <div class="cap" id="cap-e5"><span>下一期，回答另一个问题：它不能做什么？安全与权限控制</span></div>
+    <div class="cap" id="cap-e6"><span>关注我，从零开始，彻底搞懂 Agent！</span></div>
+    <!--/CAPS-->
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const C = /*T*/[["t1",1.6,3.99],["t2",4.38,6.76],["h1",8.37,13.66],["h2",14.04,18.76],["h3",19.22,24.85],["h4",25.23,31.4],["a1",33.33,34.4],["a2",34.78,39.97],["a3",40.35,43.99],["a4",44.38,47.65],["a5",48.03,53.7],["b1",55.53,57.74],["b2",58.12,60.73],["b3",61.12,64.58],["b4",64.97,69.27],["b5",69.66,73.43],["c1",75.47,78.11],["c2",78.49,81.71],["c3",82.09,86.51],["c4",86.89,92.39],["c5",92.78,97.08],["c6",97.46,101.16],["r1",102.97,105.75],["r2",106.13,109.56],["r3",109.69,111.39],["r4",111.78,114.24],["r5",114.62,120.85],["g1",122.77,127.31],["g2",127.69,134.42],["g3",134.81,138.29],["e1",140.2,141.05],["e2",141.43,145.65],["e3",146.03,150.21],["e4",150.59,153.56],["e5",154.02,158.82],["e6",160.1,163.28]]/*/T*/;
+    C.forEach(([id, s, e], i) => {
+      if (id[0] === "t") return; // the title card carries its own words
+      const el = "#cap-" + id;
+      const next = C[i + 1] ? C[i + 1][1] : e + 1;
+      const end = Math.min(e + 0.35, next - 0.04);
+      tl.set(el, { opacity: 1 }, Math.max(0.1, s - 0.05));
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

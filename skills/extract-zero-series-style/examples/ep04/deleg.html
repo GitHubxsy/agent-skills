@@ -1,0 +1,206 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #deleg-head {
+      left: 130px;
+      top: 40px;
+      font-size: 68px;
+    }
+    .deleg-fig {
+      stroke-width: 6;
+    }
+    .deleg-sub {
+      stroke-dasharray: 10 9;
+    }
+    .deleg-role {
+      width: 300px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 42px;
+      white-space: nowrap;
+    }
+    #deleg-pm {
+      left: 1090px;
+      top: 220px;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 60px;
+      white-space: nowrap;
+    }
+    #deleg-lines {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #deleg-life {
+      position: absolute;
+      left: 0;
+      top: 430px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+    .deleg-k {
+      height: 100px;
+      line-height: 92px;
+      padding: 0 30px;
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 46px;
+      white-space: nowrap;
+    }
+    .deleg-k.end {
+      border-style: dashed;
+      color: #8a8f98;
+    }
+    .deleg-ar {
+      font-weight: 900;
+      font-size: 44px;
+    }
+    #deleg-once {
+      left: 0;
+      top: 250px;
+      width: 1920px;
+      text-align: center;
+      font-size: 84px;
+    }
+    #deleg-run {
+      left: 0;
+      top: 0;
+    }
+    .deleg-b {
+      top: 620px;
+      height: 110px;
+      line-height: 100px;
+      padding: 0 40px;
+      border-radius: 55px;
+      font-weight: 900;
+      font-size: 52px;
+      white-space: nowrap;
+    }
+    .deleg-no {
+      border: 4px solid #8a8f98;
+      color: #8a8f98;
+      background: #fff;
+    }
+    .deleg-no::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 50%;
+      height: 7px;
+      border-radius: 4px;
+      background: #e5484d;
+    }
+    .deleg-yes {
+      border: 4px solid var(--ink);
+      background: var(--accent);
+      color: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="deleg" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="deleg-head" class="h1"><span class="acc">SubAgent</span>：子智能体</div>
+
+      <!-- the manager and three one-off helpers -->
+      <div id="deleg-tree" class="abs" style="left: 0; top: 0">
+        <svg id="deleg-lines" class="ln" viewBox="0 0 1920 1080">
+          <path class="deleg-ln" d="M960 430 V480 H480 V536" />
+          <path class="deleg-ln" d="M960 430 V536" />
+          <path class="deleg-ln" d="M960 480 H1440 V536" />
+        </svg>
+        <svg id="deleg-main" class="ln deleg-fig" viewBox="0 0 200 280" style="left: 850px; top: 120px; width: 220px; height: 308px">
+          <path d="M100 40 v-22" /><circle class="k" cx="100" cy="12" r="7" />
+          <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" />
+          <path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+          <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+        </svg>
+        <div id="deleg-pm" class="abs">主 Agent<br /><span class="acc">项目经理</span></div>
+        <div class="deleg-s" id="deleg-s1">
+          <svg class="ln deleg-fig deleg-sub" viewBox="0 0 200 280" style="left: 390px; top: 540px; width: 180px; height: 252px">
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" />
+            <path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs deleg-role" style="left: 330px; top: 800px">后端</div>
+        </div>
+        <div class="deleg-s" id="deleg-s2">
+          <svg class="ln deleg-fig deleg-sub" viewBox="0 0 200 280" style="left: 870px; top: 540px; width: 180px; height: 252px">
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" />
+            <path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs deleg-role" style="left: 810px; top: 800px">前端</div>
+        </div>
+        <div class="deleg-s" id="deleg-s3">
+          <svg class="ln deleg-fig deleg-sub" viewBox="0 0 200 280" style="left: 1350px; top: 540px; width: 180px; height: 252px">
+            <path d="M70 160 q-24 16 -18 44 M130 160 q24 16 18 44 M84 212 v46 h-16 M116 212 v46 h16" />
+            <path class="w" d="M68 142 q32 -12 64 0 l8 70 h-80 z" /><circle class="w" cx="100" cy="90" r="50" />
+            <circle class="k" cx="82" cy="84" r="6" /><circle class="k" cx="118" cy="84" r="6" /><path d="M84 106 q16 14 32 0" />
+          </svg>
+          <div class="abs deleg-role" style="left: 1290px; top: 800px">测试</div>
+        </div>
+      </div>
+
+      <!-- its whole life, in one line -->
+      <div id="deleg-once" class="h1">SubAgent 是<span class="acc">一次性</span>的</div>
+      <div id="deleg-life">
+        <div class="deleg-k">生成</div><div class="deleg-ar">→</div>
+        <div class="deleg-k">接任务</div><div class="deleg-ar">→</div>
+        <div class="deleg-k">干活</div><div class="deleg-ar">→</div>
+        <div class="deleg-k">交回摘要</div><div class="deleg-ar">→</div>
+        <div class="deleg-k end">消失</div>
+      </div>
+      <div class="abs deleg-b deleg-no" id="deleg-n1" style="left: 520px">固定身份</div>
+      <div class="abs deleg-b deleg-no" id="deleg-n2" style="left: 1040px">跨次记忆</div>
+      <div class="abs deleg-b deleg-yes" id="deleg-y1" style="left: 430px">干净的上下文</div>
+      <div class="abs deleg-b deleg-yes" id="deleg-y2" style="left: 1010px">专注的角色</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":24.77,"a1":{"s":0.6,"e":2.77},"a2":{"s":3.23,"e":7.8},"a3":{"s":8.18,"e":11.4},"a4":{"s":11.84,"e":16.02},"a5":{"s":16.4,"e":18.75},"a6":{"s":19.21,"e":23.55}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#deleg-head, #deleg-main, #deleg-pm, .deleg-ln, .deleg-s, #deleg-once, #deleg-life > *, .deleg-b", { opacity: 0 });
+
+    // a1
+    f.blur(tl, "#deleg-head", A("a1", 0.2), { d: 0.25 });
+    // a2 the manager hands out sub-tasks, one helper each
+    f.pop(tl, "#deleg-main", A("a2", 0.02), { d: 0.4 });
+    f.blur(tl, "#deleg-pm", A("a2", 0.12));
+    tl.fromTo(".deleg-ln", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, A("a2", 0.4));
+    f.slide(tl, ".deleg-s", A("a2", 0.5), { y: 50, d: 0.35, stagger: 0.16 });
+
+    // a3 unlike a colleague, it is one-off;  a4 its life
+    f.out(tl, "#deleg-tree", A("a3", 0.35), { d: 0.25 });
+    f.blur(tl, "#deleg-once", A("a3", 0.55), { d: 0.25 });
+    const kids = "#deleg-life > *";
+    [0, 0.2, 0.36, 0.52, 0.86].forEach((k, i) => {
+      if (i) tl.set(`${kids}:nth-child(${i * 2})`, { opacity: 1 }, A("a4", k) - 0.05);
+      tl.fromTo(`${kids}:nth-child(${i * 2 + 1})`, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, A("a4", k));
+    });
+
+    // a5 no fixed identity, no memory across calls
+    f.pop(tl, "#deleg-n1", A("a5", 0.1), { d: 0.3 });
+    f.pop(tl, "#deleg-n2", A("a5", 0.55), { d: 0.3 });
+    // a6 what it buys: a clean context and a focused role
+    f.out(tl, ".deleg-no", A("a6", 0.3), { d: 0.2 });
+    f.pop(tl, "#deleg-y1", A("a6", 0.5), { d: 0.35 });
+    f.pop(tl, "#deleg-y2", A("a6", 0.8), { d: 0.35 });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["deleg"] = tl;
+  </script>
+</template>

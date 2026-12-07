@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #lose-head {
+      left: 0;
+      top: 40px;
+      width: 1920px;
+      text-align: center;
+      font-size: 72px;
+    }
+    .lose-c {
+      overflow: hidden;
+    }
+    .lose-h {
+      height: 74px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 70px;
+      padding: 0 26px;
+    }
+    #lose-c1 {
+      left: 130px;
+      top: 170px;
+      width: 720px;
+      height: 690px;
+      background: #15171c;
+      color: #fff;
+    }
+    #lose-list {
+      padding: 16px 28px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 52px;
+      white-space: nowrap;
+    }
+    #lose-list span {
+      font-family: var(--font);
+      color: #9aa0aa;
+    }
+    #lose-c2 {
+      left: 1060px;
+      top: 250px;
+      width: 730px;
+      height: 290px;
+    }
+    #lose-sum {
+      padding: 22px 30px;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 68px;
+    }
+    #lose-arrow {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 8;
+    }
+    #lose-al {
+      left: 860px;
+      top: 320px;
+      width: 190px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 40px;
+      color: var(--accent);
+    }
+    #lose-again {
+      left: 1060px;
+      top: 620px;
+      width: 730px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 54px;
+      white-space: nowrap;
+    }
+    #lose-again svg.ln {
+      position: static;
+      flex: none;
+      width: 90px;
+      height: 90px;
+      stroke-width: 10;
+    }
+    #lose-again code {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="lose" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="lose-head" class="h1">丢的是<span class="acc">细节</span>，不是<span class="acc">要点</span></div>
+
+      <div id="lose-c1" class="card lose-c">
+        <div class="lose-h" style="color: #111">压缩前 · 工具的原始输出</div>
+        <div id="lose-list"><span class="acc" style="font-family: inherit">$</span> find . -name "*.py"<br /><u class="lose-f">./src/utils.py</u><br /><u class="lose-f">./src/main.py</u><br /><u class="lose-f">./src/config.py</u><br /><u class="lose-f">./src/models.py</u><br /><u class="lose-f">./tests/test_utils.py</u><br /><u class="lose-f">./tests/test_main.py</u><br /><u class="lose-f">./tests/test_config.py</u><br /><span>（还有 13 个文件…）</span></div>
+      </div>
+      <svg id="lose-arrow" class="ln" viewBox="0 0 1920 1080">
+        <path class="a" d="M874 400 H1016" /><path class="af" d="M1040 400 l-30 -18 v36 z" />
+      </svg>
+      <div id="lose-al" class="abs">压缩</div>
+      <div id="lose-c2" class="card lose-c">
+        <div class="lose-h">压缩后 · 摘要里的一句话</div>
+        <div id="lose-sum">找到 <span class="acc">20 个</span> Python 文件，<br />分布在 <span class="acc mono">src/</span> 和 <span class="acc mono">tests/</span> 下</div>
+      </div>
+      <div id="lose-again" class="card">
+        <svg class="ln" viewBox="0 0 150 150">
+          <path d="M118 62 A46 46 0 0 0 36 50" /><path d="M32 88 A46 46 0 0 0 114 100" />
+          <path class="k" d="M22 30 L26 66 L58 50 Z" /><path class="k" d="M128 120 L124 84 L92 100 Z" />
+        </svg>
+        <div>真要某个细节？<br />再调一次工具：<code>ls src/</code></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":17.43,"g1":{"s":0.6,"e":5.14},"g2":{"s":5.53,"e":12.26},"g3":{"s":12.64,"e":16.12}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#lose-head, #lose-c1, #lose-arrow, #lose-al, #lose-c2, #lose-again", { opacity: 0 });
+    gsap.set(".lose-f", { textDecoration: "none" });
+
+    // g1 yes, it loses things: details, not the point
+    tl.fromTo("#lose-c1", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("g1", 0.05));
+    f.blur(tl, "#lose-head", A("g1", 0.55), { d: 0.25 });
+    // g2 twenty names go, one sentence stays
+    tl.to(".lose-f", { opacity: 0.3, duration: 0.25, stagger: 0.06 }, A("g2", 0.05));
+    tl.fromTo("#lose-arrow, #lose-al", { opacity: 0 }, { opacity: 1, duration: 0.25 }, A("g2", 0.3));
+    tl.fromTo("#lose-c2", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, A("g2", 0.36));
+    // g3 need a detail again? call the tool again
+    tl.fromTo("#lose-again", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, A("g3", 0.3));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["lose"] = tl;
+  </script>
+</template>

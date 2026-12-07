@@ -1,0 +1,187 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-file {
+      left: 200px;
+      top: 70px;
+      width: 620px;
+      height: 780px;
+      overflow: hidden;
+    }
+    #hook-fh {
+      height: 80px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 76px;
+      padding: 0 30px;
+    }
+    .hook-b {
+      position: absolute;
+      left: 240px;
+      width: 540px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 26px;
+      gap: 18px;
+      font-weight: 900;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    .hook-old {
+      background: #e9ebf0;
+      border: 4px dashed #9aa0aa;
+      color: #555;
+    }
+    .hook-old small {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1e9e57;
+      margin-left: auto;
+    }
+    .hook-x {
+      height: 100px;
+      border: 4px solid var(--ink);
+      background: #fff;
+    }
+    .hook-x i {
+      font-style: normal;
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 0;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hook-x small {
+      margin-left: auto;
+      font-size: 28px;
+      font-weight: 700;
+      color: #e5484d;
+    }
+    .hook-x .f2 b {
+      color: var(--accent);
+      font-size: 42px;
+    }
+    .hook-x .f2 span {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 28px;
+      margin-left: auto;
+    }
+    .hook-q {
+      left: 920px;
+      font-weight: 900;
+      font-size: 52px;
+      white-space: nowrap;
+    }
+    .hook-st {
+      left: 1500px;
+      width: 250px;
+      height: 96px;
+      border: 7px solid #e5484d;
+      border-radius: 16px;
+      color: #e5484d;
+      font-weight: 900;
+      font-size: 54px;
+      line-height: 80px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    #hook-dir {
+      left: 1050px;
+      top: 300px;
+      width: 660px;
+      height: 550px;
+      background: #f7f9fc;
+    }
+    #hook-dir b {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 44px;
+      padding: 36px 40px 0;
+    }
+    #hook-dir span {
+      display: block;
+      font-weight: 700;
+      font-size: 30px;
+      padding: 6px 40px 0;
+      color: #555;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hook-file" class="card"><div id="hook-fh">agent.py</div></div>
+      <div class="hook-b hook-old" id="hook-o1" style="top: 180px; height: 110px">工具 + 循环 <small>第一期 ✓</small></div>
+      <div class="hook-b hook-old" id="hook-o2" style="top: 310px; height: 110px">记事本 Memory <small>第二期 ✓</small></div>
+
+      <div id="hook-dir" class="card"><b>.agent/</b><span>项目里的配置目录</span></div>
+
+      <div class="hook-b hook-x" id="hook-x1" style="top: 470px">
+        <i class="f1">规矩 <small>写死在代码里</small></i><i class="f2"><b>Rules</b><span>rules/&#42;.md</span></i>
+      </div>
+      <div class="hook-b hook-x" id="hook-x2" style="top: 590px">
+        <i class="f1">做事方法 <small>写死在代码里</small></i><i class="f2"><b>Skills</b><span>skills/&#42;/SKILL.md</span></i>
+      </div>
+      <div class="hook-b hook-x" id="hook-x3" style="top: 710px">
+        <i class="f1">可用的工具 <small>写死在代码里</small></i><i class="f2"><b>MCP</b><span>mcp.json</span></i>
+      </div>
+
+      <div class="abs hook-q" id="hook-q1" style="top: 190px">换个项目，规范不一样？</div>
+      <div class="abs hook-st" id="hook-s1" style="top: 176px">改代码</div>
+      <div class="abs hook-q" id="hook-q2" style="top: 400px">换种任务，做法不一样？</div>
+      <div class="abs hook-st" id="hook-s2" style="top: 386px">改代码</div>
+      <div class="abs hook-q" id="hook-q3" style="top: 610px">想接一个新工具？</div>
+      <div class="abs hook-st" id="hook-s3" style="top: 596px">改代码</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":28.4,"h1":{"s":0.6,"e":3.62},"h2":{"s":4.08,"e":8.78},"h3":{"s":9.17,"e":12.95},"h4":{"s":13.4,"e":16.64},"h5":{"s":17.08,"e":19.63},"h6":{"s":20.21,"e":23.22},"h7":{"s":23.33,"e":27.08}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set(".hook-old, .hook-x, .hook-x .f2, .hook-q, .hook-st, #hook-dir", { opacity: 0 });
+
+    // h1 what the agent can already do
+    tl.fromTo("#hook-file", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    f.slide(tl, "#hook-o1", A("h1", 0.45), { x: -30, d: 0.3 });
+    f.slide(tl, "#hook-o2", A("h1", 0.78), { x: -30, d: 0.3 });
+    // h2 three more things live inside the same file
+    f.pop(tl, "#hook-x1", A("h2", 0.12), { d: 0.3 });
+    f.pop(tl, "#hook-x2", A("h2", 0.3), { d: 0.3 });
+    f.pop(tl, "#hook-x3", A("h2", 0.52), { d: 0.3 });
+
+    // h3..h5 every change means editing code
+    const stamp = (sel, t, r) => tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: r - 10 }, { opacity: 1, scale: 1, rotation: r, duration: 0.18, ease: "power3.in" }, t);
+    f.slide(tl, "#hook-q1", A("h3", 0.05), { x: 40, d: 0.3 });
+    stamp("#hook-s1", A("h3", 0.82), -6);
+    f.slide(tl, "#hook-q2", A("h4", 0.05), { x: 40, d: 0.3 });
+    stamp("#hook-s2", A("h4", 0.76), 5);
+    f.slide(tl, "#hook-q3", A("h5", 0.05), { x: 40, d: 0.3 });
+    stamp("#hook-s3", A("h5", 0.7), -4);
+
+    // h6 the three come out of the file
+    f.out(tl, ".hook-q, .hook-st", A("h6") - 0.15, { d: 0.2 });
+    tl.fromTo("#hook-dir", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("h6", 0.25));
+    tl.to(".hook-x", { x: 850, duration: 0.6, ease: "power3.inOut", stagger: 0.12 }, A("h6", 0.45));
+    // h7 and become three kinds of config file
+    [["#hook-x1", 0.4], ["#hook-x2", 0.58], ["#hook-x3", 0.8]].forEach(([s, k]) => {
+      tl.set(s + " .f1", { opacity: 0 }, A("h7", k));
+      tl.set(s + " .f2", { opacity: 1 }, A("h7", k));
+      tl.fromTo(s, { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, A("h7", k));
+    });
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

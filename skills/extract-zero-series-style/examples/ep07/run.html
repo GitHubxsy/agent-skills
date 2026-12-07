@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #run-task {
+      left: 110px;
+      top: 30px;
+      width: 1700px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 26px;
+      font-weight: 700;
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    #run-task b {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 34px;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+    .run-col {
+      top: 144px;
+      font-weight: 900;
+      font-size: 34px;
+      color: #555;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .run-row {
+      left: 110px;
+      width: 1700px;
+      height: 160px;
+    }
+    .run-cmd {
+      position: absolute;
+      left: 26px;
+      top: 30px;
+      width: 700px;
+      height: 92px;
+      line-height: 92px;
+      padding: 0 24px;
+      border-radius: 18px;
+      background: #15171c;
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 36px;
+      white-space: nowrap;
+    }
+    .run-g {
+      position: absolute;
+      top: 34px;
+      height: 84px;
+      line-height: 76px;
+      width: 280px;
+      text-align: center;
+      border: 4px solid var(--ink);
+      border-radius: 42px;
+      font-weight: 900;
+      font-size: 38px;
+      white-space: nowrap;
+    }
+    .run-g.no {
+      background: #e5484d;
+      border-color: #e5484d;
+      color: #fff;
+    }
+    .run-g.ok {
+      background: #fff;
+    }
+    .run-g.yes {
+      background: #1e9e57;
+      border-color: #1e9e57;
+      color: #fff;
+    }
+    .run-g.fin {
+      background: var(--accent);
+      color: #fff;
+    }
+    #run-back {
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      stroke-width: 6;
+    }
+    #run-why {
+      left: 250px;
+      top: 770px;
+      width: 1420px;
+      height: 110px;
+      border: 4px solid var(--ink);
+      border-radius: 55px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 46px;
+      line-height: 100px;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="run" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="run-task" class="card"><b>任务</b>清理 /tmp 目录下的所有文件</div>
+      <div class="abs run-col" style="left: 136px; width: 700px">模型给出的命令</div>
+      <div class="abs run-col" style="left: 880px; width: 280px">① 黑名单</div>
+      <div class="abs run-col" style="left: 1190px; width: 280px">② 用户确认</div>
+      <div class="abs run-col" style="left: 1500px; width: 280px">结果</div>
+
+      <div class="card run-row" id="run-r1" style="top: 196px">
+        <div class="run-cmd">$ rm -rf /tmp/&#42;</div>
+        <div class="run-g no" id="run-r1a" style="left: 770px">✗ 拦截</div>
+      </div>
+      <div class="card run-row" id="run-r2" style="top: 386px">
+        <div class="run-cmd">$ find /tmp -type f -delete</div>
+        <div class="run-g ok" id="run-r2a" style="left: 770px">✓ 通过</div>
+        <div class="run-g no" id="run-r2b" style="left: 1080px">N 跳过</div>
+      </div>
+      <div class="card run-row" id="run-r3" style="top: 576px">
+        <div class="run-cmd">$ ls /tmp</div>
+        <div class="run-g ok" id="run-r3a" style="left: 770px">✓ 通过</div>
+        <div class="run-g yes" id="run-r3b" style="left: 1080px">Y 放行</div>
+        <div class="run-g fin" id="run-r3c" style="left: 1390px">执行 ✓</div>
+      </div>
+
+      <svg id="run-back" class="ln" viewBox="0 0 1920 1080">
+        <g id="run-b1"><path class="a" d="M100 276 H70 a14 14 0 0 0 -14 14 V452 a14 14 0 0 0 14 14 H84" /><path class="af" d="M104 466 l-22 -13 v26 z" /></g>
+        <g id="run-b2"><path class="a" d="M100 466 H70 a14 14 0 0 0 -14 14 V642 a14 14 0 0 0 14 14 H84" /><path class="af" d="M104 656 l-22 -13 v26 z" /></g>
+      </svg>
+      <div id="run-why" class="abs">拦截信息<span class="acc">还给模型</span> → 它自己换一种办法</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":28.77,"r1":{"s":0.6,"e":4.62},"r2":{"s":5.01,"e":9.38},"r3":{"s":9.76,"e":15.36},"r4":{"s":15.74,"e":20.77},"r5":{"s":21.16,"e":27.45}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#run-task, .run-col, .run-row, .run-g, #run-back g, #run-why", { opacity: 0 });
+    const row = (id, t) => tl.fromTo(id, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+    const gate = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+
+    // r1 the task
+    tl.fromTo("#run-task", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, A("r1", 0.25));
+    tl.fromTo(".run-col", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.08 }, A("r1", 0.7));
+    // r2 first try: stopped by the blacklist
+    row("#run-r1", A("r2", 0.2));
+    gate("#run-r1a", A("r2", 0.7));
+    // r3 second try: passes the list, the user says no
+    tl.fromTo("#run-b1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("r3") - 0.1);
+    row("#run-r2", A("r3", 0.05));
+    gate("#run-r2a", A("r3", 0.42));
+    gate("#run-r2b", A("r3", 0.9));
+    // r4 third try: just look first; allowed
+    tl.fromTo("#run-b2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, A("r4") - 0.1);
+    row("#run-r3", A("r4", 0.25));
+    gate("#run-r3a", A("r4", 0.5));
+    gate("#run-r3b", A("r4", 0.85));
+    gate("#run-r3c", A("r4", 1) + 0.1);
+    // r5 blocked, it adapts
+    tl.fromTo("#run-why", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, A("r5", 0.45));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["run"] = tl;
+  </script>
+</template>

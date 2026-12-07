@@ -1,0 +1,216 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #skills-head {
+      left: 130px;
+      top: 40px;
+      font-size: 68px;
+    }
+    #skills-file {
+      left: 130px;
+      top: 160px;
+      width: 840px;
+      height: 700px;
+      overflow: hidden;
+    }
+    .skills-fh {
+      height: 76px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 72px;
+      padding: 0 26px;
+      white-space: nowrap;
+    }
+    .skills-reg {
+      position: absolute;
+      left: 18px;
+      width: 796px;
+      border-radius: 16px;
+      border: 4px solid transparent;
+      padding: 8px 18px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 52px;
+      white-space: nowrap;
+    }
+    .skills-reg span {
+      font-family: var(--font);
+      font-size: 32px;
+    }
+    .skills-tag {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      height: 56px;
+      line-height: 56px;
+      padding: 0 20px;
+      border-radius: 28px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 30px;
+    }
+    #skills-q {
+      left: 1060px;
+      top: 190px;
+      font-size: 60px;
+    }
+    .skills-rank {
+      left: 1060px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 30px;
+      font-weight: 900;
+      font-size: 50px;
+      white-space: nowrap;
+    }
+    .skills-rank b {
+      display: block;
+      width: 66px;
+      height: 66px;
+      border-radius: 33px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 40px;
+      line-height: 64px;
+      text-align: center;
+    }
+    .grad.skills-rank b {
+      background: #fff;
+      color: var(--accent);
+    }
+    #skills-sp {
+      left: 1060px;
+      top: 180px;
+      width: 730px;
+      height: 500px;
+      padding: 26px 34px;
+    }
+    #skills-sp b {
+      display: block;
+      font-weight: 900;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    #skills-sp p {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 50px;
+      white-space: nowrap;
+    }
+    #skills-sp i {
+      display: block;
+      height: 22px;
+      border-radius: 8px;
+      margin-top: 12px;
+      background: #c3c7d0;
+    }
+    #skills-sp i.new {
+      background: var(--accent);
+    }
+    #skills-fly {
+      left: 152px;
+      top: 550px;
+      width: 796px;
+      height: 224px;
+      border-radius: 16px;
+      background: var(--accent);
+    }
+    #skills-say {
+      left: 1060px;
+      top: 720px;
+      height: 110px;
+      line-height: 100px;
+      padding: 0 40px;
+      border: 4px solid var(--ink);
+      border-radius: 55px;
+      background: #fff;
+      font-weight: 900;
+      font-size: 50px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="skills" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="skills-head" class="h1"><span class="acc">Skills</span>：一本做事手册</div>
+
+      <div id="skills-file" class="card">
+        <div class="skills-fh">.agent/skills/release_triage/SKILL.md</div>
+        <div class="skills-reg" id="skills-fm" style="top: 92px">
+          ---<br />name: release_triage<br />description: <span>给发布前问题排序</span><br />when_to_use: <span>整理发布前问题时</span><br />---
+          <div class="skills-tag" id="skills-t1">名字 · 说明 · 何时用</div>
+        </div>
+        <div class="skills-reg" id="skills-body" style="top: 386px">
+          # Release Triage<br /><u id="skills-b1" style="text-decoration: none">1. <span>数据安全</span></u><br /><u id="skills-b2" style="text-decoration: none">2. <span>无法启动</span></u><br /><u id="skills-b3" style="text-decoration: none">3. <span>界面文案</span></u>
+          <div class="skills-tag" id="skills-t2">具体怎么做</div>
+        </div>
+      </div>
+
+      <div id="skills-q" class="h1">发布前，<span class="acc">先修哪个？</span></div>
+      <div class="card grad skills-rank" id="skills-r1" style="top: 320px; width: 640px"><b>1</b>数据安全</div>
+      <div class="card skills-rank" id="skills-r2" style="top: 460px; width: 540px"><b>2</b>无法启动</div>
+      <div class="card skills-rank" id="skills-r3" style="top: 600px; width: 440px"><b>3</b>界面文案</div>
+
+      <div id="skills-sp" class="card">
+        <b>system prompt</b>
+        <p>You are a helpful assistant…</p>
+        <p># Rules</p>
+        <i style="width: 70%"></i><i style="width: 84%"></i>
+        <p class="acc" id="skills-sec" style="margin-top: 14px"># Skills</p>
+        <i class="new" style="width: 88%"></i><i class="new" style="width: 72%"></i><i class="new" style="width: 80%"></i>
+      </div>
+      <div id="skills-fly" class="abs"></div>
+      <div id="skills-say" class="abs">不加函数，<span class="acc">只改做法</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = /*T*/{"dur":23.77,"b1":{"s":0.6,"e":3.42},"b2":{"s":3.8,"e":7.86},"b3":{"s":7.98,"e":9.18},"b4":{"s":9.56,"e":12.89},"b5":{"s":13.34,"e":16.61},"b6":{"s":16.99,"e":19.64},"b7":{"s":19.87,"e":22.56}}/*/T*/;
+    const f = window.fx;
+    const A = (id, k = 0) => T[id].s + (T[id].e - T[id].s) * k;
+
+    gsap.set("#skills-head, #skills-file, .skills-tag, #skills-b1, #skills-b2, #skills-b3, #skills-q, .skills-rank, #skills-sp, #skills-sec, #skills-sp i.new, #skills-fly, #skills-say", { opacity: 0 });
+
+    // b1 a skill is a how-to manual
+    f.blur(tl, "#skills-head", A("b1", 0.1), { d: 0.25 });
+    tl.fromTo("#skills-file", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A("b1", 0.5));
+    // b2 the header: name, description, when to use
+    tl.to("#skills-fm", { borderColor: "#6c73ee", backgroundColor: "#eceefe", duration: 0.25 }, A("b2", 0.3));
+    f.pop(tl, "#skills-t1", A("b2", 0.4), { d: 0.3 });
+    // b3 the body: what to do
+    tl.to("#skills-fm", { borderColor: "rgba(108,115,238,0)", backgroundColor: "rgba(236,238,254,0)", duration: 0.25 }, A("b3"));
+    tl.to("#skills-body", { borderColor: "#6c73ee", backgroundColor: "#eceefe", duration: 0.25 }, A("b3", 0.1));
+    f.pop(tl, "#skills-t2", A("b3", 0.3), { d: 0.3 });
+
+    // b4 the example: which bug first?  b5 the order
+    f.blur(tl, "#skills-q", A("b4", 0.5), { d: 0.25 });
+    [["#skills-b1", "#skills-r1", 0.05], ["#skills-b2", "#skills-r2", 0.4], ["#skills-b3", "#skills-r3", 0.72]].forEach(([l, r, k]) => {
+      tl.set(l, { opacity: 1 }, A("b5", k));
+      tl.fromTo(r, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, A("b5", k));
+    });
+
+    // b6 it goes into the system prompt as well
+    f.out(tl, "#skills-q, .skills-rank", A("b6") - 0.2, { d: 0.2 });
+    tl.fromTo("#skills-sp", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, A("b6", 0.05));
+    tl.fromTo("#skills-fly", { opacity: 0.5, x: 0, y: 0, scaleX: 1, scaleY: 1 }, { opacity: 0.5, x: 880, y: -70, scaleX: 0.78, scaleY: 0.5, duration: 0.55, ease: "power2.inOut", immediateRender: false }, A("b6", 0.5));
+    tl.to("#skills-fly", { opacity: 0, duration: 0.15 }, A("b6", 0.5) + 0.55);
+    tl.set("#skills-sec", { opacity: 1 }, A("b6", 0.5) + 0.5);
+    tl.set("#skills-sp i.new", { opacity: 1, stagger: 0.07 }, A("b6", 0.5) + 0.55);
+    // b7 no new function, a new way of working
+    tl.fromTo("#skills-say", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, A("b7", 0.1));
+
+    f.out(tl, ".stage > *", T.dur - 0.25, { d: 0.2 });
+    window.__timelines["skills"] = tl;
+  </script>
+</template>
